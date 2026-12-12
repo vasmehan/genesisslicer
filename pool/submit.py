@@ -146,7 +146,8 @@ def submit(dry_run=False, quiet=False, quiet_ok=False, min_files=0):
     LEDGER.write_text(json.dumps(sent, indent=1))
     say(f"Sent {len(files)} file(s): {url}")
     if not quiet_ok:
-        say("GitHub now runs every job again. When all of them come out the same, it is merged by itself and you appear on the results page. Thank you!")
+        say("Within a few minutes GitHub runs every job again. The results that come out the same are published by themselves\n"
+                "and appear on https://genesisslicer.com/results/#pool with your name. Thank you!")
     return 0
 
 
