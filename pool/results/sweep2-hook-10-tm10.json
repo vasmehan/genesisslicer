@@ -1,0 +1,37 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "sweep2-hook-10-tm10",
+    "batch": "sweep2",
+    "part": "hook",
+    "infill_pct": 10,
+    "load_angle_deg": -10,
+    "grid_spacing_mm": 9.0,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 2
+  },
+  "metrics": {
+    "elements": 4888,
+    "peak_stress_mpa": 26.2,
+    "grid_length_mm": 163.8,
+    "stress_length_mm": 166.5,
+    "length_diff_pct": 1.6,
+    "stress_line_spacing_mm": 8.49,
+    "grid_alignment_pct": 48.7,
+    "stress_alignment_pct": 87.4,
+    "gain_pts": 38.7
+  },
+  "contributor": "vasmehan",
+  "seconds": 3.0,
+  "code_version": "f449e44",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-12T21:49:46Z",
+  "sha256": "99b0d488f02be70d203722e4860b85b461ce26bd412725e4dd6e7a9e16577e15"
+}
