@@ -4,9 +4,9 @@ An open research project to build an AI-native 3D printing slicer that lays infi
 
 **First goal:** at least **20% more breaking force** than OrcaSlicer at **equal mass**, with no more than 15% extra print time, measured on printed parts and published with every result, failures included.
 
-- **Project site and progress:** [vasmehan.github.io/genesisslicer/site](https://vasmehan.github.io/genesisslicer/site/)
-- **Simulation results, round 1:** [vasmehan.github.io/genesisslicer/results](https://vasmehan.github.io/genesisslicer/results/)
-- **Full plan:** [web page](https://vasmehan.github.io/genesisslicer/plan/plan.html) · [PDF](plan/GenesisSlicer-project-plan.pdf)
+- **Project site and progress:** [genesisslicer.com](https://genesisslicer.com/)
+- **Simulation results, round 1:** [genesisslicer.com/results](https://genesisslicer.com/results/)
+- **Full plan:** [web page](https://genesisslicer.com/plan/plan.html) · [PDF](plan/GenesisSlicer-project-plan.pdf)
 
 > **Status: simulation only. Nothing has been printed or measured yet.**
 > Every number in this repository so far comes from a computer model. None of it is a strength claim.
@@ -27,7 +27,7 @@ Five test parts, each with its own load case. For each part we compare a normal 
 
 On average the stress-line infill puts about 21 percentage points more of its length along the load. Whether that turns into more breaking force is exactly what the printed tests have to show.
 
-**Mesh check: did not pass yet.** On a 2.7× finer mesh the gain moved by at most 2.7 points on four parts, but by 5.0 points on the bending beam, more than our 3-point limit. The numbers above are shown with that caveat. Details are in the [compute log](https://vasmehan.github.io/genesisslicer/results/#compute).
+**Mesh check: did not pass yet.** On a 2.7× finer mesh the gain moved by at most 2.7 points on four parts, but by 5.0 points on the bending beam, more than our 3-point limit. The numbers above are shown with that caveat. Details are in the [compute log](https://genesisslicer.com/results/#compute).
 
 | Hook: stress field | Grid infill | Stress-line infill |
 |---|---|---|
@@ -47,7 +47,7 @@ That uses every processor core, keeps going until you press Ctrl+C, and sends th
 Batch **sweep1** (5 parts × 5 infill densities, 10% to 40%) was run once as a test: 25 of 25 jobs, 187 seconds of CPU time, 0 AI tokens, $0. Every result reproduced when run again. Two jobs ended up with unequal plastic and do not count until they are fixed.
 
 - How it works: [pool/README.md](pool/README.md)
-- Live board, leaderboard and latest results: [results page](https://vasmehan.github.io/genesisslicer/results/#pool)
+- Live board, leaderboard and latest results: [results page](https://genesisslicer.com/results/#pool)
 - Other ways to help (your own AI, printing tests, reviews): [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## What is in this repository
@@ -60,7 +60,7 @@ Batch **sweep1** (5 parts × 5 infill densities, 10% to 40%) was run once as a t
 | `results/` | Round 1 pictures, raw numbers (`results.json`), the compute log (`runs.json`), the pool summary (`pool.json`) and the results page |
 | `pool/` | The compute pool: jobs, the runner, the checker and everyone's results |
 | `plan/` | The project plan as a web page, PDF and Markdown |
-| `site/` | The progress website, served at vasmehan.github.io/genesisslicer/site, with the plan and the crowdfunding campaign text in `site/docs/` |
+| `site/` | The progress website, served at genesisslicer.com (the page itself is `index.html` at the top of the project), with the plan and the crowdfunding campaign text in `site/docs/` |
 
 ## Run it yourself
 

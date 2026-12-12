@@ -6,7 +6,8 @@ A static site: plain HTML, CSS and a little JavaScript. No build step, no server
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The page and its fixed text (goal, architecture, measurement, testers, risks) |
+| `../index.html` | The page and its fixed text (live results, goal, architecture, measurement, testers, risks). It sits at the top of the project so genesisslicer.com opens it |
+| `index.html` | Only sends old links to the page above |
 | `assets/data.js` | **Everything you update**: phase status and progress, funding, budget, links, testers, updates log |
 | `docs/plan.html` | The full project plan as a web page, linked from the site footer as "Full plan" |
 | `docs/GenesisSlicer-project-plan.pdf` | The same plan as a PDF, with a table of contents and each chapter on a new page |

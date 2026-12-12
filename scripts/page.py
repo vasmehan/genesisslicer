@@ -7,7 +7,7 @@ next to it.
 import html
 
 REPO = "https://github.com/vasmehan/genesisslicer"
-SITE = "https://vasmehan.github.io/genesisslicer/site/"
+SITE = "https://genesisslicer.com/"
 
 CSS = r"""
 :root{--bg:#f7f7f5;--bg-alt:#efeee9;--surface:#fff;--ink:#16181d;--ink-2:#4a4f5a;--ink-3:#737885;--line:#dcdbd4;
@@ -368,7 +368,7 @@ def _help():
 <div class="step"><span class="tag">Review</span><h4>Check our work</h4><p>Read the code and the numbers, and open an issue when something looks wrong. Finding a mistake helps as much as new code.</p></div>
 <div class="step"><span class="tag">Print and test</span><h4>Print test parts on your printer</h4><p>Testers print both versions of a part with the same filament and send weight, time, photos and, if they can, breaking force. Filament is reimbursed.</p></div>
 </div>
-<p class="muted" style="margin-top:14px">If you would rather support the project with money, a small, fully public budget is described in the <a href="https://vasmehan.github.io/genesisslicer/plan/plan.html">plan</a>.</p>
+<p class="muted" style="margin-top:14px">If you would rather support the project with money, a small, fully public budget is described in the <a href="https://genesisslicer.com/plan/plan.html">plan</a>.</p>
 <p class="keynote"><b>Never share an API key.</b> This site cannot keep a key secret, and AI providers do not allow sharing keys. Your key stays on your computer; only code and results come to us.
 Details in <a href="{REPO}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
 </div></section>"""

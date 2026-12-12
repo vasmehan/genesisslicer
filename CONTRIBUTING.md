@@ -1,6 +1,6 @@
 # Contributing to GenesisSlicer
 
-Thank you for helping. Every contribution shows up on the [results page](https://vasmehan.github.io/genesisslicer/results/#help).
+Thank you for helping. Every contribution shows up on the [results page](https://genesisslicer.com/results/#help).
 
 1. **Join the compute pool.** Run simulation jobs on your own computer for free and send the results as a pull request. You need Python 3.10 or newer (3.14 works too) and one install line. See [pool/README.md](pool/README.md).
 2. **Bring your own AI.** Use your own Claude or other AI account, on your own computer, to try new infill ideas in this code. Send code and results as a pull request with the tokens used. Results count only if they reproduce here.

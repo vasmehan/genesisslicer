@@ -2,7 +2,7 @@
 
 Dec 12, 2026 · Author: Vasilije Mehandzic
 
-Project site: [vasmehan.github.io/genesisslicer/site](https://vasmehan.github.io/genesisslicer/site/) · Code and results: [github.com/vasmehan/genesisslicer](https://github.com/vasmehan/genesisslicer)
+Project site: [genesisslicer.com](https://genesisslicer.com/) · Code and results: [github.com/vasmehan/genesisslicer](https://github.com/vasmehan/genesisslicer)
 
 ## Summary
 

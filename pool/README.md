@@ -73,7 +73,7 @@ python pool/run.py --name YOUR_GITHUB_NAME --count 3 --announce
 ## What happens to your results
 
 - A GitHub check runs every job in your pull request again (`pool/validate.py`). The settings must be unchanged, the file's hash must match, and every number must come out the same within a small tolerance.
-- Results that reproduce are published by themselves. Then your results appear on the [results page](https://vasmehan.github.io/genesisslicer/results/#pool), with your name in the list of contributors.
+- Results that reproduce are published by themselves. Then your results appear on the [results page](https://genesisslicer.com/results/#pool), with your name in the list of contributors.
 - Two people running the same job is fine: it is an extra check.
 
 ## If something goes wrong
