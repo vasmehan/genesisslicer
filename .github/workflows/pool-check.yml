@@ -1,10 +1,10 @@
 name: Check pool results
 
-# Every few minutes, GitHub looks for open pool pull requests (branches named pool-...)
-# and checks them with the project's own code from main, never with code from the pull
-# request: its files are only read as data (see pool/automerge.py). A pull request that
-# only adds result files, all of which reproduce, is merged by itself. Anything else gets
-# a short note and waits for a person; it is checked again after a new push.
+# GitHub looks for open pool pull requests (branches named pool-...) and checks each one
+# on its own machine, up to 10 at a time, with the project's own code from main, never with
+# code from the pull request: its files are only read as data (see pool/automerge.py).
+# Results that reproduce are published; the rest are listed on the pull request. When more
+# batches arrived meanwhile, the run starts the next run itself.
 
 on:
   schedule:
@@ -30,9 +30,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  validate:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    outputs:
+      prs: ${{ steps.list.outputs.prs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: list
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.inputs.pr }}
+        run: |
+          if [ -n "$PR" ]; then echo "prs=[$PR]" >> "$GITHUB_OUTPUT"
+          else echo "prs=$(python pool/automerge.py --list 20)" >> "$GITHUB_OUTPUT"; fi
+          cat "$GITHUB_OUTPUT"
+
+  validate:
+    needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.prs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        pr: ${{ fromJSON(needs.plan.outputs.prs) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,12 +65,47 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Run every new result again, merge if all match
+      - name: Run every new result again, publish the ones that match
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.inputs.pr }}
+          PR: ${{ matrix.pr }}
+          DRY: ${{ github.event.inputs.dry_run }}
+          POOL_NO_PAGE_UPDATE: "1"
+        run: |
+          if [ "$DRY" = "true" ]; then python pool/automerge.py "$PR" --dry-run
+          else python pool/automerge.py "$PR" --note; fi
+
+  after:
+    needs: [plan, validate]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update the results page, and check batches that arrived meanwhile
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DONE: ${{ needs.plan.outputs.prs || '[]' }}
           DRY: ${{ github.event.inputs.dry_run }}
         run: |
-          if [ -z "$PR" ]; then python pool/automerge.py --open
-          elif [ "$DRY" = "true" ]; then python pool/automerge.py "$PR" --dry-run
-          else python pool/automerge.py "$PR" --note; fi
+          if [ "$DONE" != "[]" ]; then gh api -X POST repos/${{ github.repository }}/actions/workflows/simulate.yml/dispatches -f ref=main; fi
+          [ "$DRY" = "true" ] && exit 0
+          # Start the next run as soon as a new batch is waiting; give up after 30 quiet minutes.
+          python - <<'PY'
+          import json, os, subprocess, time
+          done = set(json.loads(os.environ["DONE"]))
+          for minute in range(31):
+              left = json.loads(subprocess.run(["python", "pool/automerge.py", "--list", "50"],
+                                               capture_output=True, text=True).stdout or "[]")
+              new = [n for n in left if n not in done]
+              if new:
+                  print("New batches waiting:", new)
+                  subprocess.run(["gh", "api", "-X", "POST", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/pool-check.yml/dispatches",
+                                  "-f", "ref=main", "-f", "inputs[pr]=", "-F", "inputs[dry_run]=false"], check=True)
+                  break
+              time.sleep(60)
+          else:
+              print("No new batches for 30 minutes; the next one starts a new check by itself.")
+          PY

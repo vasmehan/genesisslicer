@@ -100,7 +100,7 @@
           <div class="card">
             <h3>How we stop fake results</h3>
             <ul class="checklist">
-              <li><strong>Run again before it counts.</strong> Every few minutes GitHub picks up new batches of results and runs each job again from scratch on its own computers.</li>
+              <li><strong>Run again before it counts.</strong> As soon as a batch of results arrives, GitHub runs each job again from scratch on its own computers, up to ten batches at a time.</li>
               <li><strong>Numbers must match.</strong> Only results whose numbers come out the same, within a small tolerance, are published. The few that differ are set aside and their jobs stay open.</li>
               <li><strong>Results only.</strong> A pull request from the pool may only add result files; one that touches code fails the check.</li>
               <li><strong>Settings can't be changed.</strong> The job inside the file must be exactly the job in the list.</li>

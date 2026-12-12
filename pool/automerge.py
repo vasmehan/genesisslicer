@@ -70,8 +70,16 @@ def start_page_update():
     gh("-X", "POST", f"repos/{REPO}/actions/workflows/simulate.yml/dispatches", "-f", "ref=main", check=False)
 
 
+def waiting(limit=12):
+    """Open pool pull requests that still need a check, oldest first."""
+    prs = json.loads(gh(f"repos/{REPO}/pulls?state=open&sort=created&direction=asc&per_page=100", check=False) or "[]")
+    todo = [p["number"] for p in prs if p["head"]["ref"].startswith("pool-") and not p["draft"]
+            and not failed_before(p["number"], p["head"]["sha"])]
+    return todo[:limit]
+
+
 def check_open(max_ram, stay_minutes=45, limit_minutes=270):
-    """Check open pool pull requests one by one, oldest first, looking again after each one, so batches
+    """For running by hand (the workflow checks them side by side): check open pool pull requests one by one, oldest first, looking again after each one, so batches
     that arrive meanwhile are picked up too. Stays a while after the last one in case more arrive, and
     updates the results page at most every 10 minutes while it works."""
     import time
@@ -114,7 +122,10 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--note", action="store_true", help="comment on the pull request when it is not merged")
     ap.add_argument("--max-ram", type=float, default=12)
+    ap.add_argument("--list", type=int, metavar="N", help="print up to N pull requests that need a check, as JSON")
     args = ap.parse_args()
+    if args.list:
+        return print(json.dumps(waiting(args.list)))
     if args.open:
         return check_open(args.max_ram)
     if args.pr is None:
@@ -206,9 +217,11 @@ def main():
         env_id = ["-c", f"user.name={login}", "-c", f"user.email={login}@users.noreply.github.com"]
         git(*env_id, "commit", "-q", "-m", f"Pool results from {login}: {len(good)} of {len(paths)} reproduced (#{args.pr})\n\n"
             "Published by the pool check; the results that came out different stay out.")
-        for attempt in range(4):
+        import random, time
+        for attempt in range(8):                  # other checks publish at the same time
             if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=ROOT).returncode == 0:
                 break
+            time.sleep(random.uniform(2, 10))
             git("pull", "-q", "--rebase", "origin", "main")
         else:
             raise SystemExit("Could not publish the results: main kept changing. The next run tries again.")

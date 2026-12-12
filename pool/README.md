@@ -28,7 +28,7 @@ You need a free [GitHub account](https://github.com/signup). It is your name on 
   ```
   python pool/run.py --name YOUR_GITHUB_NAME --workers auto --forever --submit
   ```
-  Every few minutes GitHub runs every job of each new pull request again. The results that come out the same are published by themselves; nobody has to press anything. Use `--batch 64` (or any number) for smaller pull requests. Results you already computed can be sent with `python pool/submit.py`. If you are not a project member, GitHub first makes your own copy of the project (a fork); this happens by itself.
+  As soon as a pull request arrives, GitHub runs every job in it again, up to ten pull requests at a time. The results that come out the same are published by themselves; nobody has to press anything. Use `--batch 64` (or any number) for smaller pull requests. Results you already computed can be sent with `python pool/submit.py`. If you are not a project member, GitHub first makes your own copy of the project (a fork); this happens by itself.
 - **In the browser:** open [pool/results on GitHub](https://github.com/vasmehan/genesisslicer/upload/main/pool/results), drag in your new `.json` files and press **Propose changes**, then **Create pull request**. GitHub makes the fork for you.
 
 The automatic check then runs your new jobs again, with the project's own code, never with code from the pull request. When a pull request only adds new result files, every result that reproduces is published. If a few come out different, they are left out, the pull request is closed with a list of them, and their jobs stay open for anyone. Anything else (a changed or deleted file) stays open for a person to look at.
