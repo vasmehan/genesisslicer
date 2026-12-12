@@ -10,10 +10,13 @@ Run simulation jobs on your own computer and help the project move faster. It is
    python -m pip install -r pool/requirements.txt
    ```
    On Windows, if `python` is not found, use `py` instead.
-3. Run jobs:
+3. Run jobs on every processor core and keep going until you press Ctrl+C:
    ```
-   python pool/run.py --name YOUR_GITHUB_NAME --count 3
+   python pool/run.py --name YOUR_GITHUB_NAME --workers auto --forever
    ```
+   Or try a single job first: `python pool/run.py --name YOUR_GITHUB_NAME`.
+
+With `--forever` the runner moves on to the next batch when one runs out, then to checks of other people's results, and fetches new jobs with `git pull` every half hour (if you got the code with git clone). Results that finished are always saved, even when you stop it. `--workers 4` limits it to 4 jobs at a time if you want to keep the computer free for other work.
 
 Each finished job leaves a file in `pool/results/`. Send those files as a pull request. That's all.
 
