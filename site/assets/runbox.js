@@ -43,10 +43,11 @@
       '<ol>' +
       '<li><p>Get the code (or <a href="https://github.com/vasmehan/genesisslicer/archive/refs/heads/main.zip">download the ZIP</a> and unzip it). If you already have it, use <code>git pull</code> in that folder instead.</p><div class="cmd"><code data-c="1"></code><button type="button">Copy</button></div></li>' +
       '<li><p>Go into the folder and install once:</p><div class="cmd"><code data-c="2"></code><button type="button">Copy</button></div></li>' +
-      '<li><p>Run jobs on every processor core, and keep going. Stop any time with Ctrl+C; finished results are kept:</p><div class="cmd"><code data-c="3"></code><button type="button">Copy</button></div>' +
+      '<li><p>Once: make a free <a href="https://github.com/signup">GitHub account</a>, install the <a href="https://cli.github.com">GitHub CLI</a> and log in, so your results are sent by themselves:</p><div class="cmd"><code>gh auth login</code><button type="button">Copy</button></div></li>' +
+      '<li><p>Run jobs on every processor core and keep going. Each result is sent the moment it is done. Stop any time with Ctrl+C:</p><div class="cmd"><code data-c="3"></code><button type="button">Copy</button></div>' +
       '<p style="margin-top:6px">Just want to try one? Use this instead:</p><div class="cmd"><code data-c="4"></code><button type="button">Copy</button></div></li>' +
       '</ol>' +
-      '<p class="after">When it is done, send the new files from <code>pool/results/</code> as a pull request, or open an issue and attach them. They are checked again automatically, then your name appears in the list. ' +
+      '<p class="after">No GitHub CLI? Leave out <code>--submit</code> and <a href="https://github.com/vasmehan/genesisslicer/upload/main/pool/results">upload the files from <code>pool/results/</code> in the browser</a>. Every result is run again automatically before it counts, then your name appears in the list. ' +
       'Full guide: <a href="https://github.com/vasmehan/genesisslicer/tree/main/pool">pool/README</a>.</p>';
     var input = box.querySelector("input"), osg = box.querySelector(".os"), note = box.querySelector(".osnote");
     input.value = name;
@@ -60,7 +61,7 @@
       var n = clean(input.value) || "YOUR_GITHUB_NAME", py = OS[os].py;
       box.querySelector('[data-c="1"]').textContent = "git clone https://github.com/vasmehan/genesisslicer; cd genesisslicer";
       box.querySelector('[data-c="2"]').textContent = py + " -m pip install -r pool/requirements.txt";
-      box.querySelector('[data-c="3"]').textContent = py + " pool/run.py --name " + n + " --workers auto --forever";
+      box.querySelector('[data-c="3"]').textContent = py + " pool/run.py --name " + n + " --workers auto --forever --submit";
       box.querySelector('[data-c="4"]').textContent = py + " pool/run.py --name " + n;
       note.textContent = OS[os].note;
       osg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.os === os ? "true" : "false"); });

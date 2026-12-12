@@ -9,10 +9,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pool-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,8 +25,19 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Run every new or changed result again
+      - name: Only result files may change
+        run: |
+          other=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -v -E '^pool/(results|checks)/[^/]+\.json$' || true)
+          if [ -n "$other" ]; then echo "This pull request changes more than result files:"; echo "$other"; exit 1; fi
+      # Files that already passed in an earlier run of this pull request are not run again,
+      # so each new push only costs the new results.
+      - uses: actions/cache@v4
+        with:
+          path: .pool-validated.json
+          key: pool-validated-${{ github.event.pull_request.number }}-${{ github.run_id }}
+          restore-keys: pool-validated-${{ github.event.pull_request.number }}-
+      - name: Run every new result again
         run: |
           files=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'pool/results/*.json' 'pool/checks/*.json')
           if [ -z "$files" ]; then echo "No result files changed."; exit 0; fi
-          python pool/validate.py $files
+          python pool/validate.py --cache .pool-validated.json $files

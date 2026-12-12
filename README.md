@@ -39,10 +39,10 @@ Anyone can run simulation jobs at home, for free, with one command, and appear o
 
 ```
 python -m pip install -r pool/requirements.txt
-python pool/run.py --name YOUR_GITHUB_NAME --workers auto --forever
+python pool/run.py --name YOUR_GITHUB_NAME --workers auto --forever --submit
 ```
 
-That uses every processor core and keeps going until you press Ctrl+C. Any Python from 3.10 up works, including 3.14.
+That uses every processor core, keeps going until you press Ctrl+C, and sends each result as soon as it is done (after `gh auth login` once; see [pool/README.md](pool/README.md#sending-your-results)). Any Python from 3.10 up works, including 3.14.
 
 Batch **sweep1** (5 parts × 5 infill densities, 10% to 40%) was run once as a test: 25 of 25 jobs, 187 seconds of CPU time, 0 AI tokens, $0. Every result reproduced when run again. Two jobs ended up with unequal plastic and do not count until they are fixed.
 

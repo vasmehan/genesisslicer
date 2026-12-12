@@ -339,6 +339,7 @@ time on a laptop                10.7 s</pre></div>
 <div class="chart"><h3 class="mini">How we stop fake results</h3><ul style="margin:0;padding-left:18px;display:grid;gap:7px">
 <li><b>Run again before it counts:</b> each pull request with results starts an automatic check that runs every job again on GitHub's computers.</li>
 <li><b>Numbers must match:</b> every metric within a small tolerance, or the pull request fails.</li>
+<li><b>Results only:</b> a pool pull request may only add result files.</li>
 <li><b>Settings can't change:</b> the job in the file must be exactly the job in the list.</li>
 <li><b>Hash check:</b> each file carries a fingerprint of its numbers.</li>
 <li><b>Second computers:</b> checks by other volunteers confirm results twice.</li>

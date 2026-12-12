@@ -8,6 +8,7 @@
   python pool/run.py --all                                         run every open job, then stop
   python pool/run.py --verify --count 3                            re-run 3 finished jobs of other people as checks
   (when every job is taken, the runner moves to the next batch, then to checks, so there is always work)
+  add --submit to send each result as soon as it is done (needs the GitHub CLI, gh, logged in once)
   add --announce to show on the site, live, that you are computing
   (needs the GitHub CLI, gh, logged in as you; it posts a short public note)
 
@@ -96,11 +97,23 @@ def _next_jobs(n, busy, me, args, force_verify):
 
 
 def _git_pull():
+    """Fetch new batches. Result files that are already in the project (yours, merged) are not in the way."""
     if not (ROOT / ".git").exists():
         return "not a git folder (downloaded as ZIP), so no new batches are fetched automatically"
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, timeout=120)
     try:
-        r = subprocess.run(["git", "pull", "--ff-only", "-q"], cwd=ROOT, capture_output=True, text=True, timeout=120)
-        return "fetched the latest jobs" if r.returncode == 0 else "could not update (" + (r.stderr.strip().splitlines() or ["git error"])[-1] + ")"
+        if git("fetch", "-q", "origin", "main").returncode != 0:
+            return "could not reach GitHub, will try again later"
+        upstream = set(git("ls-tree", "-r", "--name-only", "FETCH_HEAD", "--", "pool/results", "pool/checks").stdout.split())
+        for line in git("status", "--porcelain", "--untracked-files=all", "--", "pool/results", "pool/checks").stdout.splitlines():
+            path = line[3:].strip()
+            if line.startswith("??") and path in upstream:
+                theirs = git("show", f"FETCH_HEAD:{path}").stdout
+                if (ROOT / path).read_text() == theirs:
+                    (ROOT / path).unlink()     # the same file is now in the project
+        r = git("merge", "--ff-only", "-q", "FETCH_HEAD")
+        return "fetched the latest jobs" if r.returncode == 0 else "could not update this folder automatically (run 'git pull' yourself later)"
     except (OSError, subprocess.TimeoutExpired):
         return "could not run git"
 
@@ -141,6 +154,8 @@ def main():
                     help="jobs to run side by side: a number, or 'auto' for one per processor core")
     ap.add_argument("--forever", action="store_true",
                     help="keep going: next batch, then checks, fetch new jobs with git pull now and then; stop with Ctrl+C")
+    ap.add_argument("--submit", action="store_true",
+                    help="send each result to the project as soon as it is done, in your one pull request (needs the GitHub CLI, gh, logged in once)")
     ap.add_argument("--announce", action="store_true",
                     help="show on the project site that you are computing (posts a short public note with your own GitHub CLI)")
     args = ap.parse_args()
@@ -181,6 +196,32 @@ def main():
     last_pull = time.time()
     said_checks = said_idle = False
 
+    sender = {"thread": None, "again": False}
+
+    def send(wait=False):
+        """Send new results in the background, so computing never waits. Several finished at once go together."""
+        import threading
+        from submit import submit
+
+        def worker():
+            while True:
+                sender["again"] = False
+                try:
+                    submit(quiet_ok=True)
+                except Exception as e:    # sending never stops the computing
+                    print(f"Could not send the results this time: {e}. Will try again with the next result; nothing is lost.")
+                if not sender["again"]:
+                    break
+
+        t = sender["thread"]
+        if t is not None and t.is_alive():
+            sender["again"] = True        # a send is running; send the newest results right after it
+        else:
+            sender["thread"] = threading.Thread(target=worker, daemon=True)
+            sender["thread"].start()
+        if wait and sender["thread"] is not None:
+            sender["thread"].join()
+
     def start(job, verify):
         nonlocal n
         n += 1
@@ -205,11 +246,16 @@ def main():
             jobs_done += 1
         prefix = "" if k is None else f"[{k}] finished  {'check ' if verify else ''}{_describe(job)}   "
         print(prefix + line)
+        if args.submit:
+            send()
         if pool is not None:
             print(f"      so far: {jobs_done} job(s), {checks_done} check(s), {cpu / 60:.1f} CPU min in {(time.time() - t0) / 60:.1f} min")
 
     try:
         while True:
+            if args.forever and time.time() - last_pull > 1800:
+                print("git pull:", _git_pull())
+                last_pull = time.time()
             started = n
             want = (workers - len(running)) if limit is None else min(workers - len(running), limit - n)
             if want > 0:
@@ -249,9 +295,6 @@ def main():
                 print("git pull:", _git_pull())
                 last_pull = time.time()
                 continue
-            if args.forever and time.time() - last_pull > 1800:
-                print("git pull:", _git_pull())
-                last_pull = time.time()
     except KeyboardInterrupt:
         print("\nStopping (Ctrl+C). Results that finished are saved; jobs still running are dropped.")
         if pool is not None:
@@ -269,7 +312,12 @@ def main():
             print(f"{agree} of {checks_done} check(s) matched the first run.")
         if args.announce:
             print("Your progress was shown live on the project site.")
-        print("Send them as a pull request. They are checked again automatically, then you appear on the results page.")
+        if args.submit:
+            print("Sending the last results ...")
+            send(wait=True)
+        else:
+            print("Send them as a pull request (python pool/submit.py does it in one step). They are checked again automatically,")
+            print("then you appear on the results page.")
         print("Thank you for computing for GenesisSlicer!")
 
 

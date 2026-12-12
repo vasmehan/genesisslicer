@@ -18,7 +18,20 @@ Run simulation jobs on your own computer and help the project move faster. It is
 
 With `--forever` the runner moves on to the next batch when one runs out, then to checks of other people's results, and fetches new jobs with `git pull` every half hour (if you got the code with git clone). Results that finished are always saved, even when you stop it. `--workers 4` limits it to 4 jobs at a time if you want to keep the computer free for other work.
 
-Each finished job leaves a file in `pool/results/`. Send those files as a pull request. That's all.
+Each finished job leaves a file in `pool/results/`. Then send them to the project (see below). That's all.
+
+## Sending your results
+
+You need a free [GitHub account](https://github.com/signup). It is your name on the leaderboard, and it helps keep results honest. Pick one way:
+
+- **Automatic (best):** install the [GitHub CLI](https://cli.github.com) and run `gh auth login` once. Then add `--submit` and every result is sent the moment its job finishes:
+  ```
+  python pool/run.py --name YOUR_GITHUB_NAME --workers auto --forever --submit
+  ```
+  You get one pull request, and every new result is added to it. Results you already computed can be sent with `python pool/submit.py`. If you are not a project member, GitHub first makes your own copy of the project (a fork); this happens by itself.
+- **In the browser:** open [pool/results on GitHub](https://github.com/vasmehan/genesisslicer/upload/main/pool/results), drag in your new `.json` files and press **Propose changes**, then **Create pull request**. GitHub makes the fork for you.
+
+The automatic check then runs your new jobs again. A file that already passed is not run again when you add more, so the check keeps up. A pull request may only add result files; anything else fails the check.
 
 This is what it looks like (a real run):
 

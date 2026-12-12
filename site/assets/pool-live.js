@@ -76,9 +76,18 @@
     return it;
   }
 
-  function render(running, done, total, finished) {
+  function render(running, done, total, finished, sent) {
     while (tr.firstChild) tr.removeChild(tr.firstChild);
     var n = 0;
+    (sent || []).forEach(function (p) {
+      var it = el("span", "it");
+      it.appendChild(el("span", "nm", nice(p.who), hue(p.who)));
+      it.appendChild(el("span", null, "sent"));
+      it.appendChild(el("span", "gn", p.what));
+      it.appendChild(el("span", null, "· being checked"));
+      if (p.t) it.appendChild(el("span", "tm", ago(p.t)));
+      tr.appendChild(it); n++;
+    });
     running.forEach(function (r) { tr.appendChild(item(r.who, "is computing", job(r.job), null, null)); n++; });
     done.slice(0, 12).forEach(function (d) { tr.appendChild(item(d.who, "finished", job(d.job), d.gain, d.t)); n++; });
     if (total) {
@@ -120,7 +129,20 @@
     return { running: running, done: done };
   }
 
-  var pool = null;
+  var pool = null, sent = [];
+  function refreshPRs() {
+    return fetch("https://api.github.com/repos/" + REPO + "/pulls?state=open&per_page=30", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        sent = (list || []).map(function (p) {
+          var m = /^Pool results from ([A-Za-z0-9-]+): (\d+) result\(s\), (\d+) check\(s\)$/.exec(p.title || "");
+          if (!m || !p.user || p.user.login.toLowerCase() !== m[1].toLowerCase()) return null;
+          var what = m[2] + " result" + (m[2] === "1" ? "" : "s") + (m[3] !== "0" ? " and " + m[3] + " check" + (m[3] === "1" ? "" : "s") : "");
+          return { who: p.user.login, what: what, t: Date.parse(p.updated_at) };
+        }).filter(Boolean);
+      })
+      .catch(function () {});
+  }
   function refresh() {
     var since = new Date(Date.now() - 3 * 86400e3).toISOString();
     var api = "https://api.github.com/repos/" + REPO + "/issues/" + ISSUE + "/comments?per_page=100&since=" + since;
@@ -132,9 +154,9 @@
         var seen = {}, done = [];
         a.done.concat(b.done).forEach(function (d) { var k = d.who + d.job; if (!seen[k]) { seen[k] = 1; done.push(d); } });
         done.sort(function (p, q) { return (q.t || 0) - (p.t || 0); });
-        render(a.running, done, b.total, b.finished);
+        render(a.running, done, b.total, b.finished, sent);
       })
-      .catch(function () { var b = pool ? fromPool(pool) : { done: [], total: 0, finished: 0 }; render([], b.done, b.total, b.finished); });
+      .catch(function () { var b = pool ? fromPool(pool) : { done: [], total: 0, finished: 0 }; render([], b.done, b.total, b.finished, sent); });
   }
 
   function start() {
@@ -142,8 +164,9 @@
     document.body.appendChild(bar);
     document.body.classList.add("gs-live-on");
     render([], [], 0, 0);
-    fetch(poolUrl).then(function (r) { return r.ok ? r.json() : null; }).then(function (P) { pool = P; refresh(); }).catch(refresh);
-    setInterval(refresh, 90e3); /* unauthenticated GitHub API: 60 requests an hour per visitor */
+    fetch(poolUrl).then(function (r) { return r.ok ? r.json() : null; }).then(function (P) { pool = P; return refreshPRs(); }).then(refresh, refresh);
+    /* unauthenticated GitHub API: 60 requests an hour per visitor; two calls every 3 minutes stays well under it */
+    setInterval(function () { refreshPRs().then(refresh); }, 180e3);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

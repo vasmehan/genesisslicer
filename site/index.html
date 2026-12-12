@@ -441,6 +441,7 @@ time on a laptop                10.7 s</pre>
             <ul class="checklist">
               <li><strong>Run again before it counts.</strong> Every pull request with results starts an automatic GitHub check that runs each job again from scratch on GitHub's computers.</li>
               <li><strong>Numbers must match.</strong> Every metric has to come out the same within a small tolerance, or the pull request fails.</li>
+              <li><strong>Results only.</strong> A pull request from the pool may only add result files; one that touches code fails the check.</li>
               <li><strong>Settings can't be changed.</strong> The job inside the file must be exactly the job in the list.</li>
               <li><strong>Hash check.</strong> Each file carries a fingerprint of its numbers; an edited file no longer matches it.</li>
               <li><strong>Second computers.</strong> Checks by other volunteers run the same job again, so each result can be confirmed twice.</li>
