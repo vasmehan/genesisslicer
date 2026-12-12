@@ -1,0 +1,42 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "heavy1-hook-10-t0-r3-s75",
+    "batch": "heavy1",
+    "part": "hook",
+    "infill_pct": 10,
+    "load_angle_deg": 0,
+    "walls": 2,
+    "grid_spacing_mm": 9.0,
+    "max_triangle_area_mm2": 0.3,
+    "refine": 3,
+    "engine": 2,
+    "shift": 0.75,
+    "elements": 312832,
+    "ram_gb": 3
+  },
+  "metrics": {
+    "elements": 312832,
+    "peak_stress_mpa": 17.5,
+    "grid_length_mm": 163.8,
+    "stress_length_mm": 171.0,
+    "length_diff_pct": 4.4,
+    "stress_line_spacing_mm": 9.97,
+    "grid_alignment_pct": 48.7,
+    "stress_alignment_pct": 95.0,
+    "gain_pts": 46.3
+  },
+  "contributor": "vasmehan",
+  "seconds": 67.6,
+  "code_version": "f449e44",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-12T22:10:35Z",
+  "sha256": "8188c92ea378e08d6ebe6dcbef7d34a56981805bdeaba78f737f0331d9095a61"
+}
