@@ -318,6 +318,7 @@ Every result is run again automatically before it counts. When all jobs are take
 {''.join(f'<div style="margin-top:10px">🧠 <b>Big-memory batch {e(h["batch"])}:</b> {h["done"]} of {h["total"]} done, for computers with lots of memory (jobs need up to {h["ram_gb_max"]} GB). Add <code>--heavy</code> to the run command.' + (f' {h["waiting_for_second_computer"]} wait for a second big computer to confirm them.' if h["waiting_for_second_computer"] else '') + '</div>' for h in P.get("heavy", []))}</div>
 
 <h3 class="mini" style="margin-top:22px">Every result, as it comes in</h3>
+<p style="margin:0 0 6px"><a href="../gallery/"><b>Open the full gallery →</b></a> every picture, with filters by part, infill, load angle and walls.</p>
 <div data-gallery data-pool="pool.json" data-thumbs="thumbs/" data-cards="12"><p class="muted">The live gallery needs JavaScript; the lists below show the same results.</p></div>
 
 <div data-runbox style="margin-bottom:18px"><p>Run jobs yourself: see <a href="{REPO}/tree/main/pool">pool/README</a>.</p></div>
@@ -424,7 +425,7 @@ def write_page(meta, path):
 <meta property="og:description" content="Infill that follows the load: +{avg_gain:.0f} points more infill along the load than a grid, with the same plastic. Simulation only.">
 <style>{CSS}</style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{SITE}">{LOGO}<span>GenesisSlicer</span></a>
-<nav><a href="#chart">Results</a><a href="#parts" class="opt">Parts</a><a href="#pool" class="opt">Pool</a><a href="#compute" class="opt">Compute log</a><a href="#help">Help</a><a href="{REPO}">Code</a><a href="{SITE}">Project</a></nav></div></header>
+<nav><a href="#chart">Results</a><a href="#parts" class="opt">Parts</a><a href="#pool" class="opt">Pool</a><a href="#compute" class="opt">Compute log</a><a href="#help">Help</a><a href="../gallery/">Gallery</a><a href="{REPO}">Code</a><a href="{SITE}">Project</a></nav></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <span class="eyebrow"><span class="dot"></span>Round {meta['round']} · simulation · {meta['date']}</span>

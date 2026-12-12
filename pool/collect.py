@@ -90,8 +90,37 @@ def main():
            "gallery_names": names, "gallery": gallery,
            "jobs": cur["jobs"], "batches": batches}
     (ROOT / "results" / "pool.json").write_text(json.dumps(out, indent=2))
+    write_gallery(done, jobs_by_id, names)
     print(f"Batch {cur['batch']}: {cur['done']} of {cur['total']} jobs done. All batches: {len(done)} results, "
           f"{len(checks)} checks, {len(people)} contributor(s)")
+
+
+GALLERY_FIELDS = ["id", "batch", "part", "infill_pct", "load_angle_deg", "walls", "shift", "refine", "mesh_mm2",
+                  "gain_pts", "grid_alignment_pct", "stress_alignment_pct", "grid_length_mm", "stress_length_mm",
+                  "length_diff_pct", "same_plastic", "elements", "peak_stress_mpa", "stress_line_spacing_mm",
+                  "who", "finished_utc", "picture", "checked", "seconds"]
+
+
+def write_gallery(done, jobs_by_id, names):
+    """results/gallery.json for the gallery page (genesisslicer.com/gallery/): every accepted result with the
+    settings the page filters on and the numbers it shows, one compact row each, newest first."""
+    rows = []
+    for jid, d in sorted(done.items(), key=lambda x: x[1].get("finished_utc") or "", reverse=True):
+        j = jobs_by_id.get(jid, {})
+        p = jid.split("-")
+        rows.append([jid, j.get("batch", p[0]), j.get("part", p[1]), j.get("infill_pct"),
+                     j.get("load_angle_deg", 0), j.get("walls", 2), j.get("shift", 0.0), j.get("refine", 0),
+                     j.get("max_triangle_area_mm2"),
+                     d.get("gain_pts"), d.get("grid_alignment_pct"), d.get("stress_alignment_pct"),
+                     d.get("grid_length_mm"), d.get("stress_length_mm"), d.get("length_diff_pct"),
+                     int(bool(d.get("mass_matched"))), d.get("elements"), d.get("peak_stress_mpa"),
+                     d.get("stress_line_spacing_mm"), names.index(d.get("contributor") or "anonymous"),
+                     d.get("finished_utc") or "",
+                     int((ROOT / "results" / "thumbs" / f"{jid}.svg").exists()),
+                     int(any(c["matches"] for c in d.get("checked_by", []))), d.get("seconds")])
+    out = {"format": "genesis-gallery/1", "fields": GALLERY_FIELDS, "names": names,
+           "mass_tolerance_pct": MASS_TOL, "rows": rows}
+    (ROOT / "results" / "gallery.json").write_text(json.dumps(out, separators=(",", ":")).replace("],[", "],\n["))
 
 
 if __name__ == "__main__":
