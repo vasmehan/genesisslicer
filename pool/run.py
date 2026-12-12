@@ -44,7 +44,7 @@ if _missing:
              "then run this again.")
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from pooljob import (POOL, ROOT, load_jobs, open_jobs, all_jobs, run_job, record, announce, compare,
+from pooljob import (POOL, ROOT, load_jobs, open_jobs, sent_job_ids, all_jobs, run_job, record, announce, compare,
                      heavy_open_jobs, needs_second_computer, result_is_current)
 
 OUT = POOL / "results"
@@ -139,6 +139,9 @@ def _check_candidates(me, named, heavy=False):
     return todo
 
 
+SENT = set()   # jobs already sent by any computer and waiting for the check; refreshed with every git pull
+
+
 def _next_jobs(n, busy, me, args, force_verify, mem=None):
     """Up to n jobs that are not running yet.
 
@@ -164,12 +167,19 @@ def _next_jobs(n, busy, me, args, force_verify, mem=None):
         return picks
     if not force_verify:
         cur = load_jobs()["batch"]
-        fresh = [j for j in open_jobs() if j["id"] not in busy]
+        fresh = [j for j in open_jobs() if j["id"] not in busy and j["id"] not in SENT]
         random.shuffle(fresh)             # spread volunteers over different jobs
         fresh.sort(key=lambda j: j["batch"] != cur)
         if fresh:
             return picks + [(j, False) for j in fresh[:n]]
     return picks + [(j, True) for j in _check_candidates(me, bool(args.name)) if j["id"] not in busy][:n]
+
+
+def _refresh_sent():
+    global SENT
+    SENT = sent_job_ids()
+    if SENT:
+        print(f"{len(SENT)} job(s) already sent by someone and waiting for the check; this computer skips them.")
 
 
 def _git_pull():
@@ -298,6 +308,7 @@ def main():
     cpu = 0.0
     t0 = time.time()
     last_pull = time.time()
+    _refresh_sent()
     said_checks = said_idle = False
 
     sender = {"thread": None, "again": False, "min": 0}
@@ -365,7 +376,7 @@ def main():
     try:
         while True:
             if args.forever and time.time() - last_pull > 1800:
-                print("git pull:", _git_pull())
+                print("git pull:", _git_pull()); _refresh_sent()
                 last_pull = time.time()
             started = n
             want = (workers - len(running)) if limit is None else min(workers - len(running), limit - n)
@@ -427,7 +438,7 @@ def main():
                     print("Nothing to run right now. Waiting for new jobs (checking every 10 minutes). Press Ctrl+C to stop.")
                     said_idle = True
                 time.sleep(600)
-                print("git pull:", _git_pull())
+                print("git pull:", _git_pull()); _refresh_sent()
                 last_pull = time.time()
                 continue
     except KeyboardInterrupt:

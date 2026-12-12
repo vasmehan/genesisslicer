@@ -60,6 +60,25 @@ def open_jobs():
     return [j for b in q[cur:] for j in _open(b)]
 
 
+def sent_job_ids():
+    """Jobs whose result already waits in an open pool pull request (sent by any computer), so another
+    computer does not run them again. Needs the GitHub CLI; without it, or offline, nothing is known."""
+    def gh(path, jq):
+        try:
+            r = subprocess.run(["gh", "api", path, "--jq", jq], capture_output=True, text=True, timeout=60)
+            return r.stdout.split() if r.returncode == 0 else []
+        except (OSError, subprocess.SubprocessError):
+            return []
+    out = set()
+    for n in gh(f"repos/{REPO}/pulls?state=open&per_page=100", '.[] | select(.head.ref | startswith("pool-")) | .number'):
+        for page in range(1, 20):
+            names = gh(f"repos/{REPO}/pulls/{n}/files?per_page=100&page={page}", ".[].filename")
+            out.update(pathlib.PurePosixPath(f).stem for f in names if f.startswith("pool/results/"))
+            if len(names) < 100:
+                break
+    return out
+
+
 def heavy_batches():
     """Big-memory batches. They are kept apart from the normal queue: only runners with enough memory take them."""
     d = _jobs_file()

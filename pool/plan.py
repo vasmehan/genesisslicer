@@ -73,6 +73,11 @@ def extend(path=POOL / "jobs.json"):
     d = json.loads(path.read_text())
     have = {b["batch"] for b in d["batches"]}
     done = {f.stem for f in (POOL / "results").glob("*.json")}
+    try:
+        from pooljob import sent_job_ids
+        done |= sent_job_ids()             # results already sent and waiting for the check
+    except ImportError:
+        pass
     open_n = sum(1 for k in d["queue"] for b in d["batches"] if b["batch"] == k for j in b["jobs"] if j["id"] not in done)
     nxt = next((f for f in PLAN if f.__name__ not in have), None)
     if nxt is None or open_n >= LOW:

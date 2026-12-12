@@ -70,6 +70,8 @@ Add `--announce`. If the [GitHub CLI](https://cli.github.com) is installed and y
 python pool/run.py --name YOUR_GITHUB_NAME --count 3 --announce
 ```
 
+Two computers never have to repeat each other's work: with the GitHub CLI logged in, the runner skips jobs whose results someone already sent and that wait for the check (it looks again with every `git pull`, about every 30 minutes). Running two copies on one computer does not help, because one already uses every core.
+
 ## What happens to your results
 
 - A GitHub check runs every job in your pull request again (`pool/validate.py`). The settings must be unchanged, the file's hash must match, and every number must come out the same within a small tolerance.
