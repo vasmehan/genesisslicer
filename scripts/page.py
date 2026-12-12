@@ -300,7 +300,7 @@ def _pool(folder):
 
     names = [_display(b["name"]) for b in P.get("leaderboard", [])]
     thanks = ", ".join(e(n) for n in names[:12]) + (f" and {len(names) - 12} more" if len(names) > 12 else "") or "the first volunteer"
-    older = [b for b in P.get("batches", []) if b["batch"] != P["batch"]]
+    older = [b for b in P.get("batches", []) if b["batch"] != P["batch"] and not b.get("heavy")]
     older_txt = " · ".join(f"batch {e(b['batch'])}: {b['done']} of {b['total']} done" for b in older)
     odd = sum(1 for j in P["jobs"] if j["result"] and not j["result"]["mass_matched"])
     newest = (P.get("feed") or [{}])[0].get("finished_utc") or ""
@@ -312,7 +312,10 @@ Every result is run again automatically before it counts. When all jobs are take
 <div class="thanks"><div class="big">🎉 Thank you, {thanks}!</div>
 <div><b>Batch {e(P['batch'])}:</b> {e(P['title'])}</div>
 <div>{P['done']} of {P['total']} jobs done · {P.get('checks', 0)} checks · {P['cpu_seconds']/60:.1f} CPU minutes in all · 0 AI tokens · $0{(' · ' + older_txt) if older_txt else ''}</div>
-<div class="bar" style="height:12px;margin-top:12px;background:rgba(255,255,255,.35)"><i style="width:{max(pct, 1):.1f}%;background:#fff"></i></div></div>
+<div class="bar" style="height:12px;margin-top:12px;background:rgba(255,255,255,.35)"><i style="width:{max(pct, 1):.1f}%;background:#fff"></i></div>
+{f'<div style="margin-top:10px">🧭 <b>Simulation phase:</b> {P["phase_done"]} of {P["phase_total"]} jobs done. New batches open by themselves from a fixed plan when jobs run low. After that come real prints and breaking tests.</div>' if P.get("phase_total") else ''}
+{f'<div style="margin-top:10px">🔁 <b>Starting over, honestly:</b> {P["unverified"]} earlier results are set aside because about 1 in 5 came out different on another computer. The jobs are open again with code that gives every computer the same numbers, and only results that a rerun confirms are shown.</div>' if P.get("unverified") else ''}
+{''.join(f'<div style="margin-top:10px">🧠 <b>Big-memory batch {e(h["batch"])}:</b> {h["done"]} of {h["total"]} done, for computers with lots of memory (jobs need up to {h["ram_gb_max"]} GB). Add <code>--heavy</code> to the run command.' + (f' {h["waiting_for_second_computer"]} wait for a second big computer to confirm them.' if h["waiting_for_second_computer"] else '') + '</div>' for h in P.get("heavy", []))}</div>
 
 <div data-runbox style="margin-bottom:18px"><p>Run jobs yourself: see <a href="{REPO}/tree/main/pool">pool/README</a>.</p></div>
 

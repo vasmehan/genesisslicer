@@ -127,16 +127,29 @@ def tilt_load(part, degrees):
     return dataclasses.replace(part, regions=regions)
 
 
-def analyze(part, max_area=0.8, spacing=GRID_SPACING, load_angle=0, walls=2):
-    """Stress field, both infills and the comparison numbers for one part."""
+def refine_mesh(v, tri, times):
+    """Split every triangle into four, `times` times over (same shape, 4x the triangles each time)."""
+    if not times:
+        return v, tri
+    from skfem import MeshTri
+    m = MeshTri(np.ascontiguousarray(np.asarray(v, float).T), np.ascontiguousarray(np.asarray(tri, dtype=np.int64).T)).refined(int(times))
+    return m.p.T, m.t.T
+
+
+def analyze(part, max_area=0.8, spacing=GRID_SPACING, load_angle=0, walls=2, refine=0, engine=1, shift=0.0):
+    """Stress field, both infills and the comparison numbers for one part.
+
+    engine 2 rounds the stress field so every computer gets the same stress lines (see StressField);
+    shift moves the first stress line sideways by that part of the spacing, for another valid layout."""
     part = tilt_load(part, load_angle)
     v, tri = triangulate(part.profile, max_area, key=part.key)
+    v, tri = refine_mesh(v, tri, refine)
     sim = simulate(part, v, tri)
-    field = StressField(sim)
+    field = StressField(sim, stable=engine >= 2)
     reg = infill_region(part.profile, walls, LINE_W)
     grid = grid_infill(reg, spacing)
     Lg = total_length(grid)
-    d, lines, Ls = matched_stress_lines(field, reg, Lg, spacing)
+    d, lines, Ls = matched_stress_lines(field, reg, Lg, spacing, shift=shift)
     return {
         "sim": sim, "field": field, "grid": grid, "lines": lines, "d": d, "Lg": Lg, "Ls": Ls,
         "elements": len(tri),

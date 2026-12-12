@@ -5,7 +5,8 @@ pull request whose automatic check (pool/validate.py) passed.
 """
 import json, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from pooljob import POOL, ROOT, load_jobs, all_batches, queue
+from plan import phase_total, PHASE
+from pooljob import POOL, ROOT, load_jobs, all_batches, all_jobs, queue, heavy_batches, needs_second_computer
 
 MASS_TOL = 2.5   # percent difference in total line length that still counts as "same plastic"
 
@@ -31,10 +32,16 @@ def main():
         if c["job"] in done:
             done[c["job"]].setdefault("checked_by", []).append({"name": c["contributor"], "matches": c["matches"]})
 
+    # A result too big for GitHub's check computers counts only once someone else's check matches it.
+    jobs_by_id = all_jobs()
+    for jid, d in done.items():
+        if needs_second_computer(jobs_by_id.get(jid, {})):
+            d["confirmed"] = any(c["matches"] for c in d.get("checked_by", []))
+
     batches = []
     for b in all_batches():
         rows = [{**j, "result": done.get(j["id"])} for j in b["jobs"]]
-        batches.append({"batch": b["batch"], "title": b["title"], "total": len(rows),
+        batches.append({"batch": b["batch"], "title": b["title"], "total": len(rows), "heavy": bool(b.get("heavy")),
                         "done": sum(1 for r in rows if r["result"]), "jobs": rows})
     cur = next(b for b in batches if b["batch"] == current["batch"])
 
@@ -63,8 +70,16 @@ def main():
     out = {"batch": cur["batch"], "title": cur["title"], "total": cur["total"], "done": cur["done"],
            "all_jobs_done": len(done),
            "open_in_queue": sum(1 for b in queue() for j in b["jobs"] if j["id"] not in done),
-           "queue": [b["batch"] for b in queue()], "checks": len(checks), "checks_matching": sum(c["matches"] for c in checks),
+           "queue": [b["batch"] for b in queue()],
+           "heavy": [{"batch": b["batch"], "title": b["title"], "total": len(b["jobs"]),
+                      "done": sum(1 for j in b["jobs"] if j["id"] in done),
+                      "waiting_for_second_computer": sum(1 for j in b["jobs"] if done.get(j["id"], {}).get("confirmed") is False),
+                      "ram_gb_max": max(j.get("ram_gb", 0) for j in b["jobs"])} for b in heavy_batches()], "checks": len(checks), "checks_matching": sum(c["matches"] for c in checks),
            "contributors": people,
+           # results set aside on 12 Dec 2026 until a rerun confirms them (see pool/unverified/README.md)
+           "phase_total": phase_total(),
+           "phase_done": sum(1 for jid in done if jid.split("-")[0] in PHASE),
+           "unverified": len(list((POOL / "unverified" / "results").glob("*.json"))),
            "cpu_seconds": round(sum(d["seconds"] or 0 for d in done.values()) + sum(c["seconds"] or 0 for c in checks), 1),
            "mass_tolerance_pct": MASS_TOL, "leaderboard": leaderboard, "feed": feed,
            "jobs": cur["jobs"], "batches": batches}

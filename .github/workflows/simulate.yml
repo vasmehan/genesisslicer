@@ -34,13 +34,14 @@ jobs:
           python scripts/mesh_check.py
       - name: Gather pool results and redraw the page
         run: |
+          python pool/plan.py
           python pool/collect.py
           python -c "import json,pathlib,sys; sys.path.insert(0,'.'); from scripts.page import write_page; write_page(json.loads(pathlib.Path('results/results.json').read_text()), pathlib.Path('results/index.html'))"
       - name: Commit the new results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add results parts
+          git add results parts pool/jobs.json
           git diff --cached --quiet && echo "Nothing changed." && exit 0
           git commit -m "Update results from GitHub Actions run ${{ github.run_id }}"
           git push

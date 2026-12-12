@@ -2,9 +2,12 @@
 
   python pool/submit.py              send everything new in pool/results/ and pool/checks/
   python pool/submit.py --dry-run    show what would be sent, send nothing
-  (pool/run.py --submit does this for you, right after each job)
+  (pool/run.py --submit does this for you, every 128 results, and once more when it stops)
 
-Each person has one pull request at a time: sending again updates it with everything new.
+Each send is its own pull request. GitHub runs every job in it again; when all of them
+come out the same, it is merged by itself and you appear on the results page.
+Files that are already in a pull request waiting to be merged are not sent twice
+(the list is kept in pool/.sent.json on your computer).
 
 You need a free GitHub account and the GitHub CLI (https://cli.github.com), logged in once:
   gh auth login
@@ -13,11 +16,14 @@ If you are not a member of the project, a copy of the repository (a fork) is mad
 account first; that is how GitHub lets anyone propose changes. Your working folder is not
 changed: the results are committed on top of the project's latest version, straight from disk.
 """
-import argparse, json, os, pathlib, shutil, subprocess, sys, tempfile
+import argparse, datetime, json, os, pathlib, shutil, subprocess, sys, tempfile
 
 POOL = pathlib.Path(__file__).resolve().parent
 ROOT = POOL.parent
 REPO = "vasmehan/genesisslicer"
+LEDGER = POOL / ".sent.json"          # file -> pull request it was sent in
+sys.path.insert(0, str(POOL))
+from pooljob import all_jobs, result_is_current
 
 
 def run(cmd, env=None, check=True):
@@ -32,7 +38,21 @@ def stop(msg):
     return 1
 
 
-def submit(dry_run=False, quiet=False, quiet_ok=False):
+def _ledger(login):
+    """Files sent in pull requests that are still open or were merged. Unmerged, closed ones are sent again."""
+    try:
+        sent = json.loads(LEDGER.read_text())
+    except (OSError, ValueError):
+        return {}
+    keep = {}
+    for number in sorted({v for v in sent.values()}):
+        st = run(["gh", "api", f"repos/{REPO}/pulls/{number}", "--jq", "[.state, .merged_at != null] | @tsv"], check=False)
+        if st and not st.startswith("closed\tfalse"):
+            keep.update({f: n for f, n in sent.items() if n == number})
+    return keep
+
+
+def submit(dry_run=False, quiet=False, quiet_ok=False, min_files=0):
     say = (lambda *a: None) if quiet else print
     if not (ROOT / ".git").exists():
         return stop("This folder was downloaded as a ZIP, so it can't send by itself. Send the results in the browser instead:\n"
@@ -49,21 +69,29 @@ def submit(dry_run=False, quiet=False, quiet_ok=False):
     run(["git", "fetch", "-q", f"https://github.com/{REPO}.git", "+main:refs/pool/upstream"])
     base = run(["git", "rev-parse", "refs/pool/upstream"])
     on_main = set(run(["git", "ls-tree", "-r", "--name-only", base, "--", "pool/results", "pool/checks"]).splitlines())
-    files = []
+    sent = _ledger(login)
+    jobs = all_jobs()
+    files, stale = [], 0
     for folder in ("results", "checks"):
         for f in sorted((POOL / folder).glob("*.json")) if (POOL / folder).exists() else []:
             rel = f.relative_to(ROOT).as_posix()
-            if rel in on_main:
+            if rel in on_main or rel in sent:
                 continue
             try:
-                json.loads(f.read_text())
-            except ValueError:
+                job = json.loads(f.read_text())["job"]
+            except (ValueError, KeyError, TypeError):
                 say(f"Skipping {rel}: not a complete result file")
                 continue
+            if jobs.get(job.get("id")) != job:
+                stale += 1                # made for an older version of the job: GitHub would turn it down
+                continue
             files.append(rel)
-    if not files:
+    if stale and not quiet:
+        say(f"Not sending {stale} file(s) made for an older version of their job; those jobs are open again.")
+    if len(files) < max(min_files, 1):
         if not quiet_ok:
-            say("Nothing new to send: every result here is already in the project.")
+            say("Nothing new to send: every result here is already in the project or waiting in a pull request."
+                if not files else f"{len(files)} new file(s); sending when there are {min_files}.")
         return 0
     n_res = sum(f.startswith("pool/results/") for f in files)
     n_chk = len(files) - n_res
@@ -81,7 +109,7 @@ def submit(dry_run=False, quiet=False, quiet_ok=False):
         msg = f"Pool results from {login}: {n_res} result(s), {n_chk} check(s)"
         commit = run(["git", "commit-tree", tree, "-p", base, "-m", msg], env=env)
 
-    branch = f"pool-{login}"            # one branch per person; it is updated with every send
+    branch = f"pool-{login}-{datetime.datetime.now(datetime.timezone.utc):%Y%m%d-%H%M%S}"   # one branch per send
     can_push = run(["gh", "api", f"repos/{REPO}", "--jq", ".permissions.push"], check=False) == "true"
     target = REPO if can_push else f"{login}/{REPO.split('/')[1]}"
     if dry_run:
@@ -93,20 +121,16 @@ def submit(dry_run=False, quiet=False, quiet_ok=False):
     run(["gh", "auth", "setup-git"], check=False)      # lets git use your gh login to push
     run(["git", "push", "-q", f"https://github.com/{target}.git", f"+{commit}:refs/heads/{branch}"])
     head = branch if can_push else f"{login}:{branch}"
-    owner = REPO.split("/")[0] if can_push else login
-    existing = run(["gh", "api", f"repos/{REPO}/pulls?head={owner}:{branch}&state=open", "--jq", ".[0] | \"\\(.number) \\(.html_url)\""], check=False)
-    if existing and existing != "null null" and " " in existing:
-        number, existing = existing.split(" ", 1)
-        run(["gh", "api", "-X", "PATCH", f"repos/{REPO}/pulls/{number}", "-f", f"title={msg}"], check=False)
-        say(f"Sent: your pull request now has {len(files)} new file(s): {existing}")
-        if not quiet_ok:
-            say("GitHub runs the new jobs again. When the check passes and it is merged, you appear on the results page. Thank you!")
-        return 0
     body = (f"{n_res} pool result(s) and {n_chk} check(s), computed on my own computer with `pool/run.py`.\n\n"
-            "The automatic check runs every job again before this can be merged.")
-    url = run(["gh", "pr", "create", "--repo", REPO, "--base", "main", "--head", head, "--title", msg, "--body", body])
-    say(f"Done. Your pull request: {url}")
-    say("GitHub now runs your jobs again. When the check passes and it is merged, you appear on the results page. Thank you!")
+            "GitHub runs every job in it again. When all of them come out the same, it is merged by itself.")
+    out = run(["gh", "api", f"repos/{REPO}/pulls", "-f", f"title={msg}", "-f", f"head={head}", "-f", "base=main",
+               "-f", f"body={body}", "--jq", "[.number, .html_url] | @tsv"])
+    number, url = out.split("\t")
+    sent.update({f: int(number) for f in files})
+    LEDGER.write_text(json.dumps(sent, indent=1))
+    say(f"Sent {len(files)} file(s): {url}")
+    if not quiet_ok:
+        say("GitHub now runs every job again. When all of them come out the same, it is merged by itself and you appear on the results page. Thank you!")
     return 0
 
 

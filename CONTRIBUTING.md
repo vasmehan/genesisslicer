@@ -20,4 +20,4 @@ If you would rather support the project with money, the plan describes a small, 
 
 - Keep each pull request to one thing: one batch of pool results, one infill idea, one fix.
 - Say what you ran, on what kind of computer, and how many AI tokens it used, if any.
-- The automatic check must pass before anything is merged.
+- The automatic check must pass before anything is merged. Pool pull requests that only add result files, all of which reproduce, are merged by themselves; everything else waits for a person.

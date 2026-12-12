@@ -17,8 +17,27 @@ def _jobs_file():
     return json.loads((POOL / "jobs.json").read_text())
 
 
+_seen = {}
+
+
+def result_is_current(job, path=None):
+    """True when a result file exists for this job and was made for the job as it stands in jobs.json.
+    A file left over from an older version of the job (for example engine 1) does not count."""
+    f = path or POOL / "results" / f"{job['id']}.json"
+    try:
+        key = (str(f), f.stat().st_mtime_ns)
+    except OSError:
+        return False
+    if key not in _seen:
+        try:
+            _seen[key] = json.loads(f.read_text()).get("job")
+        except (ValueError, OSError):
+            _seen[key] = None
+    return _seen[key] == job
+
+
 def _open(b):
-    return [j for j in b["jobs"] if not (POOL / "results" / f"{j['id']}.json").exists()]
+    return [j for j in b["jobs"] if not result_is_current(j)]
 
 
 def queue():
@@ -39,6 +58,26 @@ def open_jobs():
     q = queue()
     cur = q.index(load_jobs())
     return [j for b in q[cur:] for j in _open(b)]
+
+
+def heavy_batches():
+    """Big-memory batches. They are kept apart from the normal queue: only runners with enough memory take them."""
+    d = _jobs_file()
+    by = {b["batch"]: b for b in d["batches"]}
+    return [by[k] for k in d.get("heavy_queue", [])]
+
+
+def heavy_open_jobs():
+    return [j for b in heavy_batches() for j in _open(b)]
+
+
+# GitHub's free check computers have about 16 GB of memory. Results of bigger jobs are not
+# run again there; they count once a second computer with enough memory gets the same numbers.
+CI_RAM_GB = 12
+
+
+def needs_second_computer(job):
+    return job.get("ram_gb", 0) > CI_RAM_GB
 
 
 def all_batches():
@@ -62,7 +101,8 @@ def run_job(job):
     from scripts.run_all import analyze
     part = {p.key: p for p in all_parts()}[job["part"]]
     t0 = time.time()
-    a = analyze(part, job["max_triangle_area_mm2"], job["grid_spacing_mm"], job.get("load_angle_deg", 0), job.get("walls", 2))
+    a = analyze(part, job["max_triangle_area_mm2"], job["grid_spacing_mm"], job.get("load_angle_deg", 0), job.get("walls", 2), job.get("refine", 0),
+                job.get("engine", 1), job.get("shift", 0.0))
     metrics = {
         "elements": a["elements"],
         "peak_stress_mpa": round(a["sim"]["p99_vm"], 1),

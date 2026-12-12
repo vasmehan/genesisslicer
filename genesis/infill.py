@@ -15,7 +15,17 @@ from matplotlib.tri import Triangulation, LinearTriInterpolator
 
 
 class StressField:
-    def __init__(self, sim):
+    """Stress at any point, interpolated from the mesh nodes.
+
+    stable=True (engine 2) rounds the stresses and directions to fixed steps far below anything
+    that matters physically (0.0001 MPa, 1e-9). Different computers solve the same equations with
+    rounding differences around 1e-12; the stress lines are traced step by step and react to such
+    tiny differences, so without this two computers can draw quite different (equally valid) lines.
+    With the rounding, they get the same numbers.
+    """
+
+    def __init__(self, sim, stable=False):
+        self.stable = stable
         mesh = sim["mesh"]
         p, t = mesh.p.T, mesh.t.T
         self.tri = Triangulation(p[:, 0], p[:, 1], t)
@@ -30,13 +40,16 @@ class StressField:
             np.add.at(acc, t.ravel(), np.repeat(v * area, 3))
             return acc / w
 
-        self.f = {k: LinearTriInterpolator(self.tri, nodal(sim[k])) for k in ("sxx", "syy", "sxy", "vm")}
+        q = (lambda a: np.round(a, 4)) if stable else (lambda a: a)
+        self.f = {k: LinearTriInterpolator(self.tri, q(nodal(sim[k]))) for k in ("sxx", "syy", "sxy", "vm")}
 
     def tensor(self, xy):
         xy = np.atleast_2d(xy)
         sxx = np.asarray(self.f["sxx"](xy[:, 0], xy[:, 1]).filled(np.nan))
         syy = np.asarray(self.f["syy"](xy[:, 0], xy[:, 1]).filled(np.nan))
         sxy = np.asarray(self.f["sxy"](xy[:, 0], xy[:, 1]).filled(np.nan))
+        if self.stable:
+            return np.round(sxx, 7), np.round(syy, 7), np.round(sxy, 7)
         return sxx, syy, sxy
 
     def direction(self, xy, family):
@@ -44,11 +57,13 @@ class StressField:
         th = 0.5 * np.arctan2(2 * sxy, sxx - syy)
         if family == 2:
             th = th + np.pi / 2
-        return np.stack([np.cos(th), np.sin(th)], -1)
+        d = np.stack([np.cos(th), np.sin(th)], -1)
+        return np.round(d, 9) if self.stable else d
 
     def vm(self, xy):
         xy = np.atleast_2d(xy)
-        return np.asarray(self.f["vm"](xy[:, 0], xy[:, 1]).filled(np.nan))
+        v = np.asarray(self.f["vm"](xy[:, 0], xy[:, 1]).filled(np.nan))
+        return np.round(v, 6) if self.stable else v
 
 
 def infill_region(profile, perimeters=2, line_width=0.45):
@@ -118,6 +133,8 @@ def _trace(field, region_prep_xy, seed, family, d_test, h, hashes, line_id, max_
             if np.dot(d2, d) < 0:
                 d2 = -d2
             q = p + h * d2
+            if field.stable:
+                q = np.round(q, 6)
             if not region_prep_xy(q[0], q[1]):
                 break
             if hashes.near(q[0], q[1], d_test):
@@ -139,7 +156,8 @@ def _trace(field, region_prep_xy, seed, family, d_test, h, hashes, line_id, max_
     return np.array(line)
 
 
-def stress_line_infill(field, region, d_sep, families=(1, 2), h=0.3, min_len=3.0):
+def stress_line_infill(field, region, d_sep, families=(1, 2), h=0.3, min_len=3.0, shift=0.0):
+    """shift (0 to 1): move the first line sideways by that part of the spacing, for another, equally valid layout."""
     prep_xy = lambda x, y: bool(shapely.contains_xy(region, x, y))
     lines = []
     for fam in families:
@@ -149,8 +167,15 @@ def stress_line_infill(field, region, d_sep, families=(1, 2), h=0.3, min_len=3.0
         pts = np.array(region.representative_point().coords)
         grid = _sample_region(region, d_sep)
         vm = field.vm(grid)
-        order = np.argsort(-np.nan_to_num(vm))
-        queue = [grid[order[0]]]
+        order = np.argsort(-np.nan_to_num(vm), kind="stable" if field.stable else None)
+        first = grid[order[0]]
+        if shift:
+            d = field.direction(first, fam)[0]
+            if np.all(np.isfinite(d)):
+                first = first + np.array([-d[1], d[0]]) * d_sep * shift
+                if field.stable:
+                    first = np.round(first, 6)
+        queue = [first]
         fallback = list(grid[order])
         lid = 0
         while queue or fallback:
@@ -220,7 +245,7 @@ def load_alignment(field, lines, step=0.5):
     return num / den if den else float("nan")
 
 
-def matched_stress_lines(field, region, target_length, d0, tol=0.02, iters=8):
+def matched_stress_lines(field, region, target_length, d0, tol=0.02, iters=8, shift=0.0):
     """Find the line spacing that gives the same total length (mass) as the baseline.
 
     Total length falls roughly as 1/spacing, so each step rescales the spacing by
@@ -233,7 +258,7 @@ def matched_stress_lines(field, region, target_length, d0, tol=0.02, iters=8):
     def run(d):
         d = round(float(d), 3)
         if d not in tried:
-            lines = stress_line_infill(field, region, d, min_len=max(3.0, 2.0 * d))
+            lines = stress_line_infill(field, region, d, min_len=max(3.0, 2.0 * d), shift=shift)
             tried[d] = (d, lines, total_length(lines))
         return tried[d]
 

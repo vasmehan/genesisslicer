@@ -1,43 +1,49 @@
 name: Check pool results
 
+# Runs with the project's own code from main, never with code from the pull request:
+# pull_request_target checks out main, and the pull request's files are only read as data
+# (see pool/automerge.py). A pull request that only adds result files, all of which
+# reproduce, is merged by itself. Anything else is left for a person.
+
 on:
-  pull_request:
-    paths:
-      - "pool/results/**"
-      - "pool/checks/**"
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number"
+        required: true
+      dry_run:
+        description: "Check only, do not merge"
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
+  actions: write
 
 concurrency:
-  group: pool-check-${{ github.event.pull_request.number }}
+  group: pool-check-${{ github.event.pull_request.number || inputs.pr }}
   cancel-in-progress: true
 
 jobs:
   validate:
+    if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Only result files may change
-        run: |
-          other=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -v -E '^pool/(results|checks)/[^/]+\.json$' || true)
-          if [ -n "$other" ]; then echo "This pull request changes more than result files:"; echo "$other"; exit 1; fi
-      # Files that already passed in an earlier run of this pull request are not run again,
-      # so each new push only costs the new results.
-      - uses: actions/cache@v4
-        with:
-          path: .pool-validated.json
-          key: pool-validated-${{ github.event.pull_request.number }}-${{ github.run_id }}
-          restore-keys: pool-validated-${{ github.event.pull_request.number }}-
-      - name: Run every new result again
-        run: |
-          files=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'pool/results/*.json' 'pool/checks/*.json')
-          if [ -z "$files" ]; then echo "No result files changed."; exit 0; fi
-          python pool/validate.py --cache .pool-validated.json $files
+      - name: Run every new result again, merge if all match
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number || inputs.pr }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python pool/automerge.py "$PR" $DRY

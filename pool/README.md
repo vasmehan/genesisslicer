@@ -24,14 +24,26 @@ Each finished job leaves a file in `pool/results/`. Then send them to the projec
 
 You need a free [GitHub account](https://github.com/signup). It is your name on the leaderboard, and it helps keep results honest. Pick one way:
 
-- **Automatic (best):** install the [GitHub CLI](https://cli.github.com) and run `gh auth login` once. Then add `--submit` and every result is sent the moment its job finishes:
+- **Automatic (best):** install the [GitHub CLI](https://cli.github.com) and run `gh auth login` once. Then add `--submit`, and the results are sent 128 at a time, each 128 in its own pull request, and the rest when you stop:
   ```
   python pool/run.py --name YOUR_GITHUB_NAME --workers auto --forever --submit
   ```
-  You get one pull request, and every new result is added to it. Results you already computed can be sent with `python pool/submit.py`. If you are not a project member, GitHub first makes your own copy of the project (a fork); this happens by itself.
+  GitHub runs every job of each pull request again. When all of them come out the same, the pull request is merged by itself; nobody has to press anything. Use `--batch 64` (or any number) for smaller pull requests. Results you already computed can be sent with `python pool/submit.py`. If you are not a project member, GitHub first makes your own copy of the project (a fork); this happens by itself.
 - **In the browser:** open [pool/results on GitHub](https://github.com/vasmehan/genesisslicer/upload/main/pool/results), drag in your new `.json` files and press **Propose changes**, then **Create pull request**. GitHub makes the fork for you.
 
-The automatic check then runs your new jobs again. A file that already passed is not run again when you add more, so the check keeps up. A pull request may only add result files; anything else fails the check.
+The automatic check then runs your new jobs again, with the project's own code, never with code from the pull request. A pull request that only adds new result files, all of which reproduce, is merged by itself. Anything else (a changed file, a result that comes out different) stays open for a person to look at.
+
+### Computers with lots of memory
+
+Add `--heavy` to also take big-memory jobs (meshes split up to 1.4 million triangles, about 3 to 10 GB each). Each one starts only when enough memory is free, and normal jobs fill the other processor cores. With `--forever` on a computer with 32 GB or more this happens by itself; `--no-heavy` turns it off. Every big job is still small enough for GitHub's check computers to run again.
+
+### Where new jobs come from
+
+Nobody writes them by hand. [pool/plan.py](plan.py) holds the research plan for the simulation phase (3,127 jobs in all). When fewer than 300 jobs are left open, GitHub opens the next batch of the plan by itself, and running runners fetch it within half an hour. When the plan is done, the simulation phase is over, and the next step is real prints and breaking tests.
+
+### Engine 2: the same numbers on every computer
+
+On 12 December 2026 we found that about 1 in 5 results came out more than 0.5 points different on another computer, by up to 25 points. The stress lines are traced step by step and react to tiny rounding differences between computers (Windows and Linux, different maths libraries), so two computers could draw different, equally valid lines. Engine 2 rounds the stress field and the line points to fixed steps far below anything that matters physically, so every computer draws the same lines. The 855 results made before that are kept in [pool/unverified/](unverified/) and don't count; their jobs were opened again with engine 2. Batches sweep5, sweep6 and sweep7 also move the first stress line sideways, to measure how much the result depends on the layout.
 
 This is what it looks like (a real run):
 
@@ -61,7 +73,7 @@ python pool/run.py --name YOUR_GITHUB_NAME --count 3 --announce
 ## What happens to your results
 
 - A GitHub check runs every job in your pull request again (`pool/validate.py`). The settings must be unchanged, the file's hash must match, and every number must come out the same within a small tolerance.
-- Only pull requests that pass are merged. Then your results appear on the [results page](https://vasmehan.github.io/genesisslicer/results/#pool), with your name in the list of contributors.
+- Pull requests that pass are merged by themselves. Then your results appear on the [results page](https://vasmehan.github.io/genesisslicer/results/#pool), with your name in the list of contributors.
 - Two people running the same job is fine: it is an extra check.
 
 ## If something goes wrong
