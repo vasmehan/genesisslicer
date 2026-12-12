@@ -112,8 +112,7 @@ def main():
     gh("-X", "PUT", f"repos/{REPO}/pulls/{args.pr}/merge", "-f", f"sha={sha}", "-f", "merge_method=squash",
        "-f", f"commit_title={pr['title']} (#{args.pr})")
     summary(f"Merged by itself: every one of the {len(paths)} file(s) reproduced.")
-    # A merge made by the workflow's own token starts no other workflow, so start the page update here.
-    gh("-X", "POST", f"repos/{REPO}/actions/workflows/simulate.yml/dispatches", "-f", "ref=main", check=False)
+    # The page update (simulate.yml) starts by itself when this check finishes successfully.
 
 
 if __name__ == "__main__":

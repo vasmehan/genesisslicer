@@ -406,6 +406,10 @@
           One job takes from a second to about a minute. You need Python 3.10 or newer; no account, no API key.
         </p>
 
+        <h3 style="margin:8px 0 4px">Latest results from volunteers</h3>
+        <div data-gallery data-pool="../results/pool.json" data-thumbs="../results/thumbs/" data-cards="6" data-mosaic="0"></div>
+        <p style="margin:-6px 0 22px"><a href="../results/#pool">See every result in the gallery →</a></p>
+
         <div class="runjob">
           <div data-runbox><p>Get the code at <a href="https://github.com/vasmehan/genesisslicer/tree/main/pool">github.com/vasmehan/genesisslicer/pool</a> and follow the three steps there.</p></div>
 
@@ -591,6 +595,7 @@ time on a laptop                10.7 s</pre>
   <script src="assets/app.js"></script>
   <script src="assets/pool-live.js" data-pool="../results/pool.json" defer></script>
   <script src="assets/runbox.js" defer></script>
+  <script src="assets/pool-gallery.js" defer></script>
   <script>
   (function () {
     document.querySelectorAll(".cmd__copy").forEach(function (b) {

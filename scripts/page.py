@@ -317,6 +317,9 @@ Every result is run again automatically before it counts. When all jobs are take
 {f'<div style="margin-top:10px">🔁 <b>Starting over, honestly:</b> {P["unverified"]} earlier results are set aside because about 1 in 5 came out different on another computer. The jobs are open again with code that gives every computer the same numbers, and only results that a rerun confirms are shown.</div>' if P.get("unverified") else ''}
 {''.join(f'<div style="margin-top:10px">🧠 <b>Big-memory batch {e(h["batch"])}:</b> {h["done"]} of {h["total"]} done, for computers with lots of memory (jobs need up to {h["ram_gb_max"]} GB). Add <code>--heavy</code> to the run command.' + (f' {h["waiting_for_second_computer"]} wait for a second big computer to confirm them.' if h["waiting_for_second_computer"] else '') + '</div>' for h in P.get("heavy", []))}</div>
 
+<h3 class="mini" style="margin-top:22px">Every result, as it comes in</h3>
+<div data-gallery data-pool="pool.json" data-thumbs="thumbs/" data-cards="12"><p class="muted">The live gallery needs JavaScript; the lists below show the same results.</p></div>
+
 <div data-runbox style="margin-bottom:18px"><p>Run jobs yourself: see <a href="{REPO}/tree/main/pool">pool/README</a>.</p></div>
 
 <div class="pool-grid">
@@ -489,5 +492,6 @@ if(n&&Date.now()-n<48*3600e3&&!matchMedia("(prefers-reduced-motion: reduce)").ma
 </script>
 <script src="../site/assets/pool-live.js" data-pool="pool.json" defer></script>
 <script src="../site/assets/runbox.js" defer></script>
+<script src="../site/assets/pool-gallery.js" defer></script>
 </body></html>"""
     path.write_text(page)

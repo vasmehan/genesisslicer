@@ -21,10 +21,9 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  actions: write
 
 concurrency:
-  group: pool-check-${{ github.event.pull_request.number || inputs.pr }}
+  group: pool-check-${{ github.event.pull_request.number || github.event.inputs.pr }}
   cancel-in-progress: true
 
 jobs:
@@ -44,6 +43,7 @@ jobs:
       - name: Run every new result again, merge if all match
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number || inputs.pr }}
-          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: python pool/automerge.py "$PR" $DRY
+          PR: ${{ github.event.pull_request.number || github.event.inputs.pr }}
+          DRY: ${{ github.event.inputs.dry_run }}
+        run: |
+          if [ "$DRY" = "true" ]; then python pool/automerge.py "$PR" --dry-run; else python pool/automerge.py "$PR"; fi

@@ -52,6 +52,21 @@ def _ledger(login):
     return keep
 
 
+def _in_open_pulls():
+    """Result files already in an open pool pull request, so two computers never send the same job twice."""
+    out = set()
+    prs = run(["gh", "api", f"repos/{REPO}/pulls?state=open&per_page=100", "--jq",
+               '.[] | select(.head.ref | startswith("pool-")) | .number'], check=False).split()
+    for n in prs:
+        for page in range(1, 20):
+            names = run(["gh", "api", f"repos/{REPO}/pulls/{n}/files?per_page=100&page={page}", "--jq", ".[].filename"],
+                        check=False).split()
+            out.update(names)
+            if len(names) < 100:
+                break
+    return out
+
+
 def submit(dry_run=False, quiet=False, quiet_ok=False, min_files=0):
     say = (lambda *a: None) if quiet else print
     if not (ROOT / ".git").exists():
@@ -70,12 +85,13 @@ def submit(dry_run=False, quiet=False, quiet_ok=False, min_files=0):
     base = run(["git", "rev-parse", "refs/pool/upstream"])
     on_main = set(run(["git", "ls-tree", "-r", "--name-only", base, "--", "pool/results", "pool/checks"]).splitlines())
     sent = _ledger(login)
+    waiting = _in_open_pulls()   # sent from another computer (yours or someone else's) and not merged yet
     jobs = all_jobs()
     files, stale = [], 0
     for folder in ("results", "checks"):
         for f in sorted((POOL / folder).glob("*.json")) if (POOL / folder).exists() else []:
             rel = f.relative_to(ROOT).as_posix()
-            if rel in on_main or rel in sent:
+            if rel in on_main or rel in sent or rel in waiting:
                 continue
             try:
                 job = json.loads(f.read_text())["job"]
