@@ -1,36 +1,38 @@
 name: Check pool results
 
-# Runs with the project's own code from main, never with code from the pull request:
-# pull_request_target checks out main, and the pull request's files are only read as data
-# (see pool/automerge.py). A pull request that only adds result files, all of which
-# reproduce, is merged by itself. Anything else is left for a person.
+# Every few minutes, GitHub looks for open pool pull requests (branches named pool-...)
+# and checks them with the project's own code from main, never with code from the pull
+# request: its files are only read as data (see pool/automerge.py). A pull request that
+# only adds result files, all of which reproduce, is merged by itself. Anything else gets
+# a short note and waits for a person; it is checked again after a new push.
 
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review]
+  schedule:
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       pr:
-        description: "Pull request number"
-        required: true
+        description: "Pull request number (empty: every open pool pull request)"
+        required: false
       dry_run:
         description: "Check only, do not merge"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: write
   pull-requests: write
+  issues: write
+  actions: write
 
 concurrency:
-  group: pool-check-${{ github.event.pull_request.number || github.event.inputs.pr }}
-  cancel-in-progress: true
+  group: pool-check
+  cancel-in-progress: false
 
 jobs:
   validate:
-    if: github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,7 +45,9 @@ jobs:
       - name: Run every new result again, merge if all match
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number || github.event.inputs.pr }}
+          PR: ${{ github.event.inputs.pr }}
           DRY: ${{ github.event.inputs.dry_run }}
         run: |
-          if [ "$DRY" = "true" ]; then python pool/automerge.py "$PR" --dry-run; else python pool/automerge.py "$PR"; fi
+          if [ -z "$PR" ]; then python pool/automerge.py --open
+          elif [ "$DRY" = "true" ]; then python pool/automerge.py "$PR" --dry-run
+          else python pool/automerge.py "$PR" --note; fi
