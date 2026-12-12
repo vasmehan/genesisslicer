@@ -222,7 +222,7 @@ def main():
             if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], cwd=ROOT).returncode == 0:
                 break
             time.sleep(random.uniform(2, 10))
-            git("pull", "-q", "--rebase", "origin", "main")
+            git(*env_id, "pull", "-q", "--rebase", "origin", "main")
         else:
             raise SystemExit("Could not publish the results: main kept changing. The next run tries again.")
         listing = "\n".join(f"- `{b}`" for b in bad[:60]) + (f"\n- ... and {len(bad) - 60} more" if len(bad) > 60 else "")
