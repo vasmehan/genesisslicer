@@ -79,12 +79,249 @@ th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}th:fi
 .btn:hover{color:#fff;filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 footer{padding:36px 0 60px;color:var(--ink-3);font-size:13.5px;border-top:1px solid var(--line);margin-top:30px}
 code{font-family:var(--mono);font-size:.9em;background:var(--bg-alt);padding:1px 5px;border-radius:5px}
-@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}.top nav a.opt{display:none}}
+.log td,.log th{text-align:left;vertical-align:top}.log td.num{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:650;border-radius:999px;padding:2px 9px}.pill.ok{background:#dcf1e4;color:#1f7a3f}.pill.no{background:#f8dcda;color:#b3261e}
+.help{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.help .step:last-child:nth-child(odd){grid-column:1/-1}.help .step:before{content:none}.help .tag{font-size:12px;font-weight:650;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.help h4{font-size:17px;margin:4px 0 6px}.keynote{margin-top:14px;border-left:3px solid var(--accent);padding:6px 0 6px 14px;color:var(--ink-2);font-size:14.5px}
+.pool-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#1f8a4c;vertical-align:middle;margin-left:8px}
+.live span{width:9px;height:9px;border-radius:50%;background:#2fbf6b;box-shadow:0 0 0 0 rgba(47,191,107,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,191,107,0)}100%{box-shadow:0 0 0 0 rgba(47,191,107,0)}}
+.thanks{background:linear-gradient(120deg,#e0561b,#f08a24 35%,#8a3ffc 75%,#2457c5);color:#fff;border-radius:18px;padding:22px 24px;margin:6px 0 18px;box-shadow:var(--shadow)}
+.thanks .big{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.pool-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:16px}
+h3.mini{font-size:16px;margin:0 0 10px}
+.jobboard{display:grid;gap:6px;align-items:center}.jb-h{font-size:12px;color:var(--ink-3);text-align:center}.jb-p{font-size:13px;font-weight:700}
+.tile{position:relative;border-radius:9px;height:40px;display:grid;place-items:center;font-size:13px;font-weight:750;transition:transform .15s}
+.tile:hover{transform:scale(1.07)}.tile.open{background:var(--bg-alt);color:var(--ink-3);font-weight:500;border:1px dashed var(--line)}
+.tile.odd{background:repeating-linear-gradient(45deg,var(--bg-alt) 0 6px,transparent 6px 12px);color:var(--ink-3);font-size:11.5px;border:1px solid var(--line)}
+.tile i{position:absolute;right:4px;bottom:4px;width:7px;height:7px;border-radius:50%;border:1.5px solid #fff}
+.av{position:relative;display:inline-grid;place-items:center;border-radius:50%;color:#fff;flex:none;overflow:hidden;font-size:13px}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.leader{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.leader:first-of-type{border-top:0}
+.leader .rank{font-size:24px;width:30px;text-align:center}.leader .who{flex:1;min-width:0}
+.leader .score{text-align:center;min-width:56px}.leader .score b{display:block;font-size:20px}.leader .score span{font-size:11.5px;color:var(--ink-3)}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.badge{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.b1{background:#fde7d9;color:#b8400c}.b2{background:#dfe7fa;color:#2457c5}.b3{background:#dcf1e4;color:#1f7a3f}.b4{background:#efe3ff;color:#6b2fd1}
+.feed{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}.feed li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.feed li:first-child{border-top:0}.feed .gain{display:inline-block;margin-left:4px;font-weight:750;color:#1f8a4c}.feed time{display:block;font-size:12px;color:var(--ink-3)}
+.term{border-radius:14px;overflow:hidden;background:#0f1218;box-shadow:var(--shadow);border:1px solid #232833}
+.term-bar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#1a1f29}.term-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}.term-bar span{margin-left:8px;color:#8a909c;font-size:12.5px}
+.term pre{margin:0;padding:16px 18px;color:#d7dde8;font:13px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+@media (max-width:820px){.pool-grid{grid-template-columns:1fr}.help{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}.top nav a.opt{display:none}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}.row{grid-template-columns:96px 1fr 58px}.hero{padding-top:48px}}
 """
 
 LOGO = ('<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#e0561b"/>'
         '<path d="M8 22c5-1 7-4 9-8s4-6 8-7M8 16c3-.5 5-2 6-4M14 25c4-1 7-3 9-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>')
+
+
+def _compute(folder):
+    import json
+    e = html.escape
+    runs = json.loads((folder / "runs.json").read_text()) if (folder / "runs.json").exists() else []
+    mc = json.loads((folder / "mesh_check.json").read_text()) if (folder / "mesh_check.json").exists() else None
+    rows = []
+    for r in runs:
+        cost = "$0" if r.get("cost_usd") == 0 else ("not counted" if r.get("cost_usd") is None else f"${r['cost_usd']:.2f}")
+        where = e(r.get("where") or "")
+        if r.get("run_url"):
+            where = f'<a href="{e(r["run_url"])}">{where}</a>'
+        commit = f' · <a href="{REPO}/commit/{e(r["commit"])}"><code>{e(r["commit"])}</code></a>' if r.get("commit") else ""
+        rows.append(f"<tr><td class='num'>{e(r['when'])}</td><td><b>{e(r['what'])}</b><br><span class='muted'>{e(r['result'])}</span></td>"
+                    f"<td>{where}{commit}</td><td class='num'>{r['seconds']:.0f} s</td><td class='num'>{r.get('ai_tokens') or 0:,}</td><td class='num'>{cost}</td></tr>")
+    mc_html = ""
+    if mc:
+        pill = "<span class='pill ok'>Passed</span>" if mc["passed"] else "<span class='pill no'>Did not pass</span>"
+        mrows = "".join(
+            f"<tr><td>{e(p['name'])}</td><td class='num'>{p['coarse']['elements']:,} → {p['fine']['elements']:,}</td>"
+            f"<td class='num'>+{p['coarse']['gain_pts']:.1f}</td><td class='num'>+{p['fine']['gain_pts']:.1f}</td><td class='num'>{p['gain_change_pts']:+.1f}</td></tr>"
+            for p in mc["parts"])
+        mc_html = f"""<h3 style="margin:26px 0 6px">Latest test: does the result depend on the mesh? {pill}</h3>
+<p class="sub">We ran every part again on a mesh with about 2.7 times more triangles. If the gain came from a coarse mesh, it would move a lot.
+Rule: the gain may change by at most 3 points on every part. Largest change: {mc['worst_change_pts']:.1f} points.</p>
+<div class="chart" style="overflow-x:auto"><table><thead><tr><th>Part</th><th>Triangles</th><th>Gain, coarse</th><th>Gain, fine</th><th>Change</th></tr></thead><tbody>{mrows}</tbody></table></div>"""
+    return f"""<section id="compute"><div class="wrap">
+<h2>Compute log</h2>
+<p class="sub">Every run is recorded here: what ran, where, how long it took, how many AI tokens it used and what it cost.
+Simulations run for free on GitHub's servers. AI tokens are spent only when an AI agent writes or changes code, and each such run is logged with its token count.</p>
+<div class="chart" style="overflow-x:auto"><table class="log"><thead><tr><th>When</th><th>What ran and what came out</th><th>Where</th><th class="num">Time</th><th class="num">AI tokens</th><th class="num">Cost</th></tr></thead>
+<tbody>{''.join(rows) or '<tr><td colspan=6>No runs yet.</td></tr>'}</tbody></table></div>
+{mc_html}
+</div></section>"""
+
+
+PART_COLORS = {"cantilever": "#e0561b", "beam": "#2457c5", "l_bracket": "#1f8a4c", "hook": "#c48a00", "tensile": "#8a3ffc"}
+TEST_NAME = "genesisslicer-test"
+
+
+def _hue(name):
+    import hashlib
+    return int(hashlib.md5(name.encode()).hexdigest()[:4], 16) % 360
+
+
+def _avatar(name, size=40):
+    import re
+    e = html.escape
+    h = _hue(name)
+    initials = "GS" if name == TEST_NAME else (name[:2].upper() or "?")
+    style = f"width:{size}px;height:{size}px;background:linear-gradient(135deg,hsl({h} 85% 58%),hsl({(h + 40) % 360} 85% 48%))"
+    img = ""
+    if name != TEST_NAME and re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37})", name):
+        img = f'<img src="https://github.com/{e(name)}.png?size={size * 2}" alt="" loading="lazy" onerror="this.remove()">'
+    return f'<span class="av" style="{style}"><b>{e(initials)}</b>{img}</span>'
+
+
+def _display(name):
+    return "GenesisSlicer test run" if name == TEST_NAME else name
+
+
+TERMINAL = """$ python pool/run.py --name genesisslicer-test --count 3
+GenesisSlicer compute pool
+Batch sweep1: 22 of 25 jobs done so far
+Contributor: genesisslicer-test · running 3 job(s) on this computer
+
+[1/3] cantilever  40% infill ...   1.9 s   grid 51.8% -> stress lines 67.0%   (+15.2 points, same plastic +1.9%)
+[2/3] l_bracket   30% infill ...   1.3 s   grid 56.0% -> stress lines 71.9%   (+15.9 points, same plastic +0.6%)
+[3/3] hook        20% infill ...   9.8 s   grid 49.0% -> stress lines 84.3%   (+35.3 points, same plastic -0.8%)
+
+Done: 3 job(s) in 13 s. Results are in pool/results/.
+Send them as a pull request. They are checked again automatically, then you appear on the results page.
+Thank you for computing for GenesisSlicer!"""
+
+
+def _pool(folder):
+    import json
+    e = html.escape
+    f = folder / "pool.json"
+    if not f.exists():
+        return ""
+    P = json.loads(f.read_text())
+    pct = 100 * P["done"] / max(P["total"], 1)
+    parts = []
+    for j in P["jobs"]:
+        if j["part"] not in parts:
+            parts.append(j["part"])
+    dens = sorted({j["infill_pct"] for j in P["jobs"]})
+
+    # job board: one tile per job, coloured by result
+    tiles = ['<div class="jb-h"></div>'] + [f'<div class="jb-h">{d}%</div>' for d in dens]
+    for part in parts:
+        tiles.append(f'<div class="jb-p" style="color:{PART_COLORS.get(part, "inherit")}">{e(part.replace("_", "-"))}</div>')
+        for d in dens:
+            j = next(x for x in P["jobs"] if x["part"] == part and x["infill_pct"] == d)
+            r = j["result"]
+            if not r:
+                tiles.append(f'<div class="tile open" title="{e(j["id"])}: waiting for a volunteer">open</div>')
+            elif not r["mass_matched"]:
+                tiles.append(f'<div class="tile odd" title="{e(j["id"])}: plastic differs by {r["length_diff_pct"]:+.1f}%, so it does not count yet">≠ mass</div>')
+            else:
+                g = r["gain_pts"]
+                light = max(30, 88 - g * 1.2)
+                who = r.get("contributor") or "anonymous"
+                tiles.append(f'<div class="tile done" style="background:hsl(18 90% {light:.0f}%);color:{"#fff" if light < 60 else "#5a2306"}" '
+                             f'title="{e(j["id"])} by {e(_display(who))}: +{g:.1f} points">+{g:.0f}'
+                             f'<i style="background:hsl({_hue(who)} 80% 50%)"></i></div>')
+    board = f'<div class="jobboard" style="grid-template-columns:110px repeat({len(dens)},1fr)">{"".join(tiles)}</div>'
+
+    # leaderboard
+    medals = ["🥇", "🥈", "🥉"]
+    leaders = []
+    for i, b in enumerate(P.get("leaderboard", [])):
+        badges = ["<span class='badge b1'>First results</span>"] if i == 0 else []
+        if b["jobs"] >= 10:
+            badges.append("<span class='badge b2'>10+ jobs</span>")
+        if len(b["parts"]) == len(parts):
+            badges.append("<span class='badge b3'>All five parts</span>")
+        if b["jobs"] >= P["total"]:
+            badges.append("<span class='badge b4'>Finished a whole batch</span>")
+        leaders.append(f"""<div class="leader"><div class="rank">{medals[i] if i < 3 else i + 1}</div>{_avatar(b['name'], 46)}
+<div class="who"><b>{e(_display(b['name']))}</b><div class="badges">{''.join(badges)}</div></div>
+<div class="score"><b>{b['jobs']}</b><span>jobs</span></div><div class="score"><b>{b['seconds'] / 60:.1f}</b><span>CPU min</span></div></div>""")
+
+    # activity feed
+    feed = []
+    for it in P.get("feed", [])[:12]:
+        who = it.get("contributor") or "anonymous"
+        part, d = it["job"].split("-")[1].replace("_", "-"), it["job"].split("-")[2]
+        ok = it["mass_matched"]
+        feed.append(f"""<li>{_avatar(who, 34)}<div><b>{e(_display(who))}</b> computed <b style="color:{PART_COLORS.get(it['job'].split('-')[1], 'inherit')}">{e(part)}</b> at {int(d)}% infill
+<span class="{'gain' if ok else 'muted'}">{'+' + format(it['gain_pts'], '.1f') + ' points' if ok else 'plastic not matched, rerun needed'}</span>
+<time datetime="{e(it.get('finished_utc') or '')}">{e((it.get('finished_utc') or '').replace('T', ' ').replace('Z', ' UTC'))}</time></div></li>""")
+
+    # chart: gain against infill density, matched results only
+    W, H, L, R, T, B = 640, 300, 46, 110, 16, 40
+    pts = {}
+    for j in P["jobs"]:
+        if j["result"] and j["result"]["mass_matched"]:
+            pts.setdefault(j["part"], []).append((j["infill_pct"], j["result"]["gain_pts"]))
+    ymax = max([g for v in pts.values() for _, g in v] + [10])
+    ymax = 10 * (int(ymax / 10) + 1)
+    X = lambda x: L + (x - dens[0]) / max(dens[-1] - dens[0], 1) * (W - L - R)
+    Y = lambda y: T + (1 - y / ymax) * (H - T - B)
+    g = []
+    for y in range(0, ymax + 1, 10):
+        g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(y):.1f}" y2="{Y(y):.1f}" stroke="var(--line)"/>'
+                 f'<text x="{L-8}" y="{Y(y)+4:.1f}" text-anchor="end" font-size="11" fill="var(--ink-3)">+{y}</text>')
+    for x in dens:
+        g.append(f'<text x="{X(x):.1f}" y="{H-B+18}" text-anchor="middle" font-size="11" fill="var(--ink-3)">{x}%</text>')
+    g.append(f'<text x="{(L+W-R)/2:.0f}" y="{H-4}" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">infill density</text>')
+    for part, v in pts.items():
+        v.sort()
+        c = PART_COLORS.get(part, "#737885")
+        dpath = " ".join(f"{'M' if i == 0 else 'L'}{X(x):.1f},{Y(y):.1f}" for i, (x, y) in enumerate(v))
+        g.append(f'<path d="{dpath}" fill="none" stroke="{c}" stroke-width="2.4" stroke-linejoin="round"/>')
+        g += [f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="3.6" fill="{c}"><title>{e(part)}, {x}% infill: +{y} points</title></circle>' for x, y in v]
+        lx, ly = v[-1]
+        g.append(f'<text x="{X(lx)+8:.1f}" y="{Y(ly)+4:.1f}" font-size="12" font-weight="650" fill="{c}">{e(part.replace("_", "-"))}</text>')
+    chart = f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Gain in points along the load against infill density, per part">{"".join(g)}</svg>'
+
+    names = [_display(b["name"]) for b in P.get("leaderboard", [])]
+    thanks = ", ".join(e(n) for n in names) or "the first volunteer"
+    odd = sum(1 for j in P["jobs"] if j["result"] and not j["result"]["mass_matched"])
+    newest = (P.get("feed") or [{}])[0].get("finished_utc") or ""
+    return f"""<section id="pool" data-newest="{e(newest)}"><div class="wrap">
+<div class="pool-head"><h2>Compute pool <span class="live"><span></span>live</span></h2>
+<button class="btn ghost" type="button" onclick="gsConfetti()">🎉 Celebrate</button></div>
+<p class="sub">Volunteers take jobs from the pool, run them on their own computers for free, and send the results back.
+Every result is run again automatically before it counts. Batch now: {e(P['title'])}</p>
+<div class="thanks"><div class="big">🎉 Thank you, {thanks}!</div>
+<div>{P['done']} of {P['total']} jobs done · {P['cpu_seconds']/60:.1f} CPU minutes · 0 AI tokens · $0</div>
+<div class="bar" style="height:12px;margin-top:12px;background:rgba(255,255,255,.35)"><i style="width:{pct:.0f}%;background:#fff"></i></div></div>
+
+<div class="pool-grid">
+<div class="chart"><h3 class="mini">Job board</h3><p class="muted" style="margin:0 0 10px">Each tile is one job. The darker the orange, the more of the infill runs along the load.</p>{board}
+{f'<p class="muted" style="margin:10px 0 0">≠ mass: {odd} job(s) where the two infills ended up with different amounts of plastic (more than {P["mass_tolerance_pct"]}%). They don\'t count until the code is fixed and they are run again.</p>' if odd else ''}</div>
+<div class="chart"><h3 class="mini">Leaderboard</h3>{''.join(leaders) or '<p class="muted">Be the first!</p>'}</div>
+</div>
+
+<div class="pool-grid">
+<div class="chart"><h3 class="mini">Latest results</h3><ul class="feed">{''.join(feed) or '<li>No results yet.</li>'}</ul></div>
+<div class="chart"><h3 class="mini">More infill along the load than a grid, by infill density</h3>{chart}
+<p class="muted" style="margin:6px 0 0">Points, same plastic in both infills. Simulation only, nothing printed yet.</p></div>
+</div>
+
+<h3 class="mini" style="margin-top:26px">This is what it looks like on your computer</h3>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div><pre>{e(TERMINAL)}</pre></div>
+<p style="margin-top:14px"><a class="btn" href="{REPO}/tree/main/pool">Join the pool</a> <a class="btn ghost" href="{REPO}/issues/1">Live activity</a></p>
+</div></section>"""
+
+
+def _help():
+    return f"""<section id="help"><div class="wrap">
+<h2>How you can help</h2>
+<p class="sub">The fastest help is compute, printers and careful eyes. Every contribution shows up on this page.</p>
+<div class="help">
+<div class="step"><span class="tag">Run compute</span><h4>Join the compute pool</h4><p>Download the repository, run <code>python pool/run.py --name YOUR_NAME</code>, and send the result files as a pull request. GitHub runs your jobs again automatically and only counts results that match. Free, no account or key needed.</p></div>
+<div class="step"><span class="tag">Bring your own AI</span><h4>Use your own Claude or other AI account</h4><p>Let your own AI agent, on your own computer, try a new infill idea in this code. Send the code and results as a pull request with the tokens you used. We rerun it here; only results that reproduce are counted, and your tokens are credited in the log.</p></div>
+<div class="step"><span class="tag">Review</span><h4>Check our work</h4><p>Read the code and the numbers, and open an issue when something looks wrong. Finding a mistake helps as much as new code.</p></div>
+<div class="step"><span class="tag">Print and test</span><h4>Print test parts on your printer</h4><p>Testers print both versions of a part with the same filament and send weight, time, photos and, if they can, breaking force. Filament is reimbursed.</p></div>
+</div>
+<p class="muted" style="margin-top:14px">If you would rather support the project with money, a small, fully public budget is described in the <a href="https://vasmehan.github.io/genesisslicer/plan/plan.html">plan</a>.</p>
+<p class="keynote"><b>Never share an API key.</b> This site cannot keep a key secret, and AI providers do not allow sharing keys. Your key stays on your computer; only code and results come to us.
+Details in <a href="{REPO}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+</div></section>"""
 
 
 def write_page(meta, path):
@@ -125,6 +362,8 @@ def write_page(meta, path):
         f"<td>{p['stress_line_spacing_mm']}</td><td>{p['peak_stress_mpa']}</td><td>{p['max_displacement_mm']}</td></tr>" for p in parts)
     m = meta["material"]
     inf = meta["infill"]
+    compute_html = _pool(path.parent) + _compute(path.parent)
+    help_html = _help()
 
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -135,7 +374,7 @@ def write_page(meta, path):
 <meta property="og:description" content="Infill that follows the load: +{avg_gain:.0f} points more infill along the load than a grid, with the same plastic. Simulation only.">
 <style>{CSS}</style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{SITE}">{LOGO}<span>GenesisSlicer</span></a>
-<nav><a href="#chart">Results</a><a href="#parts" class="opt">Parts</a><a href="#method" class="opt">Method</a><a href="{REPO}">Code</a><a href="{SITE}">Project</a></nav></div></header>
+<nav><a href="#chart">Results</a><a href="#parts" class="opt">Parts</a><a href="#pool" class="opt">Pool</a><a href="#compute" class="opt">Compute log</a><a href="#help">Help</a><a href="{REPO}">Code</a><a href="{SITE}">Project</a></nav></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <span class="eyebrow"><span class="dot"></span>Round {meta['round']} · simulation · {meta['date']}</span>
@@ -180,6 +419,8 @@ The biggest change is in the {e(best['name'].lower())}, where the force bends ar
 Raw numbers: <a href="results.json">results.json</a>.</p></div>
 </div></section>
 
+{compute_html}
+{help_html}
 <section><div class="wrap"><div class="next">
 <h2>What comes next</h2>
 <p class="sub" style="margin-bottom:10px">Print each part both ways on the same printer, with the same filament and the same weight, then break them on a test rig and publish every force curve and fracture photo.
@@ -190,5 +431,15 @@ Until that happens, these pictures are a promising direction, not a result.</p>
 </main>
 <footer><div class="wrap">GenesisSlicer · open research by Vasilije Mehandzic · simulation round {meta['round']}, {meta['date']} ·
 made by <code>scripts/run_all.py</code> in <a href="{REPO}">github.com/vasmehan/genesisslicer</a></div></footer>
+<script>
+function gsConfetti(){{var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:99";document.body.appendChild(c);
+var x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cols=["#e0561b","#f08a24","#8a3ffc","#2457c5","#2fbf6b","#ffd23f"],P=[];
+for(var i=0;i<160;i++)P.push({{x:W/2+(Math.random()-.5)*W*.4,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:4+Math.random()*6,c:cols[i%6],r:Math.random()*6,vr:(Math.random()-.5)*.3}});
+var t=0;(function f(){{x.clearRect(0,0,W,H);P.forEach(function(p){{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}});
+if(++t<160)requestAnimationFrame(f);else c.remove()}})()}}
+(function(){{var s=document.getElementById("pool");if(!s)return;var n=Date.parse(s.dataset.newest||"");
+if(n&&Date.now()-n<48*3600e3&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(gsConfetti,600)}})();
+</script>
+<script src="../site/assets/pool-live.js" data-pool="pool.json" defer></script>
 </body></html>"""
     path.write_text(page)

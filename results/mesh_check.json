@@ -1,0 +1,115 @@
+{
+  "test": "mesh refinement",
+  "coarse_area_mm2": 0.8,
+  "fine_area_mm2": 0.3,
+  "pass_rule": "gain changes by at most 3 points on every part",
+  "passed": false,
+  "worst_change_pts": 5.0,
+  "parts": [
+    {
+      "key": "cantilever",
+      "name": "Cantilever",
+      "coarse": {
+        "max_triangle_area_mm2": 0.8,
+        "elements": 3167,
+        "peak_stress_mpa": 15.8,
+        "grid_alignment_pct": 51.9,
+        "stress_alignment_pct": 67.8,
+        "gain_pts": 15.9
+      },
+      "fine": {
+        "max_triangle_area_mm2": 0.3,
+        "elements": 8465,
+        "peak_stress_mpa": 15.8,
+        "grid_alignment_pct": 51.7,
+        "stress_alignment_pct": 67.6,
+        "gain_pts": 15.8
+      },
+      "gain_change_pts": -0.1
+    },
+    {
+      "key": "beam",
+      "name": "Three-point bending beam",
+      "coarse": {
+        "max_triangle_area_mm2": 0.8,
+        "elements": 1584,
+        "peak_stress_mpa": 18.7,
+        "grid_alignment_pct": 53.5,
+        "stress_alignment_pct": 75.3,
+        "gain_pts": 21.8
+      },
+      "fine": {
+        "max_triangle_area_mm2": 0.3,
+        "elements": 4225,
+        "peak_stress_mpa": 18.5,
+        "grid_alignment_pct": 54.3,
+        "stress_alignment_pct": 71.1,
+        "gain_pts": 16.8
+      },
+      "gain_change_pts": -5.0
+    },
+    {
+      "key": "l_bracket",
+      "name": "L-bracket",
+      "coarse": {
+        "max_triangle_area_mm2": 0.8,
+        "elements": 4131,
+        "peak_stress_mpa": 13.5,
+        "grid_alignment_pct": 56.0,
+        "stress_alignment_pct": 71.9,
+        "gain_pts": 15.9
+      },
+      "fine": {
+        "max_triangle_area_mm2": 0.3,
+        "elements": 8243,
+        "peak_stress_mpa": 12.2,
+        "grid_alignment_pct": 56.1,
+        "stress_alignment_pct": 74.6,
+        "gain_pts": 18.6
+      },
+      "gain_change_pts": 2.7
+    },
+    {
+      "key": "hook",
+      "name": "Hook",
+      "coarse": {
+        "max_triangle_area_mm2": 0.8,
+        "elements": 1974,
+        "peak_stress_mpa": 17.7,
+        "grid_alignment_pct": 51.1,
+        "stress_alignment_pct": 95.2,
+        "gain_pts": 44.1
+      },
+      "fine": {
+        "max_triangle_area_mm2": 0.3,
+        "elements": 4888,
+        "peak_stress_mpa": 17.9,
+        "grid_alignment_pct": 51.2,
+        "stress_alignment_pct": 93.7,
+        "gain_pts": 42.5
+      },
+      "gain_change_pts": -1.6
+    },
+    {
+      "key": "tensile",
+      "name": "Tensile specimen (ISO 527 type 1A)",
+      "coarse": {
+        "max_triangle_area_mm2": 0.8,
+        "elements": 15967,
+        "peak_stress_mpa": 14.7,
+        "grid_alignment_pct": 50.4,
+        "stress_alignment_pct": 57.3,
+        "gain_pts": 6.9
+      },
+      "fine": {
+        "max_triangle_area_mm2": 0.3,
+        "elements": 22065,
+        "peak_stress_mpa": 13.8,
+        "grid_alignment_pct": 50.3,
+        "stress_alignment_pct": 56.3,
+        "gain_pts": 6.0
+      },
+      "gain_change_pts": -0.9
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 <meta name="description" content="First simulation round of GenesisSlicer: five test parts, stress fields, and infill that follows the stress lines, compared with a normal grid at the same amount of plastic.">
 <meta name="author" content="Vasilije Mehandzic">
 <meta property="og:title" content="GenesisSlicer · Simulation results, round 1">
-<meta property="og:description" content="Infill that follows the load: +18 points more infill along the load than a grid, with the same plastic. Simulation only.">
+<meta property="og:description" content="Infill that follows the load: +21 points more infill along the load than a grid, with the same plastic. Simulation only.">
 <style>
 :root{--bg:#f7f7f5;--bg-alt:#efeee9;--surface:#fff;--ink:#16181d;--ink-2:#4a4f5a;--ink-3:#737885;--line:#dcdbd4;
 --accent:#e0561b;--accent-ink:#b8400c;--accent-soft:#fbe6dc;--grid:#3d4350;--warn:#9a6a00;--warn-soft:#f7ecc9;--info:#2457c5;
@@ -75,11 +75,41 @@ th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right}th:fi
 .btn:hover{color:#fff;filter:brightness(1.08)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 footer{padding:36px 0 60px;color:var(--ink-3);font-size:13.5px;border-top:1px solid var(--line);margin-top:30px}
 code{font-family:var(--mono);font-size:.9em;background:var(--bg-alt);padding:1px 5px;border-radius:5px}
-@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}.top nav a.opt{display:none}}
+.log td,.log th{text-align:left;vertical-align:top}.log td.num{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:650;border-radius:999px;padding:2px 9px}.pill.ok{background:#dcf1e4;color:#1f7a3f}.pill.no{background:#f8dcda;color:#b3261e}
+.help{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.help .step:last-child:nth-child(odd){grid-column:1/-1}.help .step:before{content:none}.help .tag{font-size:12px;font-weight:650;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.06em}
+.help h4{font-size:17px;margin:4px 0 6px}.keynote{margin-top:14px;border-left:3px solid var(--accent);padding:6px 0 6px 14px;color:var(--ink-2);font-size:14.5px}
+.pool-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#1f8a4c;vertical-align:middle;margin-left:8px}
+.live span{width:9px;height:9px;border-radius:50%;background:#2fbf6b;box-shadow:0 0 0 0 rgba(47,191,107,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,191,107,0)}100%{box-shadow:0 0 0 0 rgba(47,191,107,0)}}
+.thanks{background:linear-gradient(120deg,#e0561b,#f08a24 35%,#8a3ffc 75%,#2457c5);color:#fff;border-radius:18px;padding:22px 24px;margin:6px 0 18px;box-shadow:var(--shadow)}
+.thanks .big{font-size:24px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.pool-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:16px}
+h3.mini{font-size:16px;margin:0 0 10px}
+.jobboard{display:grid;gap:6px;align-items:center}.jb-h{font-size:12px;color:var(--ink-3);text-align:center}.jb-p{font-size:13px;font-weight:700}
+.tile{position:relative;border-radius:9px;height:40px;display:grid;place-items:center;font-size:13px;font-weight:750;transition:transform .15s}
+.tile:hover{transform:scale(1.07)}.tile.open{background:var(--bg-alt);color:var(--ink-3);font-weight:500;border:1px dashed var(--line)}
+.tile.odd{background:repeating-linear-gradient(45deg,var(--bg-alt) 0 6px,transparent 6px 12px);color:var(--ink-3);font-size:11.5px;border:1px solid var(--line)}
+.tile i{position:absolute;right:4px;bottom:4px;width:7px;height:7px;border-radius:50%;border:1.5px solid #fff}
+.av{position:relative;display:inline-grid;place-items:center;border-radius:50%;color:#fff;flex:none;overflow:hidden;font-size:13px}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.leader{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.leader:first-of-type{border-top:0}
+.leader .rank{font-size:24px;width:30px;text-align:center}.leader .who{flex:1;min-width:0}
+.leader .score{text-align:center;min-width:56px}.leader .score b{display:block;font-size:20px}.leader .score span{font-size:11.5px;color:var(--ink-3)}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.badge{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.b1{background:#fde7d9;color:#b8400c}.b2{background:#dfe7fa;color:#2457c5}.b3{background:#dcf1e4;color:#1f7a3f}.b4{background:#efe3ff;color:#6b2fd1}
+.feed{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}.feed li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.feed li:first-child{border-top:0}.feed .gain{display:inline-block;margin-left:4px;font-weight:750;color:#1f8a4c}.feed time{display:block;font-size:12px;color:var(--ink-3)}
+.term{border-radius:14px;overflow:hidden;background:#0f1218;box-shadow:var(--shadow);border:1px solid #232833}
+.term-bar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#1a1f29}.term-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}.term-bar span{margin-left:8px;color:#8a909c;font-size:12.5px}
+.term pre{margin:0;padding:16px 18px;color:#d7dde8;font:13px/1.6 var(--mono);overflow-x:auto;white-space:pre}
+@media (max-width:820px){.pool-grid{grid-template-columns:1fr}.help{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr 1fr}.top nav a.opt{display:none}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}.row{grid-template-columns:96px 1fr 58px}.hero{padding-top:48px}}
 </style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="https://vasmehan.github.io/genesisslicer/site/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#e0561b"/><path d="M8 22c5-1 7-4 9-8s4-6 8-7M8 16c3-.5 5-2 6-4M14 25c4-1 7-3 9-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>GenesisSlicer</span></a>
-<nav><a href="#chart">Results</a><a href="#parts" class="opt">Parts</a><a href="#method" class="opt">Method</a><a href="https://github.com/vasmehan/genesisslicer">Code</a><a href="https://vasmehan.github.io/genesisslicer/site/">Project</a></nav></div></header>
+<nav><a href="#chart">Results</a><a href="#parts" class="opt">Parts</a><a href="#pool" class="opt">Pool</a><a href="#compute" class="opt">Compute log</a><a href="#help">Help</a><a href="https://github.com/vasmehan/genesisslicer">Code</a><a href="https://vasmehan.github.io/genesisslicer/site/">Project</a></nav></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <span class="eyebrow"><span class="dot"></span>Round 1 · simulation · 2026-12-12</span>
@@ -89,7 +119,7 @@ With exactly the same amount of plastic as a normal grid, far more of the infill
 <div class="notice"><span>⚠</span><div><b>Simulation only. Nothing printed or measured yet.</b>
 “Along the load” is a geometric indicator from a 2D model, not strength. A strength claim comes only after printed parts are broken on a test rig, failures included.</div></div>
 <div class="kpis">
-<div class="kpi hot"><div class="n">+18<small> pts</small></div><div class="l">more infill along the load, average of five parts</div></div>
+<div class="kpi hot"><div class="n">+21<small> pts</small></div><div class="l">more infill along the load, average of five parts</div></div>
 <div class="kpi"><div class="n">±2<small>%</small></div><div class="l">same plastic: total line length matched to the grid</div></div>
 <div class="kpi"><div class="n">5</div><div class="l">test parts, each with its own load case</div></div>
 <div class="kpi"><div class="n">0</div><div class="l">parts printed so far. That is the next step.</div></div>
@@ -104,19 +134,19 @@ The biggest change is in the hook, where the force bends around a curve.</p>
 <span><i class="sw" style="background:var(--accent)"></i>Stress-line infill (our prototype)</span><span style="margin-left:auto">change, points</span></div>
 <div class="row"><div class="name">Cantilever</div><div class="bars">
 <div class="bar g" title="Grid"><i style="width:51.9%"></i><span>52%</span></div>
-<div class="bar s" title="Stress lines"><i style="width:64.3%"></i><span>64%</span></div>
-</div><div class="gain">+12</div></div><div class="row"><div class="name">Three-point bending beam</div><div class="bars">
+<div class="bar s" title="Stress lines"><i style="width:67.8%"></i><span>68%</span></div>
+</div><div class="gain">+16</div></div><div class="row"><div class="name">Three-point bending beam</div><div class="bars">
 <div class="bar g" title="Grid"><i style="width:53.5%"></i><span>54%</span></div>
-<div class="bar s" title="Stress lines"><i style="width:75.4%"></i><span>75%</span></div>
+<div class="bar s" title="Stress lines"><i style="width:75.3%"></i><span>75%</span></div>
 </div><div class="gain">+22</div></div><div class="row"><div class="name">L-bracket</div><div class="bars">
 <div class="bar g" title="Grid"><i style="width:56.0%"></i><span>56%</span></div>
-<div class="bar s" title="Stress lines"><i style="width:74.2%"></i><span>74%</span></div>
-</div><div class="gain">+18</div></div><div class="row"><div class="name">Hook</div><div class="bars">
+<div class="bar s" title="Stress lines"><i style="width:71.9%"></i><span>72%</span></div>
+</div><div class="gain">+16</div></div><div class="row"><div class="name">Hook</div><div class="bars">
 <div class="bar g" title="Grid"><i style="width:51.1%"></i><span>51%</span></div>
-<div class="bar s" title="Stress lines"><i style="width:82.3%"></i><span>82%</span></div>
-</div><div class="gain">+31</div></div><div class="row"><div class="name">Tensile specimen (ISO 527 type 1A)</div><div class="bars">
+<div class="bar s" title="Stress lines"><i style="width:95.2%"></i><span>95%</span></div>
+</div><div class="gain">+44</div></div><div class="row"><div class="name">Tensile specimen (ISO 527 type 1A)</div><div class="bars">
 <div class="bar g" title="Grid"><i style="width:50.4%"></i><span>50%</span></div>
-<div class="bar s" title="Stress lines"><i style="width:57.1%"></i><span>57%</span></div>
+<div class="bar s" title="Stress lines"><i style="width:57.3%"></i><span>57%</span></div>
 </div><div class="gain">+7</div></div></div></div></section>
 
 <section id="parts"><div class="wrap">
@@ -124,8 +154,8 @@ The biggest change is in the hook, where the force bends around a curve.</p>
 <p class="sub">Switch between the stress field, the grid and the stress lines. Orange means more stress. The short dark marks show which way the force runs.</p>
 <div class="parts"><article class="card" id="cantilever"><header><div><h3>Cantilever</h3>
 <p class="desc">Held at the left end, pushed down at the free end. Follows the case in the principal stress line paper (dimensions to be matched). Load: 100 N down at the free end.</p></div>
-<div class="chips"><span class="chip hot">Along the load <b>52% → 64%</b></span>
-<span class="chip">Same plastic <b>+0.1%</b></span><span class="chip">Peak stress <b>15.8 MPa</b></span>
+<div class="chips"><span class="chip hot">Along the load <b>52% → 68%</b></span>
+<span class="chip">Same plastic <b>-1.5%</b></span><span class="chip">Peak stress <b>15.8 MPa</b></span>
 <span class="chip">Deflection <b>1.102 mm</b></span></div></header>
 <div class="viewer">
 <input type="radio" name="v0" id="cantilever-1" class="v1"><input type="radio" name="v0" id="cantilever-2" class="v2"><input type="radio" name="v0" id="cantilever-3" class="v3" checked>
@@ -134,11 +164,11 @@ The biggest change is in the hook, where the force bends around a curve.</p>
 <img class="i2" src="cantilever_grid.png" alt="Grid infill in the Cantilever" loading="lazy">
 <img class="i3" src="cantilever_lines.png" alt="Stress-line infill in the Cantilever" loading="lazy"></div>
 <div class="cap"><span class="scale">low <i></i> high stress (up to 15.8 MPa)</span>
-<span>Blue: held or loaded areas · 45 grid lines vs 45 stress lines · <a href="https://github.com/vasmehan/genesisslicer/blob/main/parts/cantilever.stl">3D model (STL)</a></span></div>
+<span>Blue: held or loaded areas · 45 grid lines vs 40 stress lines · <a href="https://github.com/vasmehan/genesisslicer/blob/main/parts/cantilever.stl">3D model (STL)</a></span></div>
 </div></article><article class="card" id="beam"><header><div><h3>Three-point bending beam</h3>
 <p class="desc">Sized after ISO 178 (80 x 10 x 4 mm), printed on edge so the bending load lies in the layer plane. Supports 64 mm apart, load in the middle. Load: 100 N down at mid-span.</p></div>
 <div class="chips"><span class="chip hot">Along the load <b>54% → 75%</b></span>
-<span class="chip">Same plastic <b>-1.9%</b></span><span class="chip">Peak stress <b>18.7 MPa</b></span>
+<span class="chip">Same plastic <b>+1.6%</b></span><span class="chip">Peak stress <b>18.7 MPa</b></span>
 <span class="chip">Deflection <b>0.388 mm</b></span></div></header>
 <div class="viewer">
 <input type="radio" name="v1" id="beam-1" class="v1"><input type="radio" name="v1" id="beam-2" class="v2"><input type="radio" name="v1" id="beam-3" class="v3" checked>
@@ -147,11 +177,11 @@ The biggest change is in the hook, where the force bends around a curve.</p>
 <img class="i2" src="beam_grid.png" alt="Grid infill in the Three-point bending beam" loading="lazy">
 <img class="i3" src="beam_lines.png" alt="Stress-line infill in the Three-point bending beam" loading="lazy"></div>
 <div class="cap"><span class="scale">low <i></i> high stress (up to 18.7 MPa)</span>
-<span>Blue: held or loaded areas · 40 grid lines vs 33 stress lines · <a href="https://github.com/vasmehan/genesisslicer/blob/main/parts/beam.stl">3D model (STL)</a></span></div>
+<span>Blue: held or loaded areas · 40 grid lines vs 36 stress lines · <a href="https://github.com/vasmehan/genesisslicer/blob/main/parts/beam.stl">3D model (STL)</a></span></div>
 </div></article><article class="card" id="l_bracket"><header><div><h3>L-bracket</h3>
 <p class="desc">A wall bracket held by two screws in the vertical leg, with a load hanging from the end of the horizontal leg. Load: 100 N down at the end of the horizontal leg, screws held.</p></div>
-<div class="chips"><span class="chip hot">Along the load <b>56% → 74%</b></span>
-<span class="chip">Same plastic <b>+1.1%</b></span><span class="chip">Peak stress <b>13.5 MPa</b></span>
+<div class="chips"><span class="chip hot">Along the load <b>56% → 72%</b></span>
+<span class="chip">Same plastic <b>+0.6%</b></span><span class="chip">Peak stress <b>13.5 MPa</b></span>
 <span class="chip">Deflection <b>0.479 mm</b></span></div></header>
 <div class="viewer">
 <input type="radio" name="v2" id="l_bracket-1" class="v1"><input type="radio" name="v2" id="l_bracket-2" class="v2"><input type="radio" name="v2" id="l_bracket-3" class="v3" checked>
@@ -160,11 +190,11 @@ The biggest change is in the hook, where the force bends around a curve.</p>
 <img class="i2" src="l_bracket_grid.png" alt="Grid infill in the L-bracket" loading="lazy">
 <img class="i3" src="l_bracket_lines.png" alt="Stress-line infill in the L-bracket" loading="lazy"></div>
 <div class="cap"><span class="scale">low <i></i> high stress (up to 13.5 MPa)</span>
-<span>Blue: held or loaded areas · 55 grid lines vs 52 stress lines · <a href="https://github.com/vasmehan/genesisslicer/blob/main/parts/l_bracket.stl">3D model (STL)</a></span></div>
+<span>Blue: held or loaded areas · 55 grid lines vs 49 stress lines · <a href="https://github.com/vasmehan/genesisslicer/blob/main/parts/l_bracket.stl">3D model (STL)</a></span></div>
 </div></article><article class="card" id="hook"><header><div><h3>Hook</h3>
 <p class="desc">A J-hook held at the top of its shank, with a load pulling down inside the bend. Load: 100 N down on the inside of the bend.</p></div>
-<div class="chips"><span class="chip hot">Along the load <b>51% → 82%</b></span>
-<span class="chip">Same plastic <b>-1.2%</b></span><span class="chip">Peak stress <b>17.7 MPa</b></span>
+<div class="chips"><span class="chip hot">Along the load <b>51% → 95%</b></span>
+<span class="chip">Same plastic <b>+1.2%</b></span><span class="chip">Peak stress <b>17.7 MPa</b></span>
 <span class="chip">Deflection <b>3.282 mm</b></span></div></header>
 <div class="viewer">
 <input type="radio" name="v3" id="hook-1" class="v1"><input type="radio" name="v3" id="hook-2" class="v2"><input type="radio" name="v3" id="hook-3" class="v3" checked>
@@ -173,11 +203,11 @@ The biggest change is in the hook, where the force bends around a curve.</p>
 <img class="i2" src="hook_grid.png" alt="Grid infill in the Hook" loading="lazy">
 <img class="i3" src="hook_lines.png" alt="Stress-line infill in the Hook" loading="lazy"></div>
 <div class="cap"><span class="scale">low <i></i> high stress (up to 17.7 MPa)</span>
-<span>Blue: held or loaded areas · 53 grid lines vs 34 stress lines · <a href="https://github.com/vasmehan/genesisslicer/blob/main/parts/hook.stl">3D model (STL)</a></span></div>
+<span>Blue: held or loaded areas · 53 grid lines vs 27 stress lines · <a href="https://github.com/vasmehan/genesisslicer/blob/main/parts/hook.stl">3D model (STL)</a></span></div>
 </div></article><article class="card" id="tensile"><header><div><h3>Tensile specimen (ISO 527 type 1A)</h3>
 <p class="desc">Only for calibrating the material in the physical model. Pulled apart along its length. Load: 500 N tension, one grip held.</p></div>
 <div class="chips"><span class="chip hot">Along the load <b>50% → 57%</b></span>
-<span class="chip">Same plastic <b>+0.8%</b></span><span class="chip">Peak stress <b>14.7 MPa</b></span>
+<span class="chip">Same plastic <b>-1.2%</b></span><span class="chip">Peak stress <b>14.7 MPa</b></span>
 <span class="chip">Deflection <b>0.853 mm</b></span></div></header>
 <div class="viewer">
 <input type="radio" name="v4" id="tensile-1" class="v1"><input type="radio" name="v4" id="tensile-2" class="v2"><input type="radio" name="v4" id="tensile-3" class="v3" checked>
@@ -186,7 +216,7 @@ The biggest change is in the hook, where the force bends around a curve.</p>
 <img class="i2" src="tensile_grid.png" alt="Grid infill in the Tensile specimen (ISO 527 type 1A)" loading="lazy">
 <img class="i3" src="tensile_lines.png" alt="Stress-line infill in the Tensile specimen (ISO 527 type 1A)" loading="lazy"></div>
 <div class="cap"><span class="scale">low <i></i> high stress (up to 14.7 MPa)</span>
-<span>Blue: held or loaded areas · 88 grid lines vs 65 stress lines · <a href="https://github.com/vasmehan/genesisslicer/blob/main/parts/tensile.stl">3D model (STL)</a></span></div>
+<span>Blue: held or loaded areas · 88 grid lines vs 64 stress lines · <a href="https://github.com/vasmehan/genesisslicer/blob/main/parts/tensile.stl">3D model (STL)</a></span></div>
 </div></article></div></div></section>
 
 <section id="method"><div class="wrap">
@@ -199,11 +229,96 @@ The biggest change is in the hook, where the force bends around a curve.</p>
 <div class="step"><h4>Same plastic</h4><p>We tune the stress-line spacing until its total length matches the grid within 2%, so neither side gets more material.</p></div>
 </div>
 <div class="chart" style="margin-top:18px;overflow-x:auto"><table><thead><tr><th>Part</th><th>Volume, cm³</th><th>Grid length, mm</th><th>Stress-line length, mm</th>
-<th>Line spacing, mm</th><th>Peak stress, MPa</th><th>Deflection, mm</th></tr></thead><tbody><tr><td>Cantilever</td><td>9.6</td><td>948</td><td>949</td><td>3.26</td><td>15.8</td><td>1.102</td></tr><tr><td>Three-point bending beam</td><td>3.2</td><td>428</td><td>420</td><td>2.84</td><td>18.7</td><td>0.388</td></tr><tr><td>L-bracket</td><td>13.11</td><td>730</td><td>738</td><td>2.91</td><td>13.5</td><td>0.479</td></tr><tr><td>Hook</td><td>7.29</td><td>464</td><td>458</td><td>2.72</td><td>17.7</td><td>3.282</td></tr><tr><td>Tensile specimen (ISO 527 type 1A)</td><td>9.6</td><td>1372</td><td>1384</td><td>3.19</td><td>14.7</td><td>0.853</td></tr></tbody></table>
+<th>Line spacing, mm</th><th>Peak stress, MPa</th><th>Deflection, mm</th></tr></thead><tbody><tr><td>Cantilever</td><td>9.6</td><td>948</td><td>934</td><td>3.11</td><td>15.8</td><td>1.102</td></tr><tr><td>Three-point bending beam</td><td>3.2</td><td>428</td><td>435</td><td>2.81</td><td>18.7</td><td>0.388</td></tr><tr><td>L-bracket</td><td>13.11</td><td>730</td><td>735</td><td>3.0</td><td>13.5</td><td>0.479</td></tr><tr><td>Hook</td><td>7.29</td><td>464</td><td>469</td><td>2.6</td><td>17.7</td><td>3.282</td></tr><tr><td>Tensile specimen (ISO 527 type 1A)</td><td>9.6</td><td>1372</td><td>1356</td><td>3.21</td><td>14.7</td><td>0.853</td></tr></tbody></table>
 <p class="sub" style="font-size:13px;margin:12px 0 0">Peak stress is the 99th percentile of von Mises stress at a 100 N load (500 N for the tensile bar), which ignores single spikes at corners and supports.
 Raw numbers: <a href="results.json">results.json</a>.</p></div>
 </div></section>
 
+<section id="pool" data-newest="2026-12-12T19:59:22Z"><div class="wrap">
+<div class="pool-head"><h2>Compute pool <span class="live"><span></span>live</span></h2>
+<button class="btn ghost" type="button" onclick="gsConfetti()">🎉 Celebrate</button></div>
+<p class="sub">Volunteers take jobs from the pool, run them on their own computers for free, and send the results back.
+Every result is run again automatically before it counts. Batch now: Infill density sweep: does the stress-line gain hold from 10% to 40% infill?</p>
+<div class="thanks"><div class="big">🎉 Thank you, GenesisSlicer test run!</div>
+<div>25 of 25 jobs done · 3.1 CPU minutes · 0 AI tokens · $0</div>
+<div class="bar" style="height:12px;margin-top:12px;background:rgba(255,255,255,.35)"><i style="width:100%;background:#fff"></i></div></div>
+
+<div class="pool-grid">
+<div class="chart"><h3 class="mini">Job board</h3><p class="muted" style="margin:0 0 10px">Each tile is one job. The darker the orange, the more of the infill runs along the load.</p><div class="jobboard" style="grid-template-columns:110px repeat(5,1fr)"><div class="jb-h"></div><div class="jb-h">10%</div><div class="jb-h">15%</div><div class="jb-h">20%</div><div class="jb-h">30%</div><div class="jb-h">40%</div><div class="jb-p" style="color:#e0561b">cantilever</div><div class="tile done" style="background:hsl(18 90% 55%);color:#fff" title="sweep1-cantilever-10 by GenesisSlicer test run: +27.6 points">+28<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 62%);color:#5a2306" title="sweep1-cantilever-15 by GenesisSlicer test run: +21.8 points">+22<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 65%);color:#5a2306" title="sweep1-cantilever-20 by GenesisSlicer test run: +18.9 points">+19<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 69%);color:#5a2306" title="sweep1-cantilever-30 by GenesisSlicer test run: +15.9 points">+16<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 70%);color:#5a2306" title="sweep1-cantilever-40 by GenesisSlicer test run: +15.2 points">+15<i style="background:hsl(348 80% 50%)"></i></div><div class="jb-p" style="color:#2457c5">beam</div><div class="tile odd" title="sweep1-beam-10: plastic differs by -13.7%, so it does not count yet">≠ mass</div><div class="tile done" style="background:hsl(18 90% 58%);color:#fff" title="sweep1-beam-15 by GenesisSlicer test run: +25.1 points">+25<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 61%);color:#5a2306" title="sweep1-beam-20 by GenesisSlicer test run: +22.3 points">+22<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 62%);color:#5a2306" title="sweep1-beam-30 by GenesisSlicer test run: +21.8 points">+22<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 65%);color:#5a2306" title="sweep1-beam-40 by GenesisSlicer test run: +19.3 points">+19<i style="background:hsl(348 80% 50%)"></i></div><div class="jb-p" style="color:#1f8a4c">l-bracket</div><div class="tile done" style="background:hsl(18 90% 49%);color:#fff" title="sweep1-l_bracket-10 by GenesisSlicer test run: +32.6 points">+33<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 60%);color:#fff" title="sweep1-l_bracket-15 by GenesisSlicer test run: +23.7 points">+24<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 61%);color:#5a2306" title="sweep1-l_bracket-20 by GenesisSlicer test run: +22.3 points">+22<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 69%);color:#5a2306" title="sweep1-l_bracket-30 by GenesisSlicer test run: +15.9 points">+16<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 69%);color:#5a2306" title="sweep1-l_bracket-40 by GenesisSlicer test run: +15.5 points">+16<i style="background:hsl(348 80% 50%)"></i></div><div class="jb-p" style="color:#c48a00">hook</div><div class="tile done" style="background:hsl(18 90% 31%);color:#fff" title="sweep1-hook-10 by GenesisSlicer test run: +47.9 points">+48<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 40%);color:#fff" title="sweep1-hook-15 by GenesisSlicer test run: +39.8 points">+40<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 46%);color:#fff" title="sweep1-hook-20 by GenesisSlicer test run: +35.3 points">+35<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 35%);color:#fff" title="sweep1-hook-30 by GenesisSlicer test run: +44.1 points">+44<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 49%);color:#fff" title="sweep1-hook-40 by GenesisSlicer test run: +32.5 points">+32<i style="background:hsl(348 80% 50%)"></i></div><div class="jb-p" style="color:#8a3ffc">tensile</div><div class="tile done" style="background:hsl(18 90% 41%);color:#fff" title="sweep1-tensile-10 by GenesisSlicer test run: +39.2 points">+39<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 49%);color:#fff" title="sweep1-tensile-15 by GenesisSlicer test run: +32.4 points">+32<i style="background:hsl(348 80% 50%)"></i></div><div class="tile odd" title="sweep1-tensile-20: plastic differs by -12.5%, so it does not count yet">≠ mass</div><div class="tile done" style="background:hsl(18 90% 80%);color:#5a2306" title="sweep1-tensile-30 by GenesisSlicer test run: +6.9 points">+7<i style="background:hsl(348 80% 50%)"></i></div><div class="tile done" style="background:hsl(18 90% 79%);color:#5a2306" title="sweep1-tensile-40 by GenesisSlicer test run: +7.4 points">+7<i style="background:hsl(348 80% 50%)"></i></div></div>
+<p class="muted" style="margin:10px 0 0">≠ mass: 2 job(s) where the two infills ended up with different amounts of plastic (more than 2.5%). They don't count until the code is fixed and they are run again.</p></div>
+<div class="chart"><h3 class="mini">Leaderboard</h3><div class="leader"><div class="rank">🥇</div><span class="av" style="width:46px;height:46px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span>
+<div class="who"><b>GenesisSlicer test run</b><div class="badges"><span class='badge b1'>First results</span><span class='badge b2'>10+ jobs</span><span class='badge b3'>All five parts</span><span class='badge b4'>Finished a whole batch</span></div></div>
+<div class="score"><b>25</b><span>jobs</span></div><div class="score"><b>3.1</b><span>CPU min</span></div></div></div>
+</div>
+
+<div class="pool-grid">
+<div class="chart"><h3 class="mini">Latest results</h3><ul class="feed"><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#e0561b">cantilever</b> at 20% infill
+<span class="gain">+18.9 points</span>
+<time datetime="2026-12-12T19:59:22Z">2026-12-12 19:59:22 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#1f8a4c">l-bracket</b> at 10% infill
+<span class="gain">+32.6 points</span>
+<time datetime="2026-12-12T19:59:21Z">2026-12-12 19:59:21 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#8a3ffc">tensile</b> at 10% infill
+<span class="gain">+39.2 points</span>
+<time datetime="2026-12-12T19:59:19Z">2026-12-12 19:59:19 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#e0561b">cantilever</b> at 15% infill
+<span class="gain">+21.8 points</span>
+<time datetime="2026-12-12T19:59:04Z">2026-12-12 19:59:04 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#1f8a4c">l-bracket</b> at 40% infill
+<span class="gain">+15.5 points</span>
+<time datetime="2026-12-12T19:59:03Z">2026-12-12 19:59:03 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#2457c5">beam</b> at 20% infill
+<span class="gain">+22.3 points</span>
+<time datetime="2026-12-12T19:59:02Z">2026-12-12 19:59:02 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#c48a00">hook</b> at 40% infill
+<span class="gain">+32.5 points</span>
+<time datetime="2026-12-12T19:59:00Z">2026-12-12 19:59:00 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#c48a00">hook</b> at 20% infill
+<span class="gain">+35.3 points</span>
+<time datetime="2026-12-12T19:58:54Z">2026-12-12 19:58:54 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#8a3ffc">tensile</b> at 40% infill
+<span class="gain">+7.4 points</span>
+<time datetime="2026-12-12T19:58:44Z">2026-12-12 19:58:44 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#8a3ffc">tensile</b> at 30% infill
+<span class="gain">+6.9 points</span>
+<time datetime="2026-12-12T19:58:27Z">2026-12-12 19:58:27 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#c48a00">hook</b> at 30% infill
+<span class="gain">+44.1 points</span>
+<time datetime="2026-12-12T19:58:24Z">2026-12-12 19:58:24 UTC</time></div></li><li><span class="av" style="width:34px;height:34px;background:linear-gradient(135deg,hsl(348 85% 58%),hsl(28 85% 48%))"><b>GS</b></span><div><b>GenesisSlicer test run</b> computed <b style="color:#c48a00">hook</b> at 15% infill
+<span class="gain">+39.8 points</span>
+<time datetime="2026-12-12T19:58:21Z">2026-12-12 19:58:21 UTC</time></div></li></ul></div>
+<div class="chart"><h3 class="mini">More infill along the load than a grid, by infill density</h3><svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Gain in points along the load against infill density, per part"><line x1="46" x2="530" y1="260.0" y2="260.0" stroke="var(--line)"/><text x="38" y="264.0" text-anchor="end" font-size="11" fill="var(--ink-3)">+0</text><line x1="46" x2="530" y1="211.2" y2="211.2" stroke="var(--line)"/><text x="38" y="215.2" text-anchor="end" font-size="11" fill="var(--ink-3)">+10</text><line x1="46" x2="530" y1="162.4" y2="162.4" stroke="var(--line)"/><text x="38" y="166.4" text-anchor="end" font-size="11" fill="var(--ink-3)">+20</text><line x1="46" x2="530" y1="113.6" y2="113.6" stroke="var(--line)"/><text x="38" y="117.6" text-anchor="end" font-size="11" fill="var(--ink-3)">+30</text><line x1="46" x2="530" y1="64.8" y2="64.8" stroke="var(--line)"/><text x="38" y="68.8" text-anchor="end" font-size="11" fill="var(--ink-3)">+40</text><line x1="46" x2="530" y1="16.0" y2="16.0" stroke="var(--line)"/><text x="38" y="20.0" text-anchor="end" font-size="11" fill="var(--ink-3)">+50</text><text x="46.0" y="278" text-anchor="middle" font-size="11" fill="var(--ink-3)">10%</text><text x="126.7" y="278" text-anchor="middle" font-size="11" fill="var(--ink-3)">15%</text><text x="207.3" y="278" text-anchor="middle" font-size="11" fill="var(--ink-3)">20%</text><text x="368.7" y="278" text-anchor="middle" font-size="11" fill="var(--ink-3)">30%</text><text x="530.0" y="278" text-anchor="middle" font-size="11" fill="var(--ink-3)">40%</text><text x="288" y="296" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">infill density</text><path d="M46.0,125.3 L126.7,153.6 L207.3,167.8 L368.7,182.4 L530.0,185.8" fill="none" stroke="#e0561b" stroke-width="2.4" stroke-linejoin="round"/><circle cx="46.0" cy="125.3" r="3.6" fill="#e0561b"><title>cantilever, 10% infill: +27.6 points</title></circle><circle cx="126.7" cy="153.6" r="3.6" fill="#e0561b"><title>cantilever, 15% infill: +21.8 points</title></circle><circle cx="207.3" cy="167.8" r="3.6" fill="#e0561b"><title>cantilever, 20% infill: +18.9 points</title></circle><circle cx="368.7" cy="182.4" r="3.6" fill="#e0561b"><title>cantilever, 30% infill: +15.9 points</title></circle><circle cx="530.0" cy="185.8" r="3.6" fill="#e0561b"><title>cantilever, 40% infill: +15.2 points</title></circle><text x="538.0" y="189.8" font-size="12" font-weight="650" fill="#e0561b">cantilever</text><path d="M126.7,137.5 L207.3,151.2 L368.7,153.6 L530.0,165.8" fill="none" stroke="#2457c5" stroke-width="2.4" stroke-linejoin="round"/><circle cx="126.7" cy="137.5" r="3.6" fill="#2457c5"><title>beam, 15% infill: +25.1 points</title></circle><circle cx="207.3" cy="151.2" r="3.6" fill="#2457c5"><title>beam, 20% infill: +22.3 points</title></circle><circle cx="368.7" cy="153.6" r="3.6" fill="#2457c5"><title>beam, 30% infill: +21.8 points</title></circle><circle cx="530.0" cy="165.8" r="3.6" fill="#2457c5"><title>beam, 40% infill: +19.3 points</title></circle><text x="538.0" y="169.8" font-size="12" font-weight="650" fill="#2457c5">beam</text><path d="M46.0,100.9 L126.7,144.3 L207.3,151.2 L368.7,182.4 L530.0,184.4" fill="none" stroke="#1f8a4c" stroke-width="2.4" stroke-linejoin="round"/><circle cx="46.0" cy="100.9" r="3.6" fill="#1f8a4c"><title>l_bracket, 10% infill: +32.6 points</title></circle><circle cx="126.7" cy="144.3" r="3.6" fill="#1f8a4c"><title>l_bracket, 15% infill: +23.7 points</title></circle><circle cx="207.3" cy="151.2" r="3.6" fill="#1f8a4c"><title>l_bracket, 20% infill: +22.3 points</title></circle><circle cx="368.7" cy="182.4" r="3.6" fill="#1f8a4c"><title>l_bracket, 30% infill: +15.9 points</title></circle><circle cx="530.0" cy="184.4" r="3.6" fill="#1f8a4c"><title>l_bracket, 40% infill: +15.5 points</title></circle><text x="538.0" y="188.4" font-size="12" font-weight="650" fill="#1f8a4c">l-bracket</text><path d="M46.0,26.2 L126.7,65.8 L207.3,87.7 L368.7,44.8 L530.0,101.4" fill="none" stroke="#c48a00" stroke-width="2.4" stroke-linejoin="round"/><circle cx="46.0" cy="26.2" r="3.6" fill="#c48a00"><title>hook, 10% infill: +47.9 points</title></circle><circle cx="126.7" cy="65.8" r="3.6" fill="#c48a00"><title>hook, 15% infill: +39.8 points</title></circle><circle cx="207.3" cy="87.7" r="3.6" fill="#c48a00"><title>hook, 20% infill: +35.3 points</title></circle><circle cx="368.7" cy="44.8" r="3.6" fill="#c48a00"><title>hook, 30% infill: +44.1 points</title></circle><circle cx="530.0" cy="101.4" r="3.6" fill="#c48a00"><title>hook, 40% infill: +32.5 points</title></circle><text x="538.0" y="105.4" font-size="12" font-weight="650" fill="#c48a00">hook</text><path d="M46.0,68.7 L126.7,101.9 L368.7,226.3 L530.0,223.9" fill="none" stroke="#8a3ffc" stroke-width="2.4" stroke-linejoin="round"/><circle cx="46.0" cy="68.7" r="3.6" fill="#8a3ffc"><title>tensile, 10% infill: +39.2 points</title></circle><circle cx="126.7" cy="101.9" r="3.6" fill="#8a3ffc"><title>tensile, 15% infill: +32.4 points</title></circle><circle cx="368.7" cy="226.3" r="3.6" fill="#8a3ffc"><title>tensile, 30% infill: +6.9 points</title></circle><circle cx="530.0" cy="223.9" r="3.6" fill="#8a3ffc"><title>tensile, 40% infill: +7.4 points</title></circle><text x="538.0" y="227.9" font-size="12" font-weight="650" fill="#8a3ffc">tensile</text></svg>
+<p class="muted" style="margin:6px 0 0">Points, same plastic in both infills. Simulation only, nothing printed yet.</p></div>
+</div>
+
+<h3 class="mini" style="margin-top:26px">This is what it looks like on your computer</h3>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div><pre>$ python pool/run.py --name genesisslicer-test --count 3
+GenesisSlicer compute pool
+Batch sweep1: 22 of 25 jobs done so far
+Contributor: genesisslicer-test · running 3 job(s) on this computer
+
+[1/3] cantilever  40% infill ...   1.9 s   grid 51.8% -&gt; stress lines 67.0%   (+15.2 points, same plastic +1.9%)
+[2/3] l_bracket   30% infill ...   1.3 s   grid 56.0% -&gt; stress lines 71.9%   (+15.9 points, same plastic +0.6%)
+[3/3] hook        20% infill ...   9.8 s   grid 49.0% -&gt; stress lines 84.3%   (+35.3 points, same plastic -0.8%)
+
+Done: 3 job(s) in 13 s. Results are in pool/results/.
+Send them as a pull request. They are checked again automatically, then you appear on the results page.
+Thank you for computing for GenesisSlicer!</pre></div>
+<p style="margin-top:14px"><a class="btn" href="https://github.com/vasmehan/genesisslicer/tree/main/pool">Join the pool</a> <a class="btn ghost" href="https://github.com/vasmehan/genesisslicer/issues/1">Live activity</a></p>
+</div></section><section id="compute"><div class="wrap">
+<h2>Compute log</h2>
+<p class="sub">Every run is recorded here: what ran, where, how long it took, how many AI tokens it used and what it cost.
+Simulations run for free on GitHub's servers. AI tokens are spent only when an AI agent writes or changes code, and each such run is logged with its token count.</p>
+<div class="chart" style="overflow-x:auto"><table class="log"><thead><tr><th>When</th><th>What ran and what came out</th><th>Where</th><th class="num">Time</th><th class="num">AI tokens</th><th class="num">Cost</th></tr></thead>
+<tbody><tr><td class='num'>2026-12-12 20:02 UTC</td><td><b>Compute pool batch sweep1: 25 jobs (5 parts x 5 infill densities), test contributor</b><br><span class='muted'>25 of 25 jobs done. 23 have equal plastic; 2 (beam 10%, tensile 20%) differ by more than 2.5% and do not count yet.</span></td><td>local computer · <a href="https://github.com/vasmehan/genesisslicer/commit/891803f"><code>891803f</code></a></td><td class='num'>187 s</td><td class='num'>0</td><td class='num'>$0</td></tr><tr><td class='num'>2026-12-12 19:28 UTC</td><td><b>Test: mesh refinement check (2.7x finer mesh)</b><br><span class='muted'>Did not pass: the gain moved by at most 5.0 points on a finer mesh</span></td><td>project test run (Claude research session) · <a href="https://github.com/vasmehan/genesisslicer/commit/891803f"><code>891803f</code></a></td><td class='num'>38 s</td><td class='num'>0</td><td class='num'>not counted</td></tr><tr><td class='num'>2026-12-12 19:27 UTC</td><td><b>Round 1 simulation: five parts, grid vs stress-line infill</b><br><span class='muted'>+20.9 points along the load on average, same plastic within 1.6%</span></td><td>project test run (Claude research session) · <a href="https://github.com/vasmehan/genesisslicer/commit/891803f"><code>891803f</code></a></td><td class='num'>15 s</td><td class='num'>0</td><td class='num'>not counted</td></tr></tbody></table></div>
+<h3 style="margin:26px 0 6px">Latest test: does the result depend on the mesh? <span class='pill no'>Did not pass</span></h3>
+<p class="sub">We ran every part again on a mesh with about 2.7 times more triangles. If the gain came from a coarse mesh, it would move a lot.
+Rule: the gain may change by at most 3 points on every part. Largest change: 5.0 points.</p>
+<div class="chart" style="overflow-x:auto"><table><thead><tr><th>Part</th><th>Triangles</th><th>Gain, coarse</th><th>Gain, fine</th><th>Change</th></tr></thead><tbody><tr><td>Cantilever</td><td class='num'>3,167 → 8,465</td><td class='num'>+15.9</td><td class='num'>+15.8</td><td class='num'>-0.1</td></tr><tr><td>Three-point bending beam</td><td class='num'>1,584 → 4,225</td><td class='num'>+21.8</td><td class='num'>+16.8</td><td class='num'>-5.0</td></tr><tr><td>L-bracket</td><td class='num'>4,131 → 8,243</td><td class='num'>+15.9</td><td class='num'>+18.6</td><td class='num'>+2.7</td></tr><tr><td>Hook</td><td class='num'>1,974 → 4,888</td><td class='num'>+44.1</td><td class='num'>+42.5</td><td class='num'>-1.6</td></tr><tr><td>Tensile specimen (ISO 527 type 1A)</td><td class='num'>15,967 → 22,065</td><td class='num'>+6.9</td><td class='num'>+6.0</td><td class='num'>-0.9</td></tr></tbody></table></div>
+</div></section>
+<section id="help"><div class="wrap">
+<h2>How you can help</h2>
+<p class="sub">The fastest help is compute, printers and careful eyes. Every contribution shows up on this page.</p>
+<div class="help">
+<div class="step"><span class="tag">Run compute</span><h4>Join the compute pool</h4><p>Download the repository, run <code>python pool/run.py --name YOUR_NAME</code>, and send the result files as a pull request. GitHub runs your jobs again automatically and only counts results that match. Free, no account or key needed.</p></div>
+<div class="step"><span class="tag">Bring your own AI</span><h4>Use your own Claude or other AI account</h4><p>Let your own AI agent, on your own computer, try a new infill idea in this code. Send the code and results as a pull request with the tokens you used. We rerun it here; only results that reproduce are counted, and your tokens are credited in the log.</p></div>
+<div class="step"><span class="tag">Review</span><h4>Check our work</h4><p>Read the code and the numbers, and open an issue when something looks wrong. Finding a mistake helps as much as new code.</p></div>
+<div class="step"><span class="tag">Print and test</span><h4>Print test parts on your printer</h4><p>Testers print both versions of a part with the same filament and send weight, time, photos and, if they can, breaking force. Filament is reimbursed.</p></div>
+</div>
+<p class="muted" style="margin-top:14px">If you would rather support the project with money, a small, fully public budget is described in the <a href="https://vasmehan.github.io/genesisslicer/plan/plan.html">plan</a>.</p>
+<p class="keynote"><b>Never share an API key.</b> This site cannot keep a key secret, and AI providers do not allow sharing keys. Your key stays on your computer; only code and results come to us.
+Details in <a href="https://github.com/vasmehan/genesisslicer/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+</div></section>
 <section><div class="wrap"><div class="next">
 <h2>What comes next</h2>
 <p class="sub" style="margin-bottom:10px">Print each part both ways on the same printer, with the same filament and the same weight, then break them on a test rig and publish every force curve and fracture photo.
@@ -214,4 +329,14 @@ Until that happens, these pictures are a promising direction, not a result.</p>
 </main>
 <footer><div class="wrap">GenesisSlicer · open research by Vasilije Mehandzic · simulation round 1, 2026-12-12 ·
 made by <code>scripts/run_all.py</code> in <a href="https://github.com/vasmehan/genesisslicer">github.com/vasmehan/genesisslicer</a></div></footer>
+<script>
+function gsConfetti(){var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:99";document.body.appendChild(c);
+var x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cols=["#e0561b","#f08a24","#8a3ffc","#2457c5","#2fbf6b","#ffd23f"],P=[];
+for(var i=0;i<160;i++)P.push({x:W/2+(Math.random()-.5)*W*.4,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:4+Math.random()*6,c:cols[i%6],r:Math.random()*6,vr:(Math.random()-.5)*.3});
+var t=0;(function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+if(++t<160)requestAnimationFrame(f);else c.remove()})()}
+(function(){var s=document.getElementById("pool");if(!s)return;var n=Date.parse(s.dataset.newest||"");
+if(n&&Date.now()-n<48*3600e3&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(gsConfetti,600)})();
+</script>
+<script src="../site/assets/pool-live.js" data-pool="pool.json" defer></script>
 </body></html>

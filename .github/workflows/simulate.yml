@@ -1,0 +1,45 @@
+name: Run simulations and update the results page
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "genesis/**"
+      - "scripts/**"
+      - "pool/results/**"
+      - "pool/jobs.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: simulate
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Round 1 and the mesh test
+        run: |
+          python scripts/run_all.py
+          python scripts/mesh_check.py
+      - name: Gather pool results and redraw the page
+        run: |
+          python pool/collect.py
+          python -c "import json,pathlib,sys; sys.path.insert(0,'.'); from scripts.page import write_page; write_page(json.loads(pathlib.Path('results/results.json').read_text()), pathlib.Path('results/index.html'))"
+      - name: Commit the new results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results parts
+          git diff --cached --quiet && echo "Nothing changed." && exit 0
+          git commit -m "Update results from GitHub Actions run ${{ github.run_id }}"
+          git push

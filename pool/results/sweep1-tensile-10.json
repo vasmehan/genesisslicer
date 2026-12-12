@@ -1,0 +1,35 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "sweep1-tensile-10",
+    "batch": "sweep1",
+    "part": "tensile",
+    "infill_pct": 10,
+    "grid_spacing_mm": 9.0,
+    "max_triangle_area_mm2": 0.8
+  },
+  "metrics": {
+    "elements": 15967,
+    "peak_stress_mpa": 14.7,
+    "grid_length_mm": 455.9,
+    "stress_length_mm": 448.8,
+    "length_diff_pct": -1.5,
+    "stress_line_spacing_mm": 8.41,
+    "grid_alignment_pct": 50.3,
+    "stress_alignment_pct": 89.4,
+    "gain_pts": 39.2
+  },
+  "contributor": "genesisslicer-test",
+  "seconds": 15.2,
+  "code_version": "891803f",
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "os": "Linux",
+    "machine": "x86_64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-12T19:59:19Z",
+  "sha256": "933804ecffcb1072acb6607a1c0213c99bba4f6200793f98daf7b11ee5c1a9ff"
+}

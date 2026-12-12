@@ -122,9 +122,11 @@ def _trace(field, region_prep_xy, seed, family, d_test, h, hashes, line_id, max_
                 break
             if hashes.near(q[0], q[1], d_test):
                 break
-            # stop a line from running back onto itself
-            if len(pts) > 8:
-                arr = np.array(pts[:-6])
+            # stop a line from running back onto itself; skip the points just behind,
+            # which are always closer than d_test when the spacing is wide
+            back = 6 if 6 * h >= d_test else int(np.ceil(d_test / h)) + 2
+            if len(pts) > back + 2:
+                arr = np.array(pts[:-back])
                 if np.min(np.sum((arr - q) ** 2, 1)) < d_test ** 2:
                     break
             pts.append(q.copy())
@@ -218,17 +220,18 @@ def load_alignment(field, lines, step=0.5):
     return num / den if den else float("nan")
 
 
-def matched_stress_lines(field, region, target_length, d0, tol=0.02, iters=12):
+def matched_stress_lines(field, region, target_length, d0, tol=0.02, iters=8):
     """Find the line spacing that gives the same total length (mass) as the baseline.
 
-    Total length does not always fall smoothly as spacing grows (lines appear or vanish
-    in steps), so we keep the closest result seen, and if bisection misses the tolerance
-    we scan finely around it. Callers should still report the remaining difference.
+    Total length falls roughly as 1/spacing, so each step rescales the spacing by
+    length/target. Length can jump in steps (lines appear or vanish), so we keep the
+    closest result seen and, if needed, scan finely around it. Callers should still
+    report the remaining difference.
     """
     tried = {}
 
     def run(d):
-        d = round(d, 3)
+        d = round(float(d), 3)
         if d not in tried:
             lines = stress_line_infill(field, region, d, min_len=max(3.0, 2.0 * d))
             tried[d] = (d, lines, total_length(lines))
@@ -237,19 +240,18 @@ def matched_stress_lines(field, region, target_length, d0, tol=0.02, iters=12):
     def err(r):
         return abs(r[2] - target_length) / target_length
 
-    lo, hi = d0 * 0.5, d0 * 2.0
+    d = d0
     for _ in range(iters):
-        d = (lo + hi) / 2
         r = run(d)
         if err(r) <= tol:
             return r
-        if r[2] > target_length:
-            lo = d
-        else:
-            hi = d
+        ratio = r[2] / target_length if r[2] > 0 else 0.5
+        d = min(max(d * ratio ** 0.8, d0 * 0.4), d0 * 2.5)
+        if round(d, 3) in tried:
+            break
     best = min(tried.values(), key=err)
     if err(best) > tol:
-        for k in range(-15, 16):
+        for k in range(-6, 7):
             r = run(best[0] + k * 0.02)
             if err(r) <= tol:
                 return r

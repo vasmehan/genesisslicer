@@ -116,7 +116,26 @@ def plot_infill(part, sim, lines, color, path):
     _save(fig, path)
 
 
+def analyze(part, max_area=0.8, spacing=GRID_SPACING):
+    """Stress field, both infills and the comparison numbers for one part."""
+    v, tri = triangulate(part.profile, max_area)
+    sim = simulate(part, v, tri)
+    field = StressField(sim)
+    reg = infill_region(part.profile, 2, LINE_W)
+    grid = grid_infill(reg, spacing)
+    Lg = total_length(grid)
+    d, lines, Ls = matched_stress_lines(field, reg, Lg, spacing)
+    return {
+        "sim": sim, "field": field, "grid": grid, "lines": lines, "d": d, "Lg": Lg, "Ls": Ls,
+        "elements": len(tri),
+        "grid_alignment": load_alignment(field, grid),
+        "stress_alignment": load_alignment(field, lines),
+    }
+
+
 def main():
+    from scripts.runlog import Timer, log_run
+    timer = Timer()
     out = ROOT / "results"
     (ROOT / "parts").mkdir(exist_ok=True)
     out.mkdir(exist_ok=True)
@@ -125,17 +144,9 @@ def main():
         t0 = time.time()
         stl = ROOT / "parts" / f"{part.key}.stl"
         extrude_stl(part.profile, part.height, str(stl))
-        v, tri = triangulate(part.profile, 0.8)
-        sim = simulate(part, v, tri)
-        field = StressField(sim)
-        reg = infill_region(part.profile, 2, LINE_W)
-        grid = grid_infill(reg, GRID_SPACING)
-        Lg = total_length(grid)
-        d, lines, Ls = matched_stress_lines(field, reg, Lg, GRID_SPACING)
-        stats = {
-            "grid_alignment": load_alignment(field, grid),
-            "stress_alignment": load_alignment(field, lines),
-        }
+        a = analyze(part)
+        sim, field, grid, lines, d, Lg, Ls = a["sim"], a["field"], a["grid"], a["lines"], a["d"], a["Lg"], a["Ls"]
+        stats = {"grid_alignment": a["grid_alignment"], "stress_alignment": a["stress_alignment"]}
         plot_stress(part, sim, field, out / f"{part.key}_stress.png")
         plot_infill(part, sim, grid, "#3d4350", out / f"{part.key}_grid.png")
         plot_infill(part, sim, lines, "#e0561b", out / f"{part.key}_lines.png")
@@ -167,6 +178,13 @@ def main():
         "parts": rows,
     }
     (out / "results.json").write_text(json.dumps(meta, indent=2))
+    gains = [r["stress_alignment_pct"] - r["grid_alignment_pct"] for r in rows]
+    log_run(
+        what="Round 1 simulation: five parts, grid vs stress-line infill",
+        seconds=timer.seconds(),
+        result=f"+{sum(gains) / len(gains):.1f} points along the load on average, same plastic within "
+               f"{max(abs(r['length_diff_pct']) for r in rows):.1f}%",
+    )
     from scripts.page import write_page
     write_page(meta, out / "index.html")
 

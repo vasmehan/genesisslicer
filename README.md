@@ -19,17 +19,34 @@ Five test parts, each with its own load case. For each part we compare a normal 
 
 | Part | Grid, along the load | Stress lines, along the load | Line length difference |
 |---|---:|---:|---:|
-| Cantilever | 51.9% | 64.3% | +0.1% |
-| Three-point bending beam | 53.5% | 75.4% | −1.9% |
-| L-bracket | 56.0% | 74.2% | +1.1% |
-| Hook | 51.1% | 82.3% | −1.2% |
-| Tensile specimen (ISO 527 1A) | 50.4% | 57.1% | +0.8% |
+| Cantilever | 51.9% | 67.8% | −1.5% |
+| Three-point bending beam | 53.5% | 75.3% | +1.6% |
+| L-bracket | 56.0% | 71.9% | +0.6% |
+| Hook | 51.1% | 95.2% | +1.2% |
+| Tensile specimen (ISO 527 1A) | 50.4% | 57.3% | −1.2% |
 
-On average the stress-line infill puts about 18 percentage points more of its length along the load. Whether that turns into more breaking force is exactly what the printed tests have to show.
+On average the stress-line infill puts about 21 percentage points more of its length along the load. Whether that turns into more breaking force is exactly what the printed tests have to show.
+
+**Mesh check: did not pass yet.** On a 2.7× finer mesh the gain moved by at most 2.7 points on four parts, but by 5.0 points on the bending beam, more than our 3-point limit. The numbers above are shown with that caveat. Details are in the [compute log](https://vasmehan.github.io/genesisslicer/results/#compute).
 
 | Hook: stress field | Grid infill | Stress-line infill |
 |---|---|---|
 | ![Hook stress field](results/hook_stress.png) | ![Hook grid infill](results/hook_grid.png) | ![Hook stress-line infill](results/hook_lines.png) |
+
+## Compute pool: help from your own computer
+
+Anyone can run simulation jobs at home, for free, with one command, and appear on the results page with a thank-you. No account, API key or payment is needed.
+
+```
+pip install -r requirements.txt
+python pool/run.py --name YOUR_GITHUB_NAME --count 3
+```
+
+Batch **sweep1** (5 parts × 5 infill densities, 10% to 40%) was run once as a test: 25 of 25 jobs, 187 seconds of CPU time, 0 AI tokens, $0. Every result reproduced when run again. Two jobs ended up with unequal plastic and do not count until they are fixed.
+
+- How it works: [pool/README.md](pool/README.md)
+- Live board, leaderboard and latest results: [results page](https://vasmehan.github.io/genesisslicer/results/#pool)
+- Other ways to help (your own AI, printing tests, reviews): [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## What is in this repository
 
@@ -38,7 +55,8 @@ On average the stress-line infill puts about 18 percentage points more of its le
 | `genesis/` | Research code: test parts (`parts.py`), meshing and STL export (`mesh.py`), 2D finite-element stress model (`fea.py`), grid and stress-line infill plus the comparison metric (`infill.py`) |
 | `scripts/run_all.py` | Runs the whole round: parts, STLs, stress fields, both infills, pictures, `results.json` and the results page |
 | `parts/` | The five test parts as STL files |
-| `results/` | Round 1 pictures, raw numbers (`results.json`) and the results page |
+| `results/` | Round 1 pictures, raw numbers (`results.json`), the compute log (`runs.json`), the pool summary (`pool.json`) and the results page |
+| `pool/` | The compute pool: jobs, the runner, the checker and everyone's results |
 | `plan/` | The project plan as a web page, PDF and Markdown |
 | `site/` | The progress website, served at vasmehan.github.io/genesisslicer/site, with the plan and the crowdfunding campaign text in `site/docs/` |
 
@@ -64,7 +82,8 @@ It takes about a minute and rewrites `parts/` and `results/`.
 
 1. Slice the same parts in OrcaSlicer and PrusaSlicer as baselines.
 2. Turn stress-line infill into printable G-code and check it with a deterministic validator.
-3. Print both versions on the same printer with the same filament and weight, break them on a test rig, publish force curves and fracture photos.
+3. Fix the two pool jobs with unequal plastic and make the beam pass the mesh check.
+4. Print both versions on the same printer with the same filament and weight, break them on a test rig, publish force curves and fracture photos.
 
 ## License
 

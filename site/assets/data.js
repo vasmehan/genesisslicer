@@ -160,8 +160,13 @@ window.GENESIS = {
   updates: [
     {
       date: "2026-12-12",
+      title: "Compute pool is open: anyone can help from home",
+      text: "Download the code, run one command, and your computer works through simulation jobs for free, with no account and no API key. Each result is run again before it counts, and every contributor is thanked on the results page. The first test batch of 25 jobs took about 3 minutes of CPU time and cost $0. See Pool in the menu."
+    },
+    {
+      date: "2026-12-12",
       title: "First simulation round published",
-      text: "Five test parts, their stress fields, and stress-line infill compared with a normal grid at the same amount of plastic. In the model, about 18 points more of the infill runs along the load on average. Simulation only, nothing printed yet; see Results in the menu. The project now lives on GitHub, with code and every result in the open."
+      text: "Five test parts, their stress fields, and stress-line infill compared with a normal grid at the same amount of plastic. In the model, about 21 points more of the infill runs along the load on average. Simulation only, nothing printed yet; see Results in the menu. The project now lives on GitHub, with code and every result in the open."
     },
     {
       date: "2026-12-12",

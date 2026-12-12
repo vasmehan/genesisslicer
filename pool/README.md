@@ -1,0 +1,70 @@
+# GenesisSlicer compute pool
+
+Run simulation jobs on your own computer and help the project move faster. It is free: no account, no API key and no payment needed. A job takes from a few seconds to about a minute.
+
+## Run jobs in three steps
+
+1. Get the code: click **Code → Download ZIP** on the repository page and unzip it, or run `git clone https://github.com/vasmehan/genesisslicer`.
+2. In that folder, install once (Python 3.10 or newer):
+   ```
+   pip install -r requirements.txt
+   ```
+3. Run jobs:
+   ```
+   python pool/run.py --name YOUR_GITHUB_NAME --count 3
+   ```
+
+Each finished job leaves a file in `pool/results/`. Send those files as a pull request. That's all.
+
+This is what it looks like (a real run):
+
+```
+$ python pool/run.py --name genesisslicer-test --count 3
+GenesisSlicer compute pool
+Batch sweep1: 22 of 25 jobs done so far
+Contributor: genesisslicer-test · running 3 job(s) on this computer
+
+[1/3] cantilever  40% infill ...   1.9 s   grid 51.8% -> stress lines 67.0%   (+15.2 points, same plastic +1.9%)
+[2/3] l_bracket   30% infill ...   1.3 s   grid 56.0% -> stress lines 71.9%   (+15.9 points, same plastic +0.6%)
+[3/3] hook        20% infill ...   9.8 s   grid 49.0% -> stress lines 84.3%   (+35.3 points, same plastic -0.8%)
+
+Done: 3 job(s) in 13 s. Results are in pool/results/.
+Send them as a pull request. They are checked again automatically, then you appear on the results page.
+Thank you for computing for GenesisSlicer!
+```
+
+### Show on the site that you are computing (optional)
+
+Add `--announce`. If the [GitHub CLI](https://cli.github.com) is installed and you are logged in, the runner posts a short public note to [issue #1](https://github.com/vasmehan/genesisslicer/issues/1) when a job starts and when it ends, under your own GitHub name. The strip at the bottom of the project site reads those notes and shows "you are computing" live. Without `--announce`, or without `gh`, nothing is sent anywhere.
+
+```
+python pool/run.py --name YOUR_GITHUB_NAME --count 3 --announce
+```
+
+## What happens to your results
+
+- A GitHub check runs every job in your pull request again (`pool/validate.py`). The settings must be unchanged, the file's hash must match, and every number must come out the same within a small tolerance.
+- Only pull requests that pass are merged. Then your results appear on the [results page](https://vasmehan.github.io/genesisslicer/results/#pool), with your name in the list of contributors.
+- Two people running the same job is fine: it is an extra check.
+
+## The current batch
+
+`jobs.json` lists the jobs. Batch **sweep1** asks whether stress-line infill still puts more of its length along the load than a grid from 10% to 40% infill, for all five test parts. Each job is one part at one infill density, with the same amount of plastic in both infills.
+
+## Bring your own AI
+
+If you have your own Claude or other AI account, you can let your AI agent work on this code on your own computer, for example to try a new infill idea as a new kind of job. Send the code and its results as a pull request, and say how many tokens it used. It is checked the same way, and the tokens are credited to you in the compute log.
+
+**Never share an API key**, not in a pull request, an issue, or anywhere on the site. Your key stays on your computer; only code and results come to the project. Nobody from the project will ever ask for your key.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `jobs.json` | The jobs in the current batch |
+| `run.py` | Runs open jobs on your computer |
+| `validate.py` | Runs a result again and checks it matches |
+| `collect.py` | Gathers all results for the results page |
+| `results/` | One file per finished job |
+
+Simulation only. Nothing in the pool is a measured strength.

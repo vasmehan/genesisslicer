@@ -1,0 +1,69 @@
+"""Compute pool runner. Picks open jobs, runs them on this computer, saves results.
+
+  python pool/run.py --name YOUR_GITHUB_NAME            run one open job
+  python pool/run.py --name YOUR_GITHUB_NAME --count 5  run five
+  python pool/run.py --job sweep1-hook-20               run one named job
+  python pool/run.py --all                              run every open job
+  add --announce to show on the site, live, that you are computing
+  (needs the GitHub CLI, gh, logged in as you; it posts a short public note)
+
+Results go to pool/results/<job id>.json. Send them as a pull request.
+Free: everything runs on your own computer, no account or API key needed.
+"""
+import argparse, json, random, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from pooljob import POOL, load_jobs, run_job, record, announce
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--name", help="your GitHub name, shown in the public log", default=None)
+    ap.add_argument("--count", type=int, default=1)
+    ap.add_argument("--job")
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--announce", action="store_true",
+                    help="show on the project site that you are computing (posts a short public note with your own GitHub CLI)")
+    args = ap.parse_args()
+
+    jobs = load_jobs()["jobs"]
+    out = POOL / "results"
+    out.mkdir(exist_ok=True)
+    if args.job:
+        todo = [j for j in jobs if j["id"] == args.job]
+        if not todo:
+            sys.exit(f"No job called {args.job}")
+    else:
+        todo = [j for j in jobs if not (out / f"{j['id']}.json").exists()]
+        random.shuffle(todo)          # spread volunteers over different jobs
+        if not args.all:
+            todo = todo[:args.count]
+    batch = load_jobs()
+    done_before = sum((out / f"{j['id']}.json").exists() for j in jobs)
+    print("GenesisSlicer compute pool")
+    print(f"Batch {batch['batch']}: {done_before} of {len(jobs)} jobs done so far")
+    print(f"Contributor: {args.name or 'anonymous'} · running {len(todo)} job(s) on this computer\n")
+    if not todo:
+        print("Every job in this batch already has a result. Thank you! Watch the repository for the next batch.")
+        return
+    total = 0.0
+    for n, job in enumerate(todo, 1):
+        print(f"[{n}/{len(todo)}] {job['part']:<11} {job['infill_pct']:>2}% infill ... ", end="", flush=True)
+        if args.announce:
+            announce("start", f"Computing `{job['id']}`: {job['part'].replace('_', '-')} at {job['infill_pct']}% infill", job["id"])
+        metrics, seconds = run_job(job)
+        total += seconds
+        rec = record(job, metrics, seconds, args.name)
+        (out / f"{job['id']}.json").write_text(json.dumps(rec, indent=2))
+        if args.announce:
+            announce("done", f"Finished `{job['id']}` in {seconds:.0f} s: {metrics['gain_pts']:+.1f} points along the load", job["id"])
+        print(f"{seconds:5.1f} s   grid {metrics['grid_alignment_pct']:4.1f}% -> stress lines {metrics['stress_alignment_pct']:4.1f}%   "
+              f"(+{metrics['gain_pts']:.1f} points, same plastic {metrics['length_diff_pct']:+.1f}%)")
+    print(f"\nDone: {len(todo)} job(s) in {total:.0f} s. Results are in pool/results/.")
+    if args.announce:
+        print("Your progress was shown live on the project site.")
+    print("Send them as a pull request. They are checked again automatically, then you appear on the results page.")
+    print("Thank you for computing for GenesisSlicer!")
+
+
+if __name__ == "__main__":
+    main()
