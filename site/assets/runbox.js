@@ -41,7 +41,7 @@
       '<input id="rb-name" autocomplete="off" spellcheck="false" placeholder="your-github-name" maxlength="39">' +
       '<div class="os" role="group" aria-label="Your computer"></div><p class="osnote"></p>' +
       '<ol>' +
-      '<li><p>Get the code (or <a href="https://github.com/vasmehan/genesisslicer/archive/refs/heads/main.zip">download the ZIP</a> and unzip it). If you already have it, use <code>git pull</code> in that folder instead.</p><div class="cmd"><code data-c="1"></code><button type="button">Copy</button></div></li>' +
+      '<li><p>Get the code (or <a href="https://github.com/vasmehan/genesisslicer/archive/refs/heads/main.zip">download the ZIP</a> and unzip it). If you already have it, skip this: the runner brings its folder up to date by itself.</p><div class="cmd"><code data-c="1"></code><button type="button">Copy</button></div></li>' +
       '<li><p>Go into the folder and install once:</p><div class="cmd"><code data-c="2"></code><button type="button">Copy</button></div></li>' +
       '<li><p>Once: make a free <a href="https://github.com/signup">GitHub account</a>, install the <a href="https://cli.github.com">GitHub CLI</a> and log in, so your results are sent by themselves:</p><div class="cmd"><code>gh auth login</code><button type="button">Copy</button></div></li>' +
       '<li><p>Run jobs on every processor core and keep going. Results go out 128 at a time; GitHub runs them again and adds them by itself when they all come out the same. Computers with 32 GB or more also take big-memory jobs. Stop any time with Ctrl+C:</p><div class="cmd"><code data-c="3"></code><button type="button">Copy</button></div>' +
