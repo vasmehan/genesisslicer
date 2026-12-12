@@ -56,7 +56,19 @@ python pool/run.py --name YOUR_GITHUB_NAME --count 3 --announce
 
 ## The current batch
 
-`jobs.json` lists the jobs. Batch **sweep1** asks whether stress-line infill still puts more of its length along the load than a grid from 10% to 40% infill, for all five test parts. Each job is one part at one infill density, with the same amount of plastic in both infills.
+`jobs.json` lists the jobs. Batch **sweep2** has **315 jobs**: 5 test parts × 9 infill densities (10% to 40%) × 7 load directions (the load turned from −30° to +30° in the print plane), on a 2.7× finer mesh than round 1. It asks whether stress-line infill still puts more of its length along the load than a grid when the load is not exactly where the part was designed for it. Most jobs take 1 to 15 seconds.
+
+Batch **sweep1** (25 jobs, 5 parts × 5 densities) is finished.
+
+## Always something to do: checks
+
+When every job of the batch is taken, the runner switches by itself to **checks**: it runs jobs that other people finished and compares the numbers. You can also ask for checks directly:
+
+```
+python pool/run.py --name YOUR_GITHUB_NAME --verify --count 5
+```
+
+Checks go to `pool/checks/` and count on the leaderboard too. A result that two different computers got is one we can trust.
 
 ## Bring your own AI
 
@@ -69,7 +81,7 @@ If you have your own Claude or other AI account, you can let your AI agent work 
 | File | What it does |
 |---|---|
 | `jobs.json` | The jobs in the current batch |
-| `run.py` | Runs open jobs on your computer |
+| `run.py` | Runs open jobs on your computer, or checks with `--verify` |
 | `validate.py` | Runs a result again and checks it matches |
 | `collect.py` | Gathers all results for the results page |
 | `results/` | One file per finished job |

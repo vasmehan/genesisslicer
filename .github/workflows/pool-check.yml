@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "pool/results/**"
+      - "pool/checks/**"
 
 permissions:
   contents: read
@@ -22,6 +23,6 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Run every new or changed result again
         run: |
-          files=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'pool/results/*.json')
+          files=$(git diff --name-only --diff-filter=AM "origin/${{ github.base_ref }}...HEAD" -- 'pool/results/*.json' 'pool/checks/*.json')
           if [ -z "$files" ]; then echo "No result files changed."; exit 0; fi
           python pool/validate.py $files

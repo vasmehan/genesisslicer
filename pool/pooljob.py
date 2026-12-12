@@ -13,8 +13,23 @@ TOLERANCE = {"grid_alignment_pct": 0.5, "stress_alignment_pct": 0.5, "gain_pts":
              "grid_length_mm": 2.0, "stress_length_mm": 25.0, "peak_stress_mpa": 0.3}
 
 
-def load_jobs():
+def _jobs_file():
     return json.loads((POOL / "jobs.json").read_text())
+
+
+def load_jobs():
+    """The current batch: {"batch", "title", "notes", "jobs"}."""
+    d = _jobs_file()
+    return next(b for b in d["batches"] if b["batch"] == d["current"])
+
+
+def all_batches():
+    return _jobs_file()["batches"]
+
+
+def all_jobs():
+    """Every job of every batch, by id (results of earlier batches still count)."""
+    return {j["id"]: j for b in all_batches() for j in b["jobs"]}
 
 
 def code_version():
@@ -29,7 +44,7 @@ def run_job(job):
     from scripts.run_all import analyze
     part = {p.key: p for p in all_parts()}[job["part"]]
     t0 = time.time()
-    a = analyze(part, job["max_triangle_area_mm2"], job["grid_spacing_mm"])
+    a = analyze(part, job["max_triangle_area_mm2"], job["grid_spacing_mm"], job.get("load_angle_deg", 0))
     metrics = {
         "elements": a["elements"],
         "peak_stress_mpa": round(a["sim"]["p99_vm"], 1),

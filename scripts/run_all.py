@@ -116,8 +116,20 @@ def plot_infill(part, sim, lines, color, path):
     _save(fig, path)
 
 
-def analyze(part, max_area=0.8, spacing=GRID_SPACING):
+def tilt_load(part, degrees):
+    """The same part with every load turned by `degrees` in the print plane (positive = counterclockwise)."""
+    import dataclasses, math
+    if not degrees:
+        return part
+    c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+    regions = [dataclasses.replace(r, force=(c * r.force[0] - s * r.force[1], s * r.force[0] + c * r.force[1]))
+               if r.kind == "load" else r for r in part.regions]
+    return dataclasses.replace(part, regions=regions)
+
+
+def analyze(part, max_area=0.8, spacing=GRID_SPACING, load_angle=0):
     """Stress field, both infills and the comparison numbers for one part."""
+    part = tilt_load(part, load_angle)
     v, tri = triangulate(part.profile, max_area, key=part.key)
     sim = simulate(part, v, tri)
     field = StressField(sim)

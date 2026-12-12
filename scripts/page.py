@@ -92,9 +92,10 @@ code{font-family:var(--mono);font-size:.9em;background:var(--bg-alt);padding:1px
 .pool-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:16px}
 h3.mini{font-size:16px;margin:0 0 10px}
 .jobboard{display:grid;gap:6px;align-items:center}.jb-h{font-size:12px;color:var(--ink-3);text-align:center}.jb-p{font-size:13px;font-weight:700}
-.tile{position:relative;border-radius:9px;height:40px;display:grid;place-items:center;font-size:13px;font-weight:750;transition:transform .15s}
+.tile{position:relative;border-radius:9px;height:42px;display:grid;place-items:center;font-size:13px;font-weight:750;transition:transform .15s}
 .tile:hover{transform:scale(1.07)}.tile.open{background:var(--bg-alt);color:var(--ink-3);font-weight:500;border:1px dashed var(--line)}
 .tile.odd{background:repeating-linear-gradient(45deg,var(--bg-alt) 0 6px,transparent 6px 12px);color:var(--ink-3);font-size:11.5px;border:1px solid var(--line)}
+.tile small{position:absolute;left:4px;top:2px;font-size:9.5px;font-weight:600;opacity:.8}
 .tile i{position:absolute;right:4px;bottom:4px;width:7px;height:7px;border-radius:50%;border:1.5px solid #fff}
 .av{position:relative;display:inline-grid;place-items:center;border-radius:50%;color:#fff;flex:none;overflow:hidden;font-size:13px}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -191,6 +192,13 @@ Send them as a pull request. They are checked again automatically, then you appe
 Thank you for computing for GenesisSlicer!"""
 
 
+def _tilt(jid):
+    t = jid.split("-")
+    if len(t) < 4 or t[3] == "t0":
+        return ""
+    return f", load {'+' if t[3].startswith('tp') else '-'}{t[3][2:]}°"
+
+
 def _pool(folder):
     import json
     e = html.escape
@@ -205,101 +213,117 @@ def _pool(folder):
             parts.append(j["part"])
     dens = sorted({j["infill_pct"] for j in P["jobs"]})
 
-    # job board: one tile per job, coloured by result
+    # job board for the current batch: one tile per part and density, all load directions together
     tiles = ['<div class="jb-h"></div>'] + [f'<div class="jb-h">{d}%</div>' for d in dens]
     for part in parts:
         tiles.append(f'<div class="jb-p" style="color:{PART_COLORS.get(part, "inherit")}">{e(part.replace("_", "-"))}</div>')
         for d in dens:
-            j = next(x for x in P["jobs"] if x["part"] == part and x["infill_pct"] == d)
-            r = j["result"]
-            if not r:
-                tiles.append(f'<div class="tile open" title="{e(j["id"])}: waiting for a volunteer">open</div>')
-            elif not r["mass_matched"]:
-                tiles.append(f'<div class="tile odd" title="{e(j["id"])}: plastic differs by {r["length_diff_pct"]:+.1f}%, so it does not count yet">≠ mass</div>')
+            js = [x for x in P["jobs"] if x["part"] == part and x["infill_pct"] == d]
+            res = [x["result"] for x in js if x["result"]]
+            ok = [r for r in res if r["mass_matched"]]
+            if not res:
+                tiles.append(f'<div class="tile open" title="{len(js)} open job(s): {e(part)} at {d}% infill">0/{len(js)}</div>')
+            elif not ok:
+                tiles.append(f'<div class="tile odd" title="{len(res)} of {len(js)} done, plastic not matched yet">{len(res)}/{len(js)}</div>')
             else:
-                g = r["gain_pts"]
+                g = sum(r["gain_pts"] for r in ok) / len(ok)
                 light = max(30, 88 - g * 1.2)
-                who = r.get("contributor") or "anonymous"
+                who = ok[-1].get("contributor") or "anonymous"
                 tiles.append(f'<div class="tile done" style="background:hsl(18 90% {light:.0f}%);color:{"#fff" if light < 60 else "#5a2306"}" '
-                             f'title="{e(j["id"])} by {e(_display(who))}: +{g:.1f} points">+{g:.0f}'
-                             f'<i style="background:hsl({_hue(who)} 80% 50%)"></i></div>')
-    board = f'<div class="jobboard" style="grid-template-columns:110px repeat({len(dens)},1fr)">{"".join(tiles)}</div>'
+                             f'title="{e(part)} at {d}% infill: {len(res)} of {len(js)} done, average +{g:.1f} points">+{g:.0f}'
+                             f'<small>{len(res)}/{len(js)}</small><i style="background:hsl({_hue(who)} 80% 50%)"></i></div>')
+    board = f'<div class="jobboard" style="grid-template-columns:96px repeat({len(dens)},minmax(34px,1fr))">{"".join(tiles)}</div>'
 
     # leaderboard
     medals = ["🥇", "🥈", "🥉"]
     leaders = []
-    for i, b in enumerate(P.get("leaderboard", [])):
+    for i, b in enumerate(P.get("leaderboard", [])[:10]):
         badges = ["<span class='badge b1'>First results</span>"] if i == 0 else []
         if b["jobs"] >= 10:
             badges.append("<span class='badge b2'>10+ jobs</span>")
-        if len(b["parts"]) == len(parts):
+        if len(b["parts"]) >= 5:
             badges.append("<span class='badge b3'>All five parts</span>")
-        if b["jobs"] >= P["total"]:
-            badges.append("<span class='badge b4'>Finished a whole batch</span>")
+        if b.get("checks"):
+            badges.append("<span class='badge b4'>Checker</span>")
         leaders.append(f"""<div class="leader"><div class="rank">{medals[i] if i < 3 else i + 1}</div>{_avatar(b['name'], 46)}
 <div class="who"><b>{e(_display(b['name']))}</b><div class="badges">{''.join(badges)}</div></div>
-<div class="score"><b>{b['jobs']}</b><span>jobs</span></div><div class="score"><b>{b['seconds'] / 60:.1f}</b><span>CPU min</span></div></div>""")
+<div class="score"><b>{b['jobs']}</b><span>jobs</span></div><div class="score"><b>{b.get('checks', 0)}</b><span>checks</span></div>
+<div class="score"><b>{b['seconds'] / 60:.1f}</b><span>CPU min</span></div></div>""")
 
     # activity feed
     feed = []
     for it in P.get("feed", [])[:12]:
         who = it.get("contributor") or "anonymous"
-        part, d = it["job"].split("-")[1].replace("_", "-"), it["job"].split("-")[2]
-        ok = it["mass_matched"]
-        feed.append(f"""<li>{_avatar(who, 34)}<div><b>{e(_display(who))}</b> computed <b style="color:{PART_COLORS.get(it['job'].split('-')[1], 'inherit')}">{e(part)}</b> at {int(d)}% infill
-<span class="{'gain' if ok else 'muted'}">{'+' + format(it['gain_pts'], '.1f') + ' points' if ok else 'plastic not matched, rerun needed'}</span>
-<time datetime="{e(it.get('finished_utc') or '')}">{e((it.get('finished_utc') or '').replace('T', ' ').replace('Z', ' UTC'))}</time></div></li>""")
+        t = it["job"].split("-")
+        part, d = t[1], t[2]
+        if it.get("kind") == "check":
+            verb, tail = "checked", ('<span class="gain">same numbers ✓</span>' if it["matches"] else '<span class="muted">different numbers, looking into it</span>')
+        else:
+            verb = "computed"
+            tail = (f'<span class="gain">+{it["gain_pts"]:.1f} points</span>' if it["mass_matched"]
+                    else '<span class="muted">plastic not matched, rerun needed</span>')
+        feed.append(f"""<li>{_avatar(who, 34)}<div><b>{e(_display(who))}</b> {verb} <b style="color:{PART_COLORS.get(part, 'inherit')}">{e(part.replace('_', '-'))}</b> at {int(d)}% infill{e(_tilt(it['job']))}
+{tail}<time datetime="{e(it.get('finished_utc') or '')}">{e((it.get('finished_utc') or '').replace('T', ' ').replace('Z', ' UTC'))}</time></div></li>""")
 
-    # chart: gain against infill density, matched results only
-    W, H, L, R, T, B = 640, 300, 46, 110, 16, 40
-    pts = {}
-    for j in P["jobs"]:
-        if j["result"] and j["result"]["mass_matched"]:
-            pts.setdefault(j["part"], []).append((j["infill_pct"], j["result"]["gain_pts"]))
-    ymax = max([g for v in pts.values() for _, g in v] + [10])
-    ymax = 10 * (int(ymax / 10) + 1)
-    X = lambda x: L + (x - dens[0]) / max(dens[-1] - dens[0], 1) * (W - L - R)
-    Y = lambda y: T + (1 - y / ymax) * (H - T - B)
-    g = []
-    for y in range(0, ymax + 1, 10):
-        g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(y):.1f}" y2="{Y(y):.1f}" stroke="var(--line)"/>'
-                 f'<text x="{L-8}" y="{Y(y)+4:.1f}" text-anchor="end" font-size="11" fill="var(--ink-3)">+{y}</text>')
-    for x in dens:
-        g.append(f'<text x="{X(x):.1f}" y="{H-B+18}" text-anchor="middle" font-size="11" fill="var(--ink-3)">{x}%</text>')
-    g.append(f'<text x="{(L+W-R)/2:.0f}" y="{H-4}" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">infill density</text>')
-    for part, v in pts.items():
-        v.sort()
-        c = PART_COLORS.get(part, "#737885")
-        dpath = " ".join(f"{'M' if i == 0 else 'L'}{X(x):.1f},{Y(y):.1f}" for i, (x, y) in enumerate(v))
-        g.append(f'<path d="{dpath}" fill="none" stroke="{c}" stroke-width="2.4" stroke-linejoin="round"/>')
-        g += [f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="3.6" fill="{c}"><title>{e(part)}, {x}% infill: +{y} points</title></circle>' for x, y in v]
-        lx, ly = v[-1]
-        g.append(f'<text x="{X(lx)+8:.1f}" y="{Y(ly)+4:.1f}" font-size="12" font-weight="650" fill="{c}">{e(part.replace("_", "-"))}</text>')
-    chart = f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Gain in points along the load against infill density, per part">{"".join(g)}</svg>'
+    # chart: gain against infill density; current batch if it has results, else the latest batch that does
+    src = next((b for b in P.get("batches", []) if any(j["result"] and j["result"]["mass_matched"] for j in b["jobs"])), None)
+    chart, chart_note = "", ""
+    if src:
+        sd = sorted({j["infill_pct"] for j in src["jobs"]})
+        acc = {}
+        for j in src["jobs"]:
+            r = j["result"]
+            if r and r["mass_matched"]:
+                acc.setdefault(j["part"], {}).setdefault(j["infill_pct"], []).append(r["gain_pts"])
+        pts = {p: [(x, round(sum(v) / len(v), 1)) for x, v in sorted(dv.items())] for p, dv in acc.items()}
+        W, H, L, R, T, B = 640, 300, 46, 110, 16, 40
+        ymax = max([g for v in pts.values() for _, g in v] + [10])
+        ymax = 10 * (int(ymax / 10) + 1)
+        X = lambda x: L + (x - sd[0]) / max(sd[-1] - sd[0], 1) * (W - L - R)
+        Y = lambda y: T + (1 - y / ymax) * (H - T - B)
+        g = []
+        for y in range(0, ymax + 1, 10):
+            g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(y):.1f}" y2="{Y(y):.1f}" stroke="var(--line)"/>'
+                     f'<text x="{L-8}" y="{Y(y)+4:.1f}" text-anchor="end" font-size="11" fill="var(--ink-3)">+{y}</text>')
+        for x in sd:
+            g.append(f'<text x="{X(x):.1f}" y="{H-B+18}" text-anchor="middle" font-size="11" fill="var(--ink-3)">{x}%</text>')
+        g.append(f'<text x="{(L+W-R)/2:.0f}" y="{H-4}" text-anchor="middle" font-size="11.5" fill="var(--ink-2)">infill density</text>')
+        for part, v in pts.items():
+            c = PART_COLORS.get(part, "#737885")
+            dpath = " ".join(f"{'M' if i == 0 else 'L'}{X(x):.1f},{Y(y):.1f}" for i, (x, y) in enumerate(v))
+            g.append(f'<path d="{dpath}" fill="none" stroke="{c}" stroke-width="2.4" stroke-linejoin="round"/>')
+            g += [f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="3.6" fill="{c}"><title>{e(part)}, {x}% infill: +{y} points</title></circle>' for x, y in v]
+            lx, ly = v[-1]
+            g.append(f'<text x="{X(lx)+8:.1f}" y="{Y(ly)+4:.1f}" font-size="12" font-weight="650" fill="{c}">{e(part.replace("_", "-"))}</text>')
+        chart = f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Gain in points along the load against infill density, per part">{"".join(g)}</svg>'
+        chart_note = f"From batch {e(src['batch'])}" + (" (average over load directions)" if src["batch"] != "sweep1" else "") + ". "
 
     names = [_display(b["name"]) for b in P.get("leaderboard", [])]
-    thanks = ", ".join(e(n) for n in names) or "the first volunteer"
+    thanks = ", ".join(e(n) for n in names[:12]) + (f" and {len(names) - 12} more" if len(names) > 12 else "") or "the first volunteer"
+    older = [b for b in P.get("batches", []) if b["batch"] != P["batch"]]
+    older_txt = " · ".join(f"batch {e(b['batch'])}: {b['done']} of {b['total']} done" for b in older)
     odd = sum(1 for j in P["jobs"] if j["result"] and not j["result"]["mass_matched"])
     newest = (P.get("feed") or [{}])[0].get("finished_utc") or ""
     return f"""<section id="pool" data-newest="{e(newest)}"><div class="wrap">
 <div class="pool-head"><h2>Compute pool <span class="live"><span></span>live</span></h2>
 <button class="btn ghost" type="button" onclick="gsConfetti()">🎉 Celebrate</button></div>
 <p class="sub">Volunteers take jobs from the pool, run them on their own computers for free, and send the results back.
-Every result is run again automatically before it counts. Batch now: {e(P['title'])}</p>
+Every result is run again automatically before it counts. When all jobs are taken, the runner re-checks other people's results, so there is always work.</p>
 <div class="thanks"><div class="big">🎉 Thank you, {thanks}!</div>
-<div>{P['done']} of {P['total']} jobs done · {P['cpu_seconds']/60:.1f} CPU minutes · 0 AI tokens · $0</div>
-<div class="bar" style="height:12px;margin-top:12px;background:rgba(255,255,255,.35)"><i style="width:{pct:.0f}%;background:#fff"></i></div></div>
+<div><b>Batch {e(P['batch'])}:</b> {e(P['title'])}</div>
+<div>{P['done']} of {P['total']} jobs done · {P.get('checks', 0)} checks · {P['cpu_seconds']/60:.1f} CPU minutes in all · 0 AI tokens · $0{(' · ' + older_txt) if older_txt else ''}</div>
+<div class="bar" style="height:12px;margin-top:12px;background:rgba(255,255,255,.35)"><i style="width:{max(pct, 1):.1f}%;background:#fff"></i></div></div>
 
 <div class="pool-grid">
-<div class="chart"><h3 class="mini">Job board</h3><p class="muted" style="margin:0 0 10px">Each tile is one job. The darker the orange, the more of the infill runs along the load.</p>{board}
-{f'<p class="muted" style="margin:10px 0 0">≠ mass: {odd} job(s) where the two infills ended up with different amounts of plastic (more than {P["mass_tolerance_pct"]}%). They don\'t count until the code is fixed and they are run again.</p>' if odd else ''}</div>
+<div class="chart"><h3 class="mini">Job board</h3><p class="muted" style="margin:0 0 10px">Each tile is one part at one infill density, with {len(P['jobs']) // max(len(parts) * len(dens), 1)} load directions inside. The darker the orange, the more of the infill runs along the load. The small number is jobs done.</p>{board}
+{f'<p class="muted" style="margin:10px 0 0">{odd} job(s) ended up with different amounts of plastic in the two infills (more than {P["mass_tolerance_pct"]}%). They don\'t count until they are fixed and run again.</p>' if odd else ''}</div>
 <div class="chart"><h3 class="mini">Leaderboard</h3>{''.join(leaders) or '<p class="muted">Be the first!</p>'}</div>
 </div>
 
 <div class="pool-grid">
 <div class="chart"><h3 class="mini">Latest results</h3><ul class="feed">{''.join(feed) or '<li>No results yet.</li>'}</ul></div>
-<div class="chart"><h3 class="mini">More infill along the load than a grid, by infill density</h3>{chart}
-<p class="muted" style="margin:6px 0 0">Points, same plastic in both infills. Simulation only, nothing printed yet.</p></div>
+<div class="chart"><h3 class="mini">More infill along the load than a grid, by infill density</h3>{chart or '<p class="muted">The chart appears with the first results.</p>'}
+<p class="muted" style="margin:6px 0 0">{chart_note}Points, same plastic in both infills. Simulation only, nothing printed yet.</p></div>
 </div>
 
 <h3 class="mini" style="margin-top:26px">This is what it looks like on your computer</h3>

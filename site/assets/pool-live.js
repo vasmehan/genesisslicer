@@ -50,8 +50,8 @@
     return Math.round(s / 86400) + " days ago";
   }
   function job(id) {
-    var m = /^[a-z0-9]+-([a-z_]+)-(\d+)$/.exec(id || "");
-    return m ? { part: m[1], pct: m[2] } : null;
+    var m = /^[a-z0-9]+-([a-z_]+)-(\d+)(?:-t(p|m)?(\d+))?$/.exec(id || "");
+    return m ? { part: m[1], pct: m[2], tilt: m[4] && m[4] !== "0" ? (m[3] === "m" ? "-" : "+") + m[4] : "" } : null;
   }
 
   var bar = el("div"); bar.id = "gs-live"; bar.setAttribute("role", "status"); bar.setAttribute("aria-live", "polite");
@@ -69,7 +69,7 @@
     it.appendChild(el("span", null, verb));
     if (j) {
       it.appendChild(el("span", "pt", j.part.replace("_", "-"), PARTS[j.part]));
-      it.appendChild(el("span", null, "at " + j.pct + "% infill"));
+      it.appendChild(el("span", null, "at " + j.pct + "% infill" + (j.tilt ? ", load " + j.tilt + "°" : "")));
     }
     if (gain != null) it.appendChild(el("span", "gn", "+" + gain.toFixed(1) + " points 🎉"));
     if (t) it.appendChild(el("span", "tm", ago(t)));
@@ -94,7 +94,7 @@
   }
 
   function fromPool(P) {
-    var done = (P.feed || []).filter(function (f) { return f.mass_matched; }).map(function (f) {
+    var done = (P.feed || []).filter(function (f) { return f.kind !== "check" && f.mass_matched; }).map(function (f) {
       return { who: f.contributor || "anonymous", job: f.job, gain: f.gain_pts, t: Date.parse(f.finished_utc) || null };
     });
     return { done: done, total: P.total, finished: P.done };

@@ -5,12 +5,13 @@ with the same settings, the file must be well formed and its hash must match,
 and the job is run again here; every metric must match within tolerance.
 
   python pool/validate.py pool/results/sweep1-hook-20.json
+  python pool/validate.py pool/checks/sweep1-hook-20--someone.json
   python pool/validate.py --all
 Exit code 1 if anything fails.
 """
 import argparse, hashlib, json, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from pooljob import POOL, FORMAT, load_jobs, run_job, compare
+from pooljob import POOL, FORMAT, all_jobs, run_job, compare
 
 
 def check(path, jobs):
@@ -20,6 +21,8 @@ def check(path, jobs):
     job = jobs.get(rec.get("job", {}).get("id"))
     if job is None:
         return ["job is not in pool/jobs.json"]
+    if "verifies" in rec and not isinstance(rec["verifies"], str):
+        return ["bad verifies field"]
     if rec["job"] != job:
         return ["job settings were changed"]
     body = {"format": rec["format"], "job": rec["job"], "metrics": rec["metrics"]}
@@ -34,8 +37,8 @@ def main():
     ap.add_argument("files", nargs="*")
     ap.add_argument("--all", action="store_true")
     args = ap.parse_args()
-    files = sorted((POOL / "results").glob("*.json")) if args.all else args.files
-    jobs = {j["id"]: j for j in load_jobs()["jobs"]}
+    files = (sorted((POOL / "results").glob("*.json")) + sorted((POOL / "checks").glob("*.json"))) if args.all else args.files
+    jobs = all_jobs()
     failed = 0
     for f in files:
         problems = check(f, jobs)
