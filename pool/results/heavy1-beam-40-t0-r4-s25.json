@@ -1,0 +1,42 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "heavy1-beam-40-t0-r4-s25",
+    "batch": "heavy1",
+    "part": "beam",
+    "infill_pct": 40,
+    "load_angle_deg": 0,
+    "walls": 2,
+    "grid_spacing_mm": 2.25,
+    "max_triangle_area_mm2": 0.3,
+    "refine": 4,
+    "engine": 2,
+    "shift": 0.25,
+    "elements": 1081600,
+    "ram_gb": 8
+  },
+  "metrics": {
+    "elements": 1081600,
+    "peak_stress_mpa": 18.2,
+    "grid_length_mm": 568.8,
+    "stress_length_mm": 572.4,
+    "length_diff_pct": 0.6,
+    "stress_line_spacing_mm": 2.22,
+    "grid_alignment_pct": 53.6,
+    "stress_alignment_pct": 72.6,
+    "gain_pts": 18.9
+  },
+  "contributor": "vasmehan",
+  "seconds": 170.0,
+  "code_version": "f449e44",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-12T22:05:10Z",
+  "sha256": "61e931b2f592484c621217c9e4c9837908dfd7530bf20e1ef7877a7c50f624a1"
+}
