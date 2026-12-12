@@ -1,0 +1,38 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "sweep1-cantilever-10",
+    "batch": "sweep1",
+    "part": "cantilever",
+    "infill_pct": 10,
+    "grid_spacing_mm": 9.0,
+    "max_triangle_area_mm2": 0.8
+  },
+  "metrics": {
+    "elements": 3167,
+    "peak_stress_mpa": 15.8,
+    "grid_length_mm": 314.0,
+    "stress_length_mm": 320.1,
+    "length_diff_pct": 1.9,
+    "stress_line_spacing_mm": 7.96,
+    "grid_alignment_pct": 52.7,
+    "stress_alignment_pct": 80.3,
+    "gain_pts": 27.6
+  },
+  "contributor": "vasmehan",
+  "seconds": 9.1,
+  "code_version": "d1d8550",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-12T20:54:45Z",
+  "sha256": "5c9d2a8396a8e81c778e23e7472d15431abae3f9ef737466bbafa6c4949e757a",
+  "verifies": "5c9d2a8396a8e81c778e23e7472d15431abae3f9ef737466bbafa6c4949e757a",
+  "matches": true,
+  "differences": []
+}

@@ -1,0 +1,41 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "sweep1-beam-30",
+    "batch": "sweep1",
+    "part": "beam",
+    "infill_pct": 30,
+    "grid_spacing_mm": 3.0,
+    "max_triangle_area_mm2": 0.8
+  },
+  "metrics": {
+    "elements": 1584,
+    "peak_stress_mpa": 18.7,
+    "grid_length_mm": 427.8,
+    "stress_length_mm": 422.4,
+    "length_diff_pct": -1.3,
+    "stress_line_spacing_mm": 2.86,
+    "grid_alignment_pct": 53.5,
+    "stress_alignment_pct": 76.1,
+    "gain_pts": 22.6
+  },
+  "contributor": "vasmehan",
+  "seconds": 3.9,
+  "code_version": "d1d8550",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-12T20:54:46Z",
+  "sha256": "59d42516dcaee40924f9089c0991a3067c61d17094449585b6aad7eb64962a51",
+  "verifies": "68e3a7b2dcc72409bc955e7683b320d8a1a0ebe024f591528f0c46cba3543313",
+  "matches": false,
+  "differences": [
+    "stress_alignment_pct: 75.3 vs 76.1 (allowed \u00b10.5)",
+    "gain_pts: 21.8 vs 22.6 (allowed \u00b10.7)"
+  ]
+}

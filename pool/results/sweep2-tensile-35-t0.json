@@ -1,0 +1,36 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "sweep2-tensile-35-t0",
+    "batch": "sweep2",
+    "part": "tensile",
+    "infill_pct": 35,
+    "load_angle_deg": 0,
+    "grid_spacing_mm": 2.57,
+    "max_triangle_area_mm2": 0.3
+  },
+  "metrics": {
+    "elements": 22065,
+    "peak_stress_mpa": 13.8,
+    "grid_length_mm": 1600.6,
+    "stress_length_mm": 1570.8,
+    "length_diff_pct": -1.9,
+    "stress_line_spacing_mm": 2.82,
+    "grid_alignment_pct": 50.2,
+    "stress_alignment_pct": 58.4,
+    "gain_pts": 8.2
+  },
+  "contributor": "vasmehan",
+  "seconds": 17.1,
+  "code_version": "b0a3bed",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-12T20:45:20Z",
+  "sha256": "5156aa6b7860a968593d57fa82d2e739a3adab26b7c655abc858c12609a68575"
+}
