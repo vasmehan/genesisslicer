@@ -45,4 +45,5 @@ jobs:
           git add results parts pool/jobs.json
           git diff --cached --quiet && echo "Nothing changed." && exit 0
           git commit -m "Update results from GitHub Actions run ${{ github.run_id }}"
-          git push
+          # the pool check may have published results meanwhile: put this update on top of them
+          for i in 1 2 3 4; do git push && break; git pull --rebase -X theirs origin main || exit 1; sleep 3; done; git push
