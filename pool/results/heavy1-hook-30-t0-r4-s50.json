@@ -1,0 +1,42 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "heavy1-hook-30-t0-r4-s50",
+    "batch": "heavy1",
+    "part": "hook",
+    "infill_pct": 30,
+    "load_angle_deg": 0,
+    "walls": 2,
+    "grid_spacing_mm": 3.0,
+    "max_triangle_area_mm2": 0.3,
+    "refine": 4,
+    "engine": 2,
+    "shift": 0.5,
+    "elements": 1251328,
+    "ram_gb": 9
+  },
+  "metrics": {
+    "elements": 1251328,
+    "peak_stress_mpa": 17.5,
+    "grid_length_mm": 463.5,
+    "stress_length_mm": 458.1,
+    "length_diff_pct": -1.2,
+    "stress_line_spacing_mm": 2.59,
+    "grid_alignment_pct": 51.4,
+    "stress_alignment_pct": 93.1,
+    "gain_pts": 41.7
+  },
+  "contributor": "vasmehan",
+  "seconds": 162.6,
+  "code_version": "f449e44",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-12T22:01:41Z",
+  "sha256": "d669a4025316364934750c0c843edc7d521f7975122cf83b8336af154a485a8c"
+}
