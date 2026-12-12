@@ -46,10 +46,10 @@ window.GENESIS = {
     lead: "$5,000",
     projectTotal: "$11,450 to $18,740",
     firstGoal: "About $2,000",
-    tokens: "About 490 AI agent sessions to Gate 2, roughly 1.5 billion tokens"
+    tokens: "AI agents writing and testing code: about 490 sessions to Gate 2, roughly 1.5 billion tokens. Running the simulations takes no tokens: volunteers do it on their own computers."
   },
 
-  // Cost per phase. Columns: AI compute, filament, shipping, equipment, lead, total.
+  // Cost per phase. Columns: AI compute (agents that write and test code; simulations run free on volunteers' computers), filament, shipping, equipment, lead, total.
   budget: [
     { phase: "0 · Measurement loop",                 compute: "80–240",    filament: "40–50",       shipping: "0",       equipment: "110–1,420", lead: "1,000", total: "1,230–2,710" },
     { phase: "1 · Slicer core",                      compute: "400–1,200", filament: "80–100",      shipping: "0",       equipment: "0",         lead: "1,000", total: "1,480–2,300" },

@@ -144,7 +144,7 @@
     COLS.forEach(function (k, i) {
       var v = b[k] === undefined ? "" : b[k];
       var td = el("td", i ? "num" : null, v);
-      td.setAttribute("data-l", ["Phase", "AI compute", "Filament", "Shipping", "Equipment", "Project lead", "Total"][i]);
+      td.setAttribute("data-l", ["Phase", "AI agents (code)", "Filament", "Shipping", "Equipment", "Project lead", "Total"][i]);
       tr.appendChild(td);
     });
     return tr;

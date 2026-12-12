@@ -314,6 +314,8 @@ Every result is run again automatically before it counts. When all jobs are take
 <div>{P['done']} of {P['total']} jobs done · {P.get('checks', 0)} checks · {P['cpu_seconds']/60:.1f} CPU minutes in all · 0 AI tokens · $0{(' · ' + older_txt) if older_txt else ''}</div>
 <div class="bar" style="height:12px;margin-top:12px;background:rgba(255,255,255,.35)"><i style="width:{max(pct, 1):.1f}%;background:#fff"></i></div></div>
 
+<div data-runbox style="margin-bottom:18px"><p>Run jobs yourself: see <a href="{REPO}/tree/main/pool">pool/README</a>.</p></div>
+
 <div class="pool-grid">
 <div class="chart"><h3 class="mini">Job board</h3><p class="muted" style="margin:0 0 10px">Each tile is one part at one infill density, with {len(P['jobs']) // max(len(parts) * len(dens), 1)} load directions inside. The darker the orange, the more of the infill runs along the load. The small number is jobs done.</p>{board}
 {f'<p class="muted" style="margin:10px 0 0">{odd} job(s) ended up with different amounts of plastic in the two infills (more than {P["mass_tolerance_pct"]}%). They don\'t count until they are fixed and run again.</p>' if odd else ''}</div>
@@ -324,6 +326,23 @@ Every result is run again automatically before it counts. When all jobs are take
 <div class="chart"><h3 class="mini">Latest results</h3><ul class="feed">{''.join(feed) or '<li>No results yet.</li>'}</ul></div>
 <div class="chart"><h3 class="mini">More infill along the load than a grid, by infill density</h3>{chart or '<p class="muted">The chart appears with the first results.</p>'}
 <p class="muted" style="margin:6px 0 0">{chart_note}Points, same plastic in both infills. Simulation only, nothing printed yet.</p></div>
+</div>
+
+<div class="pool-grid">
+<div class="chart"><h3 class="mini">What one result means</h3><p style="margin:0 0 8px">One job takes one part, one infill density and one load direction. It computes where the stress runs, fills the part two ways with the same plastic (a grid, and lines along the stress) and measures how much of each runs along the load. The hook at 20% infill:</p>
+<div class="term"><pre>grid infill along the load      49.0 %
+stress lines along the load     84.3 %
+difference                     +35.3 points
+plastic, lines vs grid          -0.8 %   (same within 2.5 %)
+time on a laptop                10.7 s</pre></div>
+<p class="muted" style="margin:8px 0 0">Geometry from a 2D model, not breaking force. Simulation only. Nothing printed or measured yet.</p></div>
+<div class="chart"><h3 class="mini">How we stop fake results</h3><ul style="margin:0;padding-left:18px;display:grid;gap:7px">
+<li><b>Run again before it counts:</b> each pull request with results starts an automatic check that runs every job again on GitHub's computers.</li>
+<li><b>Numbers must match:</b> every metric within a small tolerance, or the pull request fails.</li>
+<li><b>Settings can't change:</b> the job in the file must be exactly the job in the list.</li>
+<li><b>Hash check:</b> each file carries a fingerprint of its numbers.</li>
+<li><b>Second computers:</b> checks by other volunteers confirm results twice.</li>
+<li><b>Flagged, not hidden:</b> jobs with unequal plastic are shown but not counted.</li></ul></div>
 </div>
 
 <h3 class="mini" style="margin-top:26px">This is what it looks like on your computer</h3>
@@ -435,7 +454,7 @@ The biggest change is in the {e(best['name'].lower())}, where the force bends ar
 <div class="step"><h4>Part and load</h4><p>Each part is drawn in code with where it is held and where the force pushes, then saved as an STL.</p></div>
 <div class="step"><h4>Stress field</h4><p>A finite-element model (2D, linear elastic, {e(m['name'])}, E = {m['E']:.0f} MPa) gives the stress and its direction everywhere.</p></div>
 <div class="step"><h4>Two infills</h4><p>A ±45° grid at {inf['grid_spacing_mm']} mm, and evenly spaced lines that follow both main stress directions.</p></div>
-<div class="step"><h4>Same plastic</h4><p>We tune the stress-line spacing until its total length matches the grid within 2%, so neither side gets more material.</p></div>
+<div class="step"><h4>Same plastic</h4><p>We tune the stress-line spacing until its total length matches the grid, so neither side gets more material. In round 1 all five parts match within 2%. In the pool, a job that misses by more than 2.5% is flagged and not counted.</p></div>
 </div>
 <div class="chart" style="margin-top:18px;overflow-x:auto"><table><thead><tr><th>Part</th><th>Volume, cm³</th><th>Grid length, mm</th><th>Stress-line length, mm</th>
 <th>Line spacing, mm</th><th>Peak stress, MPa</th><th>Deflection, mm</th></tr></thead><tbody>{table}</tbody></table>
@@ -465,5 +484,6 @@ if(++t<160)requestAnimationFrame(f);else c.remove()}})()}}
 if(n&&Date.now()-n<48*3600e3&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(gsConfetti,600)}})();
 </script>
 <script src="../site/assets/pool-live.js" data-pool="pool.json" defer></script>
+<script src="../site/assets/runbox.js" defer></script>
 </body></html>"""
     path.write_text(page)

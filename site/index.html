@@ -29,12 +29,13 @@
         <a href="#open">Open project</a>
         <a href="#testers">Testers</a>
         <a href="#funding">Funding</a>
+        <a href="#run">Run a job</a>
         <a href="#team-section">Team</a>
         <a href="#updates-section">Updates</a>
         <a href="../results/">Results</a>
         <a href="../results/#pool">Pool</a>
       </nav>
-      <a class="btn btn--small" data-link="campaign" href="#funding">Support</a>
+      <a class="btn btn--small" href="#run">Run one job</a>
     </div>
   </header>
 
@@ -61,7 +62,7 @@
             proven on a testing rig, in public.
           </p>
           <div class="hero__cta">
-            <a class="btn" data-link="campaign" href="#funding">Back the project</a>
+            <a class="btn" href="#run">Run one job on your computer</a>
             <a class="btn btn--ghost" href="#open">See how it's run in the open</a>
           </div>
           <ul class="hero__facts">
@@ -396,12 +397,66 @@
       </div>
     </section>
 
+    <!-- ============ RUN ONE JOB ============ -->
+    <section class="section section--alt" id="run" aria-labelledby="run-title">
+      <div class="wrap">
+        <h2 id="run-title" class="section__title">Run one job. It costs nothing.</h2>
+        <p class="section__lede">
+          The simulations run on volunteers' own computers, so they need no money and no AI tokens.
+          One job takes from a second to about a minute. You need Python 3.10 or newer; no account, no API key.
+        </p>
+
+        <div class="runjob">
+          <div data-runbox><p>Get the code at <a href="https://github.com/vasmehan/genesisslicer/tree/main/pool">github.com/vasmehan/genesisslicer/pool</a> and follow the three steps there.</p></div>
+
+          <div class="meter" id="compute-meter" aria-live="polite">
+            <p class="status-card__label">Simulation compute, live</p>
+            <div class="meter__big"><span id="m-left">315</span><small>jobs left in this batch</small></div>
+            <div class="bar bar--big" role="progressbar" aria-label="Batch progress"><div class="bar__fill" id="m-fill" style="width:0%"></div></div>
+            <dl class="est">
+              <div><dt>Jobs done by volunteers, all batches</dt><dd id="m-done">25</dd></div>
+              <div><dt>Checks by a second computer</dt><dd id="m-checks">0</dd></div>
+              <div><dt>CPU time donated</dt><dd id="m-cpu">3 min</dd></div>
+              <div><dt>Paid for simulation compute</dt><dd class="good">$0</dd></div>
+              <div><dt>AI tokens used for simulations</dt><dd class="good">0</dd></div>
+              <div><dt>Same work in a cloud server</dt><dd id="m-cloud">under $0.01</dd></div>
+            </dl>
+            <p class="footnote">Cloud figure assumes $0.05 per CPU-core hour, a typical on-demand price. It shows how cheap one simulation is; the real saving is that no AI agent session has to run and watch them. Development work (AI agents writing and testing code) still costs tokens; see below.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px">
+          <div class="card">
+            <h3>What one result means</h3>
+            <p>One job takes one test part, one infill density and one load direction. It computes where the stress runs, then fills the part two ways with the same amount of plastic: a normal grid, and lines that follow the stress. It measures how much of each infill runs along the load. A real result, the hook at 20% infill:</p>
+            <pre class="sample">grid infill along the load      49.0 %
+stress lines along the load     84.3 %
+difference                     +35.3 points
+plastic, lines vs grid          -0.8 %   (same within 2.5 %)
+time on a laptop                10.7 s</pre>
+            <p class="muted">This is geometry from a 2D model, not breaking force. Simulation only. Nothing printed or measured yet.</p>
+          </div>
+          <div class="card">
+            <h3>How we stop fake results</h3>
+            <ul class="checklist">
+              <li><strong>Run again before it counts.</strong> Every pull request with results starts an automatic GitHub check that runs each job again from scratch on GitHub's computers.</li>
+              <li><strong>Numbers must match.</strong> Every metric has to come out the same within a small tolerance, or the pull request fails.</li>
+              <li><strong>Settings can't be changed.</strong> The job inside the file must be exactly the job in the list.</li>
+              <li><strong>Hash check.</strong> Each file carries a fingerprint of its numbers; an edited file no longer matches it.</li>
+              <li><strong>Second computers.</strong> Checks by other volunteers run the same job again, so each result can be confirmed twice.</li>
+              <li><strong>Flagged, not hidden.</strong> A job where the two infills end up with different plastic is shown but not counted.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ FUNDING ============ -->
     <section class="section" id="funding" aria-labelledby="funding-title">
       <div class="wrap">
         <h2 id="funding-title" class="section__title">What support pays for</h2>
         <p class="section__lede">
-          The money goes to AI compute for the agents that write and test the code, the measuring rig, filament and shipping for test prints and community testers, and a project lead.
+          Simulations cost nothing: volunteers run them on their own computers. Money is only needed for AI agents that write and test the code, the measuring rig, filament and shipping for test prints and community testers, and a project lead.
         </p>
 
         <div class="funding">
@@ -419,6 +474,7 @@
           <div class="funding__card funding__card--compute">
             <p class="status-card__label">Estimated cost</p>
             <dl class="est">
+              <div><dt>Running simulations</dt><dd class="good">$0, volunteers' computers</dd></div>
               <div><dt>Phase 0, the measurement loop</dt><dd id="est-phase0">$1,230 to $2,710</dd></div>
               <div><dt>To Gate 2, the first real proof</dt><dd id="est-gate2">$4,400 to $7,800</dd></div>
               <div><dt>All six phases without the lead</dt><dd id="est-project">$6,450 to $13,740</dd></div>
@@ -435,7 +491,7 @@
 
         <div class="table-wrap">
           <table class="table table--budget stack">
-            <thead><tr><th>Phase</th><th class="num">AI compute</th><th class="num">Filament</th><th class="num">Shipping</th><th class="num">Equipment</th><th class="num">Lead</th><th class="num">Total (USD)</th></tr></thead>
+            <thead><tr><th>Phase</th><th class="num">AI agents (code)</th><th class="num">Filament</th><th class="num">Shipping</th><th class="num">Equipment</th><th class="num">Lead</th><th class="num">Total (USD)</th></tr></thead>
             <tbody id="budget-rows"></tbody>
           </table>
         </div>
@@ -516,6 +572,7 @@
         <a href="../results/">Simulation results</a>
         <a data-link="repository" href="https://github.com/vasmehan/genesisslicer">Code on GitHub</a>
         <a data-link="contact" href="#">Contact</a>
+        <a href="#run">Run one job</a>
         <a data-link="campaign" href="#">Support</a>
       </p>
       <p class="muted small">
@@ -532,5 +589,32 @@
   <script src="assets/data.js"></script>
   <script src="assets/app.js"></script>
   <script src="assets/pool-live.js" data-pool="../results/pool.json" defer></script>
+  <script src="assets/runbox.js" defer></script>
+  <script>
+  (function () {
+    document.querySelectorAll(".cmd__copy").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = b.parentNode.querySelector("code").textContent;
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        }, function () { b.textContent = "Select and copy"; });
+      });
+    });
+    var COST_PER_CORE_HOUR = 0.05;
+    function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
+    fetch("../results/pool.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (P) {
+      if (!P) return;
+      var left = P.total - P.done, pct = P.total ? 100 * P.done / P.total : 0;
+      set("m-left", left.toLocaleString("en-US"));
+      document.getElementById("m-fill").style.width = Math.max(pct, 1) + "%";
+      set("m-done", (P.all_jobs_done || P.done).toLocaleString("en-US"));
+      set("m-checks", (P.checks || 0).toLocaleString("en-US"));
+      var min = (P.cpu_seconds || 0) / 60;
+      set("m-cpu", min < 120 ? Math.round(min) + " min" : (min / 60).toFixed(1) + " h");
+      var usd = (P.cpu_seconds || 0) / 3600 * COST_PER_CORE_HOUR;
+      set("m-cloud", usd < 0.01 ? "under $0.01" : "$" + usd.toFixed(2));
+    }).catch(function () {});
+  })();
+  </script>
 </body>
 </html>
