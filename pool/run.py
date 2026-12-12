@@ -198,6 +198,10 @@ def _git_pull():
                 theirs = git("show", f"FETCH_HEAD:{path}").stdout
                 if (ROOT / path).read_text() == theirs:
                     (ROOT / path).unlink()     # the same file is now in the project
+                else:                          # another computer's result for the same job got in first: keep ours aside
+                    dest = ROOT / "pool" / "aside" / path.split("/", 1)[1]
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    (ROOT / path).replace(dest)
         r = git("merge", "--ff-only", "-q", "FETCH_HEAD")
         return "fetched the latest jobs" if r.returncode == 0 else "could not update this folder automatically (run 'git pull' yourself later)"
     except (OSError, subprocess.TimeoutExpired):

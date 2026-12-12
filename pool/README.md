@@ -124,3 +124,26 @@ If you have your own Claude or other AI account, you can let your AI agent work 
 | `results/` | One file per finished job |
 
 Simulation only. Nothing in the pool is a measured strength.
+
+## If your folder stops updating
+
+Runners from before December 13 can get stuck when `git pull` says "untracked working tree files would be overwritten" and ends with "Aborting": results you computed are already in the project, sent from another folder or computer. Newer runners handle this by themselves. To fix an older folder once, stop the runner and run this in the project folder (it moves your copies of those files to `pool/aside/`; nothing is lost):
+
+```
+git fetch origin main
+mkdir -p pool/aside
+for f in $(git diff --name-only HEAD FETCH_HEAD -- pool/results pool/checks); do [ -f "$f" ] && mv "$f" pool/aside/; done
+git merge --ff-only FETCH_HEAD
+```
+
+On Windows PowerShell:
+
+```
+git fetch origin main
+New-Item -ItemType Directory -Force pool/aside | Out-Null
+git diff --name-only HEAD FETCH_HEAD -- pool/results pool/checks | ForEach-Object { if (Test-Path $_) { Move-Item $_ pool/aside/ } }
+git merge --ff-only FETCH_HEAD
+```
+
+Then start the runner again as usual.
+

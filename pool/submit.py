@@ -145,6 +145,9 @@ def submit(dry_run=False, quiet=False, quiet_ok=False, min_files=0):
     sent.update({f: int(number) for f in files})
     LEDGER.write_text(json.dumps(sent, indent=1))
     say(f"Sent {len(files)} file(s): {url}")
+    # start the check now if this account may (project members); everyone else waits for the timer
+    run(["gh", "api", "-X", "POST", f"repos/{REPO}/actions/workflows/pool-check.yml/dispatches",
+         "-f", "ref=main", "-f", "inputs[pr]="], check=False)
     if not quiet_ok:
         say("Within a few minutes GitHub runs every job again. The results that come out the same are published by themselves\n"
                 "and appear on https://genesisslicer.com/results/#pool with your name. Thank you!")
