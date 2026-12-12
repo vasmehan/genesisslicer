@@ -5,7 +5,7 @@ pull request whose automatic check (pool/validate.py) passed.
 """
 import json, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from pooljob import POOL, ROOT, load_jobs, all_batches
+from pooljob import POOL, ROOT, load_jobs, all_batches, queue
 
 MASS_TOL = 2.5   # percent difference in total line length that still counts as "same plastic"
 
@@ -61,7 +61,9 @@ def main():
     feed = sorted([{"job": jid, "kind": "result", **d} for jid, d in done.items()] + checks,
                   key=lambda x: x.get("finished_utc") or "", reverse=True)[:30]
     out = {"batch": cur["batch"], "title": cur["title"], "total": cur["total"], "done": cur["done"],
-           "all_jobs_done": len(done), "checks": len(checks), "checks_matching": sum(c["matches"] for c in checks),
+           "all_jobs_done": len(done),
+           "open_in_queue": sum(1 for b in queue() for j in b["jobs"] if j["id"] not in done),
+           "queue": [b["batch"] for b in queue()], "checks": len(checks), "checks_matching": sum(c["matches"] for c in checks),
            "contributors": people,
            "cpu_seconds": round(sum(d["seconds"] or 0 for d in done.values()) + sum(c["seconds"] or 0 for c in checks), 1),
            "mass_tolerance_pct": MASS_TOL, "leaderboard": leaderboard, "feed": feed,

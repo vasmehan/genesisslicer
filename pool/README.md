@@ -54,11 +54,18 @@ python pool/run.py --name YOUR_GITHUB_NAME --count 3 --announce
 - **"A few packages are missing"**: run the install line from step 2 in the same folder, with the same `python` you use to run the pool.
 - Anything else: open an issue and paste what the terminal shows.
 
-## The current batch
+## The batches
 
-`jobs.json` lists the jobs. Batch **sweep2** has **315 jobs**: 5 test parts × 9 infill densities (10% to 40%) × 7 load directions (the load turned from −30° to +30° in the print plane), on a 2.7× finer mesh than round 1. It asks whether stress-line infill still puts more of its length along the load than a grid when the load is not exactly where the part was designed for it. Most jobs take 1 to 15 seconds.
+`jobs.json` lists every batch and the order they open in. When one batch has no open jobs left, the runner moves on to the next by itself.
 
-Batch **sweep1** (25 jobs, 5 parts × 5 densities) is finished.
+| Batch | Jobs | What it asks |
+|---|---:|---|
+| sweep1 | 25 | Does the gain hold from 10% to 40% infill? (finished) |
+| **sweep2** (now) | 315 | Does it hold when the load turns −30° to +30°? 5 parts × 9 densities × 7 load directions, finer mesh |
+| sweep3 | 405 | Does it hold with 1, 3 or 4 perimeter walls instead of 2? 3 wall counts × 3 load directions × 9 densities × 5 parts |
+| sweep4 | 135 | Do the numbers settle on finer and finer meshes? 3 more mesh sizes × 9 densities × 5 parts (the beam failed the round 1 mesh test) |
+
+That is 855 open jobs. Most take 1 to 20 seconds. More batches follow as results come in.
 
 ## Always something to do: checks
 

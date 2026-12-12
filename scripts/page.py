@@ -317,7 +317,7 @@ Every result is run again automatically before it counts. When all jobs are take
 <div data-runbox style="margin-bottom:18px"><p>Run jobs yourself: see <a href="{REPO}/tree/main/pool">pool/README</a>.</p></div>
 
 <div class="pool-grid">
-<div class="chart"><h3 class="mini">Job board</h3><p class="muted" style="margin:0 0 10px">Each tile is one part at one infill density, with {len(P['jobs']) // max(len(parts) * len(dens), 1)} load directions inside. The darker the orange, the more of the infill runs along the load. The small number is jobs done.</p>{board}
+<div class="chart"><h3 class="mini">Job board</h3><p class="muted" style="margin:0 0 10px">Each tile is one part at one infill density, with {len(P['jobs']) // max(len(parts) * len(dens), 1)} jobs inside (load directions, walls or mesh sizes). The darker the orange, the more of the infill runs along the load. The small number is jobs done.</p>{board}
 {f'<p class="muted" style="margin:10px 0 0">{odd} job(s) ended up with different amounts of plastic in the two infills (more than {P["mass_tolerance_pct"]}%). They don\'t count until they are fixed and run again.</p>' if odd else ''}</div>
 <div class="chart"><h3 class="mini">Leaderboard</h3>{''.join(leaders) or '<p class="muted">Be the first!</p>'}</div>
 </div>

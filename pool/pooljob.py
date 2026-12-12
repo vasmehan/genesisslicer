@@ -17,10 +17,28 @@ def _jobs_file():
     return json.loads((POOL / "jobs.json").read_text())
 
 
-def load_jobs():
-    """The current batch: {"batch", "title", "notes", "jobs"}."""
+def _open(b):
+    return [j for j in b["jobs"] if not (POOL / "results" / f"{j['id']}.json").exists()]
+
+
+def queue():
+    """Batches in the order they open. The next one opens by itself when the one before has no open jobs left."""
     d = _jobs_file()
-    return next(b for b in d["batches"] if b["batch"] == d["current"])
+    by = {b["batch"]: b for b in d["batches"]}
+    return [by[k] for k in d["queue"]]
+
+
+def load_jobs():
+    """The current batch: the first batch in the queue that still has open jobs (else the last one)."""
+    q = queue()
+    return next((b for b in q if _open(b)), q[-1])
+
+
+def open_jobs():
+    """Open jobs, current batch first, then the batches after it."""
+    q = queue()
+    cur = q.index(load_jobs())
+    return [j for b in q[cur:] for j in _open(b)]
 
 
 def all_batches():
@@ -44,7 +62,7 @@ def run_job(job):
     from scripts.run_all import analyze
     part = {p.key: p for p in all_parts()}[job["part"]]
     t0 = time.time()
-    a = analyze(part, job["max_triangle_area_mm2"], job["grid_spacing_mm"], job.get("load_angle_deg", 0))
+    a = analyze(part, job["max_triangle_area_mm2"], job["grid_spacing_mm"], job.get("load_angle_deg", 0), job.get("walls", 2))
     metrics = {
         "elements": a["elements"],
         "peak_stress_mpa": round(a["sim"]["p99_vm"], 1),

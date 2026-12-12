@@ -9,5 +9,5 @@ from genesis.parts import all_parts
 from genesis.mesh import save_cache
 
 for part in all_parts():
-    for area in (0.8, 0.3):
+    for area in (0.8, 0.5, 0.3, 0.2, 0.12):
         print(f"{part.key:<11} max area {area}: {save_cache(part.key, part.profile, area)} triangles")

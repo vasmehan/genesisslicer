@@ -50,7 +50,7 @@
     return Math.round(s / 86400) + " days ago";
   }
   function job(id) {
-    var m = /^[a-z0-9]+-([a-z_]+)-(\d+)(?:-t(p|m)?(\d+))?$/.exec(id || "");
+    var m = /^[a-z0-9]+-([a-z_]+)-(\d+)(?:-t(p|m)?(\d+))?(?:-[a-z0-9]+)*$/.exec(id || "");
     return m ? { part: m[1], pct: m[2], tilt: m[4] && m[4] !== "0" ? (m[3] === "m" ? "-" : "+") + m[4] : "" } : null;
   }
 

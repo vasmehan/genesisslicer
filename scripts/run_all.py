@@ -127,13 +127,13 @@ def tilt_load(part, degrees):
     return dataclasses.replace(part, regions=regions)
 
 
-def analyze(part, max_area=0.8, spacing=GRID_SPACING, load_angle=0):
+def analyze(part, max_area=0.8, spacing=GRID_SPACING, load_angle=0, walls=2):
     """Stress field, both infills and the comparison numbers for one part."""
     part = tilt_load(part, load_angle)
     v, tri = triangulate(part.profile, max_area, key=part.key)
     sim = simulate(part, v, tri)
     field = StressField(sim)
-    reg = infill_region(part.profile, 2, LINE_W)
+    reg = infill_region(part.profile, walls, LINE_W)
     grid = grid_infill(reg, spacing)
     Lg = total_length(grid)
     d, lines, Ls = matched_stress_lines(field, reg, Lg, spacing)

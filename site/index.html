@@ -411,8 +411,8 @@
 
           <div class="meter" id="compute-meter" aria-live="polite">
             <p class="status-card__label">Simulation compute, live</p>
-            <div class="meter__big"><span id="m-left">315</span><small>jobs left in this batch</small></div>
-            <div class="bar bar--big" role="progressbar" aria-label="Batch progress"><div class="bar__fill" id="m-fill" style="width:0%"></div></div>
+            <div class="meter__big"><span id="m-left">855</span><small>jobs waiting for volunteers</small></div>
+            <div class="bar bar--big" role="progressbar" aria-label="Progress of the current batch"><div class="bar__fill" id="m-fill" style="width:0%"></div></div>
             <dl class="est">
               <div><dt>Jobs done by volunteers, all batches</dt><dd id="m-done">25</dd></div>
               <div><dt>Checks by a second computer</dt><dd id="m-checks">0</dd></div>
@@ -604,7 +604,7 @@ time on a laptop                10.7 s</pre>
     function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
     fetch("../results/pool.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (P) {
       if (!P) return;
-      var left = P.total - P.done, pct = P.total ? 100 * P.done / P.total : 0;
+      var left = P.open_in_queue != null ? P.open_in_queue : P.total - P.done, pct = P.total ? 100 * P.done / P.total : 0;
       set("m-left", left.toLocaleString("en-US"));
       document.getElementById("m-fill").style.width = Math.max(pct, 1) + "%";
       set("m-done", (P.all_jobs_done || P.done).toLocaleString("en-US"));

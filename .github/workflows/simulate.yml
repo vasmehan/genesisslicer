@@ -8,6 +8,7 @@ on:
       - "genesis/**"
       - "scripts/**"
       - "pool/results/**"
+      - "pool/checks/**"
       - "pool/jobs.json"
 
 permissions:

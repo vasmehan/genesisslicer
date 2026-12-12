@@ -32,7 +32,7 @@ if _missing:
              "then run this again.")
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from pooljob import POOL, load_jobs, all_jobs, run_job, record, announce, compare
+from pooljob import POOL, load_jobs, open_jobs, all_jobs, run_job, record, announce, compare
 
 
 def _safe(name):
@@ -68,8 +68,10 @@ def main():
     else:
         todo = []
         if not verify:
-            todo = [j for j in jobs if not (out / f"{j['id']}.json").exists()]
-            random.shuffle(todo)          # spread volunteers over different jobs
+            cur = [j for j in jobs if not (out / f"{j['id']}.json").exists()]
+            random.shuffle(cur)           # spread volunteers over different jobs
+            later = [j for j in open_jobs() if j["batch"] != batch["batch"]]
+            todo = cur + later            # when this batch runs out, the next one opens by itself
             if not args.all:
                 todo = todo[:args.count]
             verify = not todo
@@ -95,6 +97,10 @@ def main():
     total, agree = 0.0, 0
     for n, job in enumerate(todo, 1):
         tilt = f", load turned {job['load_angle_deg']:+d} deg" if job.get("load_angle_deg") else ""
+        if job.get("walls", 2) != 2:
+            tilt += f", {job['walls']} wall{'s' if job['walls'] > 1 else ''}"
+        if job["batch"] == "sweep4":
+            tilt += f", mesh {job['max_triangle_area_mm2']} mm2"
         print(f"[{n}/{len(todo)}] {'check ' if verify else ''}{job['part']:<11} {job['infill_pct']:>2}% infill{tilt} ... ", end="", flush=True)
         if args.announce:
             announce("start", f"{'Checking' if verify else 'Computing'} `{job['id']}`: {job['part'].replace('_', '-')} at {job['infill_pct']}% infill{tilt}", job["id"])
