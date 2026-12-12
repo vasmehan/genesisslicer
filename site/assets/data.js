@@ -1,0 +1,192 @@
+/* ==========================================================================
+   GenesisSlicer progress site: THE ONLY FILE YOU NEED TO EDIT
+   --------------------------------------------------------------------------
+   Everything that changes over time lives here: phase status, progress,
+   funding numbers, links and the updates log. Edit the values, save, and
+   re-upload this one file. The page redraws itself from this data.
+
+   Phase status must be one of:
+     "planned"      not started yet
+     "next"         the phase that starts next
+     "in-progress"  being worked on now
+     "passed"       its gate was met by measurement
+     "failed"       its gate was not met (say what happened in "note")
+
+   Anything written in [square brackets] is a placeholder for you to fill in.
+   ========================================================================== */
+
+window.GENESIS = {
+  lastUpdated: "2026-12-12",
+  startDate: "2026-12-12",   // day 1 of the project; the site counts days from here
+
+  links: {
+    // Your crowdfunding page. Leave "" to hide the Support buttons.
+    campaign: "",
+    // Code repository, if you make one public. Leave "" to hide.
+    repository: "https://github.com/vasmehan/genesisslicer",
+    // Contact email or page. Leave "" to hide.
+    contact: ""
+  },
+
+  funding: {
+    currency: "USD",
+    goal: null,     // e.g. 8000  (null shows "Goal to be announced")
+    raised: 0,      // update as donations come in
+    backers: 0
+  },
+
+  // Rough cost estimate (USD, US prices, December 2026). Low = thrifty
+  // (printer already owned, university testing rig, a cheaper model for
+  // routine agent work); high = everything bought, strongest model throughout.
+  estimate: {
+    note: "Rough estimates in US dollars at US prices, December 2026, including the project lead. They will be corrected after Phase 0.",
+    phase0: "$1,230 to $2,710",
+    toGate2: "$4,400 to $7,800",
+    projectNoLead: "$6,450 to $13,740",
+    lead: "$5,000",
+    projectTotal: "$11,450 to $18,740",
+    firstGoal: "About $2,000",
+    tokens: "About 490 AI agent sessions to Gate 2, roughly 1.5 billion tokens"
+  },
+
+  // Cost per phase. Columns: AI compute, filament, shipping, equipment, lead, total.
+  budget: [
+    { phase: "0 · Measurement loop",                 compute: "80–240",    filament: "40–50",       shipping: "0",       equipment: "110–1,420", lead: "1,000", total: "1,230–2,710" },
+    { phase: "1 · Slicer core",                      compute: "400–1,200", filament: "80–100",      shipping: "0",       equipment: "0",         lead: "1,000", total: "1,480–2,300" },
+    { phase: "2 · Stress-following infill",          compute: "500–1,500", filament: "200–300",     shipping: "0",       equipment: "0",         lead: "1,000", total: "1,700–2,800" },
+    { phase: "3 · Expansion, 10 testers",            compute: "300–900",   filament: "700–875",     shipping: "200–300", equipment: "300–600",   lead: "1,000", total: "2,500–3,675" },
+    { phase: "4 · Learning from prints, 20 testers", compute: "300–900",   filament: "1,100–1,375", shipping: "400–600", equipment: "40–530",    lead: "1,000", total: "2,840–4,405" },
+    { phase: "5 · New directions, 20 testers",       compute: "300–900",   filament: "1,000–1,250", shipping: "400–600", equipment: "0–100",     lead: "0",     total: "1,700–2,850" }
+  ],
+  budgetTotal: { phase: "All phases", compute: "1,880–5,640", filament: "3,120–3,950", shipping: "1,000–1,500", equipment: "450–2,650", lead: "5,000", total: "11,450–18,740" },
+
+  // People. Replace the [placeholders] with real names and details.
+  team: [
+    { role: "Author and founder", name: "Vasilije Mehandzic", text: "Wrote the plan and runs the project and the campaign. [One or two sentences on your background.]" },
+    { role: "Project lead (CEO)", name: "Vasilije Mehandzic*", text: "Runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. The budget sets aside $5,000 for this role over the whole project, paid $1,000 at each of Gates 0 to 4.", note: "* For now. The project lead may change, for example to an expert in mechanical engineering or 3D printing." },
+    { role: "AI agents", name: "Research team in simulation", text: "Write the code and test infill variants in simulation. No agent may claim an improvement without a physical measurement." }
+  ],
+
+  // Community testers program. Update the numbers as people join.
+  community: {
+    open: false,          // true once you accept applications
+    testers: 0,           // testers who have joined
+    targetTesters: null,  // e.g. 10 (null hides the target)
+    signup: ""            // sign-up form link; "" hides the button
+  },
+
+  phases: [
+    {
+      id: 0,
+      name: "Measurement loop",
+      status: "next",
+      progress: 0,
+      summary: "Testing rig, five benchmark parts, baselines from OrcaSlicer and PrusaSlicer, and an automated pipeline from G-code to results table.",
+      gate: "Printing the same G-code repeatedly gives a breaking-force spread under 10%.",
+      note: ""
+    },
+    {
+      id: 1,
+      name: "Slicer core",
+      status: "planned",
+      progress: 0,
+      summary: "Layers, perimeters, standard infill, the validator and G-code output. Rust core with no AGPL code; Python layer for research.",
+      gate: "Within ±10% of OrcaSlicer on breaking force, mass and print time.",
+      note: ""
+    },
+    {
+      id: 2,
+      name: "Stress-following infill (first goal)",
+      status: "planned",
+      progress: 0,
+      summary: "FEA stress field drives infill paths and density. AI agents test variants in parallel in simulation; only the best are printed.",
+      gate: "At least 20% higher breaking force than OrcaSlicer at equal mass, with at most 15% longer print time.",
+      note: "",
+      milestone: true
+    },
+    {
+      id: 3,
+      name: "Expansion",
+      status: "planned",
+      progress: 0,
+      summary: "Part orientation, stress-aware perimeters, a second printer, PETG alongside PLA.",
+      gate: "The gain holds on 2 printers and 2 materials.",
+      note: ""
+    },
+    {
+      id: 4,
+      name: "Learning from prints",
+      status: "planned",
+      progress: 0,
+      summary: "Camera, accelerometer and a results database for every print; the learning engine calibrates the model per printer and filament.",
+      gate: "Predicted breaking force within ±10% of the measured value.",
+      note: ""
+    },
+    {
+      id: 5,
+      name: "New directions",
+      status: "planned",
+      progress: 0,
+      summary: "Continuous toolpaths, slightly curved layers, a user interface, and opening the project to others.",
+      gate: "",
+      note: ""
+    }
+  ],
+
+  // The first 30 days, in public. status: "done", "now" or "next".
+  nextSteps: [
+    { when: "Before day 1", title: "Plan, budget, site and campaign drafted", cost: "$0", status: "done" },
+    { when: "Day 1", title: "Public repository goes live with the plan as its first dated commit; this site gets its progress page", cost: "$0", status: "now" },
+    { when: "Week 1", title: "The five benchmark parts sliced in OrcaSlicer and PrusaSlicer; predicted mass and print time posted", cost: "About $50–150", status: "next" },
+    { when: "Week 2", title: "First prints, weighed and timed, with photos, as the first rows of the public results table", cost: "About $100–200", status: "next" },
+    { when: "Weeks 3–4", title: "Testing rig built or a university lab arranged; first breaking-force numbers; first update and funder vote", cost: "$0–600", status: "next" }
+  ],
+
+  // Public spending ledger. Add one line per expense, newest first.
+  // e.g. { date: "2027-01-05", item: "Digital scale 0.01 g", amount: 32, category: "Equipment" }
+  ledger: [],
+
+  // How the project is run in public. status: "live" or "planned".
+  openProject: [
+    { name: "Public plan and budget", status: "live", text: "The goal, the six phases, their gates and the cost of each phase are on this site." },
+    { name: "Every result public", status: "planned", text: "Code on GitHub at github.com/vasmehan/genesisslicer, and every test print with its G-code hash, force curve and fracture photo, failed results included." },
+    { name: "Every dollar public", status: "planned", text: "Donations and expenses run through a platform with a public ledger, such as Open Collective, and are listed below." },
+    { name: "Funders vote on direction", status: "planned", text: "Before each gate, funders get a short report and vote on the next choice, such as which variant gets printed. Measurements, not votes, decide whether a gate passes." },
+    { name: "What the AI agents run", status: "planned", text: "Claude agents write the code, run the simulations, update this site after every round, draft gate reports and voting proposals, and keep the public work log." },
+    { name: "What stays with people", status: "live", text: "Money, contracts, accounts, legal and patent decisions, and confirming physical test results stay with the author and the project lead." }
+  ],
+
+  // Newest first. Add a new entry at the top for each update.
+  updates: [
+    {
+      date: "2026-12-12",
+      title: "First simulation round published",
+      text: "Five test parts, their stress fields, and stress-line infill compared with a normal grid at the same amount of plastic. In the model, about 18 points more of the infill runs along the load on average. Simulation only, nothing printed yet; see Results in the menu. The project now lives on GitHub, with code and every result in the open."
+    },
+    {
+      date: "2026-12-12",
+      title: "Author and project lead named",
+      text: "Vasilije Mehandzic is the author and, for now, the project lead. The lead may change later; the role's budget stays at $5,000, paid per gate."
+    },
+    {
+      date: "2026-12-12",
+      title: "Project opened for funders",
+      text: "Decided to run the whole project in public: open results, a public ledger, and funder votes on direction. Patent questions noted honestly; see the note at the bottom of this page."
+    },
+    {
+      date: "2026-12-12",
+      title: "Site and campaign drafted",
+      text: "This site, the budget and the first campaign text are ready as a proposal. Nothing has been printed or measured yet."
+    },
+    {
+      date: "2026-12-12",
+      title: "Budget and project lead defined",
+      text: "Costs estimated per phase. An expert lead from Serbia is budgeted at $5,000, paid $1,000 at each of Gates 0 to 4."
+    },
+    {
+      date: "2026-12-12",
+      title: "Project plan written",
+      text: "One measurable goal, six phases, and a measurement gate before each next step."
+    }
+  ]
+};

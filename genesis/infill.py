@@ -1,0 +1,257 @@
+"""Infill path prototypes in 2D, for one layer.
+
+- grid_infill: the usual baseline, straight lines at +45 and -45 degrees.
+- stress_line_infill: two families of lines that follow the principal stress directions
+  (the directions in which the part is pulled or pushed the most), traced as evenly spaced
+  streamlines (after Jobard and Lefer, 1997).
+
+Both are clipped to the infill region, which is the part outline minus the perimeters.
+The comparison is made at equal total line length, which means equal infill mass.
+"""
+import numpy as np
+import shapely
+from shapely.geometry import LineString, MultiLineString
+from matplotlib.tri import Triangulation, LinearTriInterpolator
+
+
+class StressField:
+    def __init__(self, sim):
+        mesh = sim["mesh"]
+        p, t = mesh.p.T, mesh.t.T
+        self.tri = Triangulation(p[:, 0], p[:, 1], t)
+        n = len(p)
+        x, y = p[t, 0], p[t, 1]
+        area = 0.5 * np.abs((x[:, 1] - x[:, 0]) * (y[:, 2] - y[:, 0]) - (x[:, 2] - x[:, 0]) * (y[:, 1] - y[:, 0]))
+        w = np.zeros(n)
+        np.add.at(w, t.ravel(), np.repeat(area, 3))
+
+        def nodal(v):
+            acc = np.zeros(n)
+            np.add.at(acc, t.ravel(), np.repeat(v * area, 3))
+            return acc / w
+
+        self.f = {k: LinearTriInterpolator(self.tri, nodal(sim[k])) for k in ("sxx", "syy", "sxy", "vm")}
+
+    def tensor(self, xy):
+        xy = np.atleast_2d(xy)
+        sxx = np.asarray(self.f["sxx"](xy[:, 0], xy[:, 1]).filled(np.nan))
+        syy = np.asarray(self.f["syy"](xy[:, 0], xy[:, 1]).filled(np.nan))
+        sxy = np.asarray(self.f["sxy"](xy[:, 0], xy[:, 1]).filled(np.nan))
+        return sxx, syy, sxy
+
+    def direction(self, xy, family):
+        sxx, syy, sxy = self.tensor(xy)
+        th = 0.5 * np.arctan2(2 * sxy, sxx - syy)
+        if family == 2:
+            th = th + np.pi / 2
+        return np.stack([np.cos(th), np.sin(th)], -1)
+
+    def vm(self, xy):
+        xy = np.atleast_2d(xy)
+        return np.asarray(self.f["vm"](xy[:, 0], xy[:, 1]).filled(np.nan))
+
+
+def infill_region(profile, perimeters=2, line_width=0.45):
+    return profile.buffer(-perimeters * line_width, join_style=2)
+
+
+def grid_infill(region, spacing):
+    """Lines at +45 and -45 degrees, each family `spacing` apart."""
+    minx, miny, maxx, maxy = region.bounds
+    span = (maxx - minx) + (maxy - miny)
+    lines = []
+    for sgn in (1, -1):
+        c0 = -span if sgn == 1 else miny + minx - 1
+        cs = np.arange(-span * 2, span * 2, spacing * np.sqrt(2))
+        for c in cs:
+            # y = sgn * x + c
+            x0, x1 = minx - 1, maxx + 1
+            seg = LineString([(x0, sgn * x0 + c), (x1, sgn * x1 + c)])
+            cut = seg.intersection(region)
+            if not cut.is_empty:
+                lines += [g for g in getattr(cut, "geoms", [cut]) if g.length > 0.5]
+    return lines
+
+
+class _Hash:
+    def __init__(self, cell):
+        self.cell = cell
+        self.d = {}
+
+    def add(self, pts, line_id):
+        for i, (x, y) in enumerate(pts):
+            self.d.setdefault((int(x // self.cell), int(y // self.cell)), []).append((x, y, line_id, i))
+
+    def near(self, x, y, r, own=None, own_idx=None, skip=0):
+        cx, cy = int(x // self.cell), int(y // self.cell)
+        k = int(np.ceil(r / self.cell))
+        r2 = r * r
+        for i in range(cx - k, cx + k + 1):
+            for j in range(cy - k, cy + k + 1):
+                for (px, py, lid, idx) in self.d.get((i, j), ()):
+                    if lid == own and own_idx is not None and abs(idx - own_idx) <= skip:
+                        continue
+                    if (px - x) ** 2 + (py - y) ** 2 < r2:
+                        return True
+        return False
+
+
+def _trace(field, region_prep_xy, seed, family, d_test, h, hashes, line_id, max_len=2000.0):
+    out = []
+    for sgn in (1, -1):
+        p = np.array(seed, float)
+        prev = None
+        pts = []
+        L = 0.0
+        while L < max_len:
+            d = field.direction(p, family)[0]
+            if not np.all(np.isfinite(d)):
+                break
+            if prev is None:
+                d = d * sgn
+            elif np.dot(d, prev) < 0:
+                d = -d
+            mid = p + 0.5 * h * d
+            d2 = field.direction(mid, family)[0]
+            if not np.all(np.isfinite(d2)):
+                break
+            if np.dot(d2, d) < 0:
+                d2 = -d2
+            q = p + h * d2
+            if not region_prep_xy(q[0], q[1]):
+                break
+            if hashes.near(q[0], q[1], d_test):
+                break
+            # stop a line from running back onto itself
+            if len(pts) > 8:
+                arr = np.array(pts[:-6])
+                if np.min(np.sum((arr - q) ** 2, 1)) < d_test ** 2:
+                    break
+            pts.append(q.copy())
+            prev = d2
+            p = q
+            L += h
+        out.append(pts)
+    back, fwd = out[1], out[0]
+    line = list(reversed(back)) + [np.array(seed, float)] + fwd
+    return np.array(line)
+
+
+def stress_line_infill(field, region, d_sep, families=(1, 2), h=0.3, min_len=3.0):
+    prep_xy = lambda x, y: bool(shapely.contains_xy(region, x, y))
+    lines = []
+    for fam in families:
+        hashes = _Hash(d_sep)
+        fam_lines = []
+        # first seed: the point of highest stress inside the region
+        pts = np.array(region.representative_point().coords)
+        grid = _sample_region(region, d_sep)
+        vm = field.vm(grid)
+        order = np.argsort(-np.nan_to_num(vm))
+        queue = [grid[order[0]]]
+        fallback = list(grid[order])
+        lid = 0
+        while queue or fallback:
+            seed = queue.pop(0) if queue else fallback.pop(0)
+            if not prep_xy(*seed) or hashes.near(seed[0], seed[1], d_sep * 0.98):
+                continue
+            ln = _trace(field, prep_xy, seed, fam, 0.5 * d_sep, h, hashes, lid)
+            if len(ln) < 2 or _length(ln) < min_len:
+                continue
+            hashes.add(ln, lid)
+            fam_lines.append(ln)
+            lid += 1
+            # new seeds beside this line, on both sides
+            for i in range(0, len(ln), max(1, int(d_sep / h))):
+                d = field.direction(ln[i], fam)[0]
+                if not np.all(np.isfinite(d)):
+                    continue
+                nrm = np.array([-d[1], d[0]])
+                queue.append(ln[i] + nrm * d_sep)
+                queue.append(ln[i] - nrm * d_sep)
+        lines += [LineString(l) for l in fam_lines]
+    return lines
+
+
+def _sample_region(region, step):
+    minx, miny, maxx, maxy = region.bounds
+    xs = np.arange(minx + step / 2, maxx, step / 2)
+    ys = np.arange(miny + step / 2, maxy, step / 2)
+    X, Y = np.meshgrid(xs, ys)
+    P = np.stack([X.ravel(), Y.ravel()], 1)
+    return P[shapely.contains_xy(region, P[:, 0], P[:, 1])]
+
+
+def _length(arr):
+    return float(np.sum(np.linalg.norm(np.diff(arr, axis=0), axis=1)))
+
+
+def total_length(lines):
+    return float(sum(l.length for l in lines))
+
+
+def load_alignment(field, lines, step=0.5):
+    """How much of the line length runs along the load, weighted by how hard that spot is loaded.
+
+    For each short piece of line with direction t, |t.S.t| is the stress along the line and
+    max(|s1|, |s2|) the largest stress there. 1.0 means every piece runs exactly along the
+    main load; a grid that ignores the load scores lower. This is a geometric indicator only,
+    not a strength prediction.
+    """
+    num = den = 0.0
+    for l in lines:
+        n = max(2, int(l.length / step))
+        pts = np.array([l.interpolate(s).coords[0] for s in np.linspace(0, l.length, n)])
+        seg = np.diff(pts, axis=0)
+        ln = np.linalg.norm(seg, axis=1)
+        ok = ln > 1e-9
+        t = seg[ok] / ln[ok, None]
+        mid = (pts[:-1] + pts[1:])[ok] / 2
+        sxx, syy, sxy = field.tensor(mid)
+        along = np.abs(t[:, 0] ** 2 * sxx + 2 * t[:, 0] * t[:, 1] * sxy + t[:, 1] ** 2 * syy)
+        avg = (sxx + syy) / 2
+        rad = np.sqrt(((sxx - syy) / 2) ** 2 + sxy ** 2)
+        smax = np.maximum(np.abs(avg + rad), np.abs(avg - rad))
+        good = np.isfinite(along) & np.isfinite(smax)
+        num += float(np.sum(along[good] * ln[ok][good]))
+        den += float(np.sum(smax[good] * ln[ok][good]))
+    return num / den if den else float("nan")
+
+
+def matched_stress_lines(field, region, target_length, d0, tol=0.02, iters=12):
+    """Find the line spacing that gives the same total length (mass) as the baseline.
+
+    Total length does not always fall smoothly as spacing grows (lines appear or vanish
+    in steps), so we keep the closest result seen, and if bisection misses the tolerance
+    we scan finely around it. Callers should still report the remaining difference.
+    """
+    tried = {}
+
+    def run(d):
+        d = round(d, 3)
+        if d not in tried:
+            lines = stress_line_infill(field, region, d, min_len=max(3.0, 2.0 * d))
+            tried[d] = (d, lines, total_length(lines))
+        return tried[d]
+
+    def err(r):
+        return abs(r[2] - target_length) / target_length
+
+    lo, hi = d0 * 0.5, d0 * 2.0
+    for _ in range(iters):
+        d = (lo + hi) / 2
+        r = run(d)
+        if err(r) <= tol:
+            return r
+        if r[2] > target_length:
+            lo = d
+        else:
+            hi = d
+    best = min(tried.values(), key=err)
+    if err(best) > tol:
+        for k in range(-15, 16):
+            r = run(best[0] + k * 0.02)
+            if err(r) <= tol:
+                return r
+        best = min(tried.values(), key=err)
+    return best

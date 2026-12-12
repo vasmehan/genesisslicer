@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenesisSlicer: project plan</title>
+<meta name="description" content="GenesisSlicer: an AI-native 3D printing slicer. Project plan, phases, budget and risks.">
+<meta name="author" content="Vasilije Mehandzic">
+<style>:root{
+  --bg:#f7f7f5;--surface:#fff;--ink:#16181d;--ink-2:#4a4f5a;--ink-3:#737885;
+  --line:#dcdbd4;--line-strong:#9a9d9f;--accent:#e0561b;--accent-ink:#b8400c;--accent-soft:#fbe6dc;
+  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  body.mode-web{--bg:#111317;--surface:#1c2026;--ink:#eceef2;--ink-2:#b4b9c4;--ink-3:#8a909c;
+    --line:#2c313a;--line-strong:#5a606b;--accent:#ff7a3d;--accent-ink:#ff9a68;--accent-soft:#3a2218;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+a{color:var(--accent-ink);text-decoration-thickness:1px;text-underline-offset:2px}
+p{margin:0 0 .9em}
+strong{font-weight:650}
+
+/* cover */
+.cover{background:linear-gradient(135deg,#16181d 0%,#2a2018 100%);color:#f4f2ee;padding:96px 24px 72px}
+.cover-inner{max-width:1080px;margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600;color:#ff9a68;margin:0 0 18px}
+.cover h1{font-size:64px;line-height:1.02;letter-spacing:-.03em;margin:0 0 20px;font-weight:750}
+.cover h1::after{content:"";display:block;width:88px;height:6px;border-radius:3px;background:#e0561b;margin-top:22px}
+.subtitle{font-size:21px;line-height:1.45;max-width:760px;color:#d8d4cc;margin:0 0 40px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;max-width:960px}
+.meta div{border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
+.meta dt{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#a9a39a;margin-bottom:4px}
+.meta dd{margin:0;font-size:15px;font-weight:600}
+.links{font-size:15px;color:#d8d4cc;margin:28px 0 0;line-height:1.7}
+.links a{color:#ff9a68;text-decoration:none}
+.cover-note{font-size:13px;color:#a9a39a;margin:20px 0 0}
+
+/* layout */
+.layout{max-width:1080px;margin:0 auto;padding:48px 24px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14px}
+.toc-title{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-3);font-weight:600;margin:0 0 10px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:10px;color:var(--ink-2);text-decoration:none;padding:5px 0;line-height:1.35}
+.toc a:hover{color:var(--accent-ink)}
+.toc-n{font-variant-numeric:tabular-nums;color:var(--ink-3);min-width:20px}
+.toc-sub a{padding-left:30px;font-size:13px;color:var(--ink-3)}
+
+/* chapters */
+main{min-width:0}
+.chapter{padding:8px 0 40px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.chapter:last-of-type{border-bottom:0}
+.ch-head{margin:0 0 20px}
+.ch-num{display:block;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+h2{font-size:32px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 0;font-weight:700;scroll-margin-top:24px}
+h3{font-size:20px;line-height:1.3;margin:32px 0 10px;font-weight:650;scroll-margin-top:24px}
+ul,ol{padding-left:1.3em;margin:0 0 1em}
+li{margin:.3em 0}
+li>p{margin:0}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14px;line-height:1.45;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;display:table}
+.table-wrap{overflow-x:auto}
+th{text-align:left;font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);
+  background:var(--bg);border-bottom:1px solid var(--line);padding:10px 12px}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--ink)}
+
+/* figures */
+.fig{margin:16px 0 24px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.diagram{width:100%;height:auto;display:block;font-family:var(--font)}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:10px}
+.doc-foot{font-size:13px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:16px}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:24px}
+  .toc{position:static;max-height:none;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}
+  .cover{padding:64px 20px 48px}.cover h1{font-size:44px}.subtitle{font-size:18px}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h2{font-size:26px}
+  table{display:block;overflow-x:auto}
+}
+
+/* ---------- print / PDF ---------- */
+@page{size:letter;margin:16mm 17mm 18mm 17mm;
+  @bottom-left{content:"GenesisSlicer · project plan";font-family:var(--font);font-size:8.5pt;color:#8a8f99}
+  @bottom-right{content:counter(page);font-family:var(--font);font-size:8.5pt;color:#8a8f99}}
+@page cover{margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+@media print{
+  body{background:#fff;font-size:9.8pt;line-height:1.5}
+  .cover{page:cover;height:279.4mm;padding:70mm 22mm 0;break-after:page;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cover h1{font-size:54pt}
+  .subtitle{font-size:15pt}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;max-width:150mm}
+  .meta dd{font-size:11.5pt}
+  .links{font-size:11pt}
+  .layout{display:block;max-width:none;padding:0}
+  .toc{position:static;max-height:none;overflow:visible;font-size:11pt;break-after:page;border:0;padding:0;background:none}
+  .toc-title{font-size:26pt;text-transform:none;letter-spacing:-.02em;color:#16181d;font-weight:700;margin:0 0 18pt}
+  .toc a{display:block;padding:6pt 0;border-bottom:.5pt solid #e5e3dd;color:#16181d}
+  .toc-sub a{padding:4pt 0 4pt 28pt;border-bottom:0;color:#4a4f5a;font-size:10pt}
+  .toc-n{display:inline-block;width:24pt}
+  .toc a::after{content:target-counter(attr(href),page);float:right;color:#737885;font-variant-numeric:tabular-nums}
+  .chapter{break-before:page;border:0;margin:0;padding:0}
+  .ch-head{border-bottom:2pt solid #e0561b;padding-bottom:10pt;margin-bottom:16pt}
+  .ch-num{font-size:10pt}
+  h2{font-size:24pt}
+  h3{font-size:14pt;break-after:avoid}
+  p,li{orphans:3;widows:3}
+  table{font-size:8.8pt;border-radius:0;break-inside:auto}
+  tr{break-inside:avoid}
+  thead{display:table-header-group}
+  th{font-size:7.5pt}
+  .fig{break-inside:avoid;padding:10pt;border-radius:6pt}
+  .diagram{max-height:150mm;width:auto;margin:0 auto}
+  a{color:#b8400c;text-decoration:none}
+  .doc-foot{margin-top:18pt;font-size:8.5pt}
+}
+</style>
+</head>
+<body class="mode-web">
+<section class="cover">
+  <div class="cover-inner">
+    <p class="eyebrow">Project plan · December 2026</p>
+    <h1>GenesisSlicer</h1>
+    <p class="subtitle">An AI-native slicer that proves itself by measurement. First goal: infill that follows the stress lines inside a part, for at least 20% higher breaking force at the same mass.</p>
+    <dl class="meta">
+      <div><dt>Author</dt><dd>Vasilije Mehandzic</dd></div>
+      <div><dt>Project lead</dt><dd>Vasilije Mehandzic*</dd></div>
+      <div><dt>Date</dt><dd>December 12, 2026</dd></div>
+      <div><dt>Status</dt><dd>Proposal, nothing printed or measured yet</dd></div>
+    </dl>
+    <p class="links">Project site: <a href="https://vasmehan.github.io/genesisslicer/site/">vasmehan.github.io/genesisslicer/site</a><br>Code and results: <a href="https://github.com/vasmehan/genesisslicer">github.com/vasmehan/genesisslicer</a></p>
+    <p class="cover-note">* The project lead may change.</p>
+  </div>
+</section>
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <p class="toc-title">Contents</p>
+  <ol><li class="toc-ch"><a href="#summary"><span class="toc-n">01</span><span class="toc-t">Summary</span></a></li><li class="toc-ch"><a href="#what-already-exists"><span class="toc-n">02</span><span class="toc-t">What already exists</span></a></li><li class="toc-ch"><a href="#the-first-measurable-goal"><span class="toc-n">03</span><span class="toc-t">The first measurable goal</span></a></li><li class="toc-ch"><a href="#how-we-measure"><span class="toc-n">04</span><span class="toc-t">How we measure</span></a></li><li class="toc-ch"><a href="#architecture"><span class="toc-n">05</span><span class="toc-t">Architecture</span></a></li><li class="toc-ch"><a href="#project-phases"><span class="toc-n">06</span><span class="toc-t">Project phases</span></a></li><li class="toc-ch"><a href="#team"><span class="toc-n">07</span><span class="toc-t">Team</span></a></li><li class="toc-ch"><a href="#financial-plan"><span class="toc-n">08</span><span class="toc-t">Financial plan</span></a></li><li class="toc-sub"><a href="#how-to-start-slowly">How to start slowly</a></li><li class="toc-sub"><a href="#donations-in-tokens">Donations in tokens</a></li><li class="toc-sub"><a href="#can-it-start-today-and-where">Can it start today, and where</a></li><li class="toc-ch"><a href="#protecting-the-idea"><span class="toc-n">09</span><span class="toc-t">Protecting the idea</span></a></li><li class="toc-ch"><a href="#open-by-default-funders-see-everything-and-help-steer"><span class="toc-n">10</span><span class="toc-t">Open by default: funders see everything and help steer</span></a></li><li class="toc-sub"><a href="#the-first-30-days-in-public">The first 30 days, in public</a></li><li class="toc-ch"><a href="#tech-stack"><span class="toc-n">11</span><span class="toc-t">Tech stack</span></a></li><li class="toc-ch"><a href="#hardware-and-measuring-equipment"><span class="toc-n">12</span><span class="toc-t">Hardware and measuring equipment</span></a></li><li class="toc-ch"><a href="#where-ai-agents-work"><span class="toc-n">13</span><span class="toc-t">Where AI agents work</span></a></li><li class="toc-ch"><a href="#main-risks"><span class="toc-n">14</span><span class="toc-t">Main risks</span></a></li><li class="toc-ch"><a href="#sources"><span class="toc-n">15</span><span class="toc-t">Sources</span></a></li></ol>
+</nav>
+<main>
+<section class="chapter" aria-labelledby="summary"><header class="ch-head"><span class="ch-num">01</span><h2 id="summary">Summary</h2></header>
+<p>GenesisSlicer starts from one measurable goal: infill that follows the stress lines inside a part, on an ordinary 3-axis printer, aiming for at least 20% higher breaking force than OrcaSlicer at the same mass. Only once that goal is proven by measurement does the project widen to perimeters, toolpaths, a physical model and learning from real prints.</p>
+<p>Three principles hold from day one:</p>
+<ul>
+<li><strong>AI proposes, a deterministic engine decides.</strong> No path goes into G-code until the validator checks it (geometry, machine limits, flow, collisions).</li>
+<li><strong>Measurement is the main product.</strong> Without test prints and a testing rig, there is no claim that anything is better.</li>
+<li><strong>Build on, don't repeat.</strong> Arachne, adaptive layers and curved slicing already exist; the project starts where they stop.</li>
+</ul>
+</section><section class="chapter" aria-labelledby="what-already-exists"><header class="ch-head"><span class="ch-num">02</span><h2 id="what-already-exists">What already exists</h2></header>
+<p>Most ideas in the thesis already have a published paper or an implementation, but none of them optimizes a print for the part's load in an everyday slicer. That is the space for GenesisSlicer.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Approach</th>
+<th>What it does</th>
+<th>What remains open</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://research.tudelft.nl/en/publications/a-framework-for-adaptive-width-control-of-dense-contour-parallel-">Arachne</a> (Kuipers et al., CAD 2020)</td>
+<td>Variable-width perimeters; the default generator in <a target="_blank" rel="noopener" href="https://help.prusa3d.com/article/arachne-perimeter-generator_352769?product=mini">PrusaSlicer 2.5+</a></td>
+<td>Width is chosen by geometry, not by load; users report seam and gap-fill problems with a 0.6 mm nozzle</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://www.obico.io/blog/orca-slicer-adaptive-and-variable-layer-height-guide-smoother-3d-prints/">Adaptive layer height</a> (Orca, PrusaSlicer)</td>
+<td>Thinner layers on slopes, thicker ones on flat areas; 27.7% shorter print on a sphere example</td>
+<td>The criterion is surface finish, not strength</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://courant.nyu.edu/gcl/papers/2019-CurviSlicer.pdf">CurviSlicer</a> (Etienne et al., ACM TOG 2019)</td>
+<td>Slightly curved layers on a 3-axis printer; volume error of 57 mm³ versus 149 mm³ for adaptive slicing</td>
+<td>Needs a pointed nozzle, slope limited by collisions, strength not measured</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://guoxinfang.github.io/S3_Slicer">S³-Slicer</a> (Zhang, Fang et al., SIGGRAPH Asia 2022)</td>
+<td>Curved layers for support-free printing, strength and better surfaces</td>
+<td>Needs a multi-axis printer</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://par.nsf.gov/servlets/purl/10281574">Principal stress line infill</a> (Sales, Kwok, Chen, JMP 2021)</td>
+<td>Turns an FEA stress field into paths; 54.6% higher breaking force than Triangle infill at the same mass (cantilever)</td>
+<td>Research prototype, 2D per layer, in no slicer</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9378646">Camera error correction</a> (Brion, Pattinson, Nature Comm. 2022)</td>
+<td>A network trained on about 1.2 million images corrects flow, speed, Z offset and temperature during printing</td>
+<td>Fixes the print in progress, doesn't teach the slicer for the next one</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://pypi.org/project/fullcontrol/">FullControl</a> (Python, GPLv3)</td>
+<td>Paths designed point by point, without a slicer</td>
+<td>Good reference for the output format, not an optimizer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Libraries to reuse:</strong></p>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://angusj.com/clipper2/Docs/Overview.htm">Clipper2</a>: polygon offsetting and boolean operations, free for commercial use too.</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/elalish/manifold">Manifold</a>: reliable mesh boolean operations, Apache-2.0, with Python and Rust bindings.</li>
+<li>libslic3r from <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/PrusaSlicer">PrusaSlicer</a> and <a target="_blank" rel="noopener" href="https://www.linuxlinks.com/orcaslicer-g-code-generator-3d-printers/">OrcaSlicer</a> is AGPLv3, and CuraEngine <a target="_blank" rel="noopener" href="https://community.ultimaker.com/topic/18824-cura-license-update-%E2%80%93-from-agpl-to-lgpl/">stayed AGPL</a>. If their code is built in, GenesisSlicer becomes AGPL too; if they are used only for comparison, the license choice stays open.</li>
+</ul>
+</section><section class="chapter" aria-labelledby="the-first-measurable-goal"><header class="ch-head"><span class="ch-num">03</span><h2 id="the-first-measurable-goal">The first measurable goal</h2></header>
+<p>The first goal is load-aware infill on one 3-axis printer: at the same mass as OrcaSlicer, the part should carry at least 20% more force, with at most 15% longer print time.</p>
+<p>Why this goal:</p>
+<ul>
+<li><strong>The proof already exists.</strong> The principal stress line paper showed 54.6% higher breaking force at the same mass, but only as a research prototype. The job is to turn that into a reliable slicer, not to invent it from scratch.</li>
+<li><strong>It works on an ordinary printer.</strong> Non-planar and multi-axis slicing need a special nozzle or machine; infill needs nothing.</li>
+<li><strong>Measurement is cheap and clear.</strong> Breaking force, mass and time are measured with a testing rig, a scale and a timer, with no subjective scoring.</li>
+<li><strong>Arachne already solved perimeters</strong> by geometry, so a different perimeter algorithm would struggle to show a big difference.</li>
+</ul>
+<p>What the user gives: the model, the material, where the part is supported and where the force acts (in the first version, a choice among a few typical cases). What the slicer does: it computes the stress field (FEA), then adapts infill density and direction to that field, while perimeters and the rest come from proven algorithms.</p>
+<p>The goal is dropped if, after Phase 2, the gain is under 10% on two of three benchmark parts.</p>
+</section><section class="chapter" aria-labelledby="how-we-measure"><header class="ch-head"><span class="ch-num">04</span><h2 id="how-we-measure">How we measure</h2></header>
+<p>Every result compares GenesisSlicer with OrcaSlicer and PrusaSlicer on the same printer, the same spool of filament and the same number of perimeters, with mass matched within ±2%.</p>
+<p><strong>Benchmark parts:</strong></p>
+<ol type="1">
+<li>A cantilever with the same geometry as in the stress line paper, for a direct comparison with the published result.</li>
+<li>A three-point bending beam, sized per ISO 178.</li>
+<li>An L-bracket with two screw holes, as a realistic machine part.</li>
+<li>A hook, for load along a curved path.</li>
+<li>A tensile specimen per ISO 527, only for calibrating the material in the physical model.</li>
+</ol>
+<p><strong>Metrics:</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>How it is measured</th>
+<th>Target versus Orca</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Breaking force (N)</td>
+<td>Testing rig, constant speed of 5 mm/min</td>
+<td>At least +20%</td>
+</tr>
+<tr class="even">
+<td>Specific strength (N/g)</td>
+<td>Breaking force divided by mass</td>
+<td>At least +20%</td>
+</tr>
+<tr class="odd">
+<td>Stiffness (N/mm)</td>
+<td>Slope of the force-displacement curve</td>
+<td>Not worse</td>
+</tr>
+<tr class="even">
+<td>Mass (g)</td>
+<td>Scale accurate to 0.01 g</td>
+<td>Within ±2%</td>
+</tr>
+<tr class="odd">
+<td>Print time (min)</td>
+<td>Real time from the printer, not the slicer's estimate</td>
+<td>At most +15%</td>
+</tr>
+<tr class="even">
+<td>Dimensional accuracy (mm)</td>
+<td>Micrometer, 5 points per part</td>
+<td>Not worse</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Procedure:</strong></p>
+<ol type="1">
+<li>5 pieces for each combination of part and slicer, printed in random order to avoid effects of humidity and nozzle wear.</li>
+<li>Parts rest 48 hours at room temperature before testing.</li>
+<li>For every piece we keep the G-code (with a hash), the settings, mass, time, force-displacement curve and a photo of the fracture.</li>
+<li>A result counts only if the difference is statistically significant (Welch t-test, p &lt; 0.05), and it is shown with a 95% confidence interval.</li>
+</ol>
+<p>This whole loop, from G-code to the results table, must be automated by the end of Phase 1, because every future algorithm will go through it.</p>
+</section><section class="chapter" aria-labelledby="architecture"><header class="ch-head"><span class="ch-num">05</span><h2 id="architecture">Architecture</h2></header>
+<p>The AI layer only proposes parameters and variants, while a deterministic engine computes geometry and paths and alone decides what becomes G-code.</p>
+<figure class="fig"><svg class="diagram" viewBox="0 0 760 692" role="img" aria-label="AI proposes, a deterministic validator decides what reaches the printer" font-size="13"><defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--line-strong)"/></marker></defs><text x="24" y="34" font-size="15" font-weight="600" style="fill:var(--ink)">AI proposes, a deterministic validator decides what reaches the printer</text><rect x="24" y="60" width="712" height="48" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="380" y="88" text-anchor="middle" style="fill:var(--ink)">Input: 3D model, material, printer, load case</text><rect x="24" y="136" width="220" height="352" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25;stroke-dasharray:5 4"/><text x="40" y="158" font-weight="600" style="fill:var(--ink)">AI layer (proposes)</text><rect x="300" y="136" width="436" height="352" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="316" y="158" font-weight="600" style="fill:var(--ink)">Deterministic engine (checks)</text><rect x="40" y="256" width="188" height="136" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="56" y="280" font-weight="600" style="fill:var(--ink)">Optimizer</text><text x="56" y="296" font-size="11.5" style="fill:var(--ink-2)">proposes infill density</text><text x="56" y="312" font-size="11.5" style="fill:var(--ink-2)">and direction, part</text><text x="56" y="328" font-size="11.5" style="fill:var(--ink-2)">orientation, and many</text><text x="56" y="344" font-size="11.5" style="fill:var(--ink-2)">variants at once</text><rect x="40" y="416" width="188" height="56" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="56" y="440" font-weight="600" style="fill:var(--ink)">Learning engine</text><text x="56" y="456" font-size="11.5" style="fill:var(--ink-2)">calibrates from tests</text><rect x="316" y="176" width="404" height="56" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="332" y="200" font-weight="600" style="fill:var(--ink)">Geometry engine</text><text x="332" y="216" font-size="11.5" style="fill:var(--ink-2)">layers, variable-width perimeters, infill regions</text><rect x="316" y="256" width="404" height="56" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="332" y="280" font-weight="600" style="fill:var(--ink)">Physics engine</text><text x="332" y="296" font-size="11.5" style="fill:var(--ink-2)">FEA stress field; predicts strength, time and mass</text><rect x="316" y="336" width="404" height="56" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="332" y="360" font-weight="600" style="fill:var(--ink)">Toolpath engine</text><text x="332" y="376" font-size="11.5" style="fill:var(--ink-2)">infill paths along the stress field, order, flow</text><rect x="316" y="416" width="404" height="56" rx="8" style="fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:2"/><text x="332" y="440" font-weight="600" style="fill:var(--ink)">Validator</text><text x="332" y="456" font-size="11.5" style="fill:var(--ink)">machine limits, flow, collisions; passes or rejects</text><rect x="316" y="520" width="404" height="56" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="332" y="544" font-weight="600" style="fill:var(--ink)">Optimized G-code</text><text x="332" y="560" font-size="11.5" style="fill:var(--ink-2)">with predicted time, mass and strength</text><rect x="316" y="608" width="404" height="56" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="332" y="632" font-weight="600" style="fill:var(--ink)">Print and measure</text><text x="332" y="648" font-size="11.5" style="fill:var(--ink-2)">testing rig, scale, micrometer; later a camera and sensors</text><rect x="40" y="608" width="188" height="56" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="56" y="632" font-weight="600" style="fill:var(--ink)">Results database</text><text x="56" y="648" font-size="11.5" style="fill:var(--ink-2)">G-code, force, mass, time</text><path d="M690 108V176" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M200 108V256" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M518 232V256" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M518 312V336" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M518 392V416" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M316 284H228" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M228 364H316" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M518 472V520" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M518 576V608" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M316 636H228" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M134 608V472" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><path d="M134 416V392" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#arch-arrow)"/><text x="272" y="276" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">stress</text><text x="272" y="356" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">proposal</text><text x="528" y="504" font-size="11.5" style="fill:var(--ink-2)">only if it passes</text></svg><figcaption>Architecture: four engines, a validator and a learning loop</figcaption></figure>
+<p>Every printed and measured variant goes into the results database, from which the learning engine calibrates the physical model, so each round improves the prediction for the next one. In the first version, the optimizer is classic optimization over an FEA model, and machine learning comes in only once the database has enough measured prints.</p>
+</section><section class="chapter" aria-labelledby="project-phases"><header class="ch-head"><span class="ch-num">06</span><h2 id="project-phases">Project phases</h2></header>
+<p>The project runs in six phases, and it moves to the next phase only when the previous gate is met by measurement.</p>
+<figure class="fig"><svg class="diagram" viewBox="0 0 760 636" role="img" aria-label="Every phase has a gate: no measured gain, no next phase" font-size="13"><defs><marker id="road-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--line-strong)"/></marker></defs><text x="24" y="34" font-size="15" font-weight="600" style="fill:var(--ink)">Every phase has a gate: no measured gain, no next phase</text><path d="M247 132V156" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#road-arrow)"/><path d="M247 228V252" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#road-arrow)"/><path d="M247 324V348" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#road-arrow)"/><path d="M247 420V444" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#road-arrow)"/><path d="M247 516V540" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#road-arrow)"/><rect x="24" y="60" width="446" height="72" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="40" y="84" font-weight="600" style="fill:var(--ink)">Phase 0 · Measurement loop</text><text x="40" y="100" font-size="11.5" style="fill:var(--ink-2)">testing rig, 5 benchmark parts, Orca and Prusa baselines</text><text x="40" y="116" font-size="11.5" style="fill:var(--ink-2)">automated pipeline from G-code to results table</text><line x1="470" y1="80" x2="502" y2="80" style="stroke:var(--line-strong);stroke-width:1.25"/><polygon points="502,80 512,70 522,80 512,90" style="fill:var(--line-strong)"/><text x="532" y="84" font-weight="600" style="fill:var(--ink)">Gate 0</text><text x="532" y="100" font-size="11.5" style="fill:var(--ink-2)">same G-code: breaking-force</text><text x="532" y="116" font-size="11.5" style="fill:var(--ink-2)">spread under 10%</text><rect x="24" y="156" width="446" height="72" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="40" y="180" font-weight="600" style="fill:var(--ink)">Phase 1 · Slicer core</text><text x="40" y="196" font-size="11.5" style="fill:var(--ink-2)">layers, perimeters, standard infill, validator, G-code</text><text x="40" y="212" font-size="11.5" style="fill:var(--ink-2)">Rust core with no AGPL code, Python research layer</text><line x1="470" y1="176" x2="502" y2="176" style="stroke:var(--line-strong);stroke-width:1.25"/><polygon points="502,176 512,166 522,176 512,186" style="fill:var(--line-strong)"/><text x="532" y="180" font-weight="600" style="fill:var(--ink)">Gate 1</text><text x="532" y="196" font-size="11.5" style="fill:var(--ink-2)">within ±10% of Orca on force,</text><text x="532" y="212" font-size="11.5" style="fill:var(--ink-2)">mass and time</text><rect x="24" y="252" width="446" height="72" rx="8" style="fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:2"/><text x="40" y="276" font-weight="600" style="fill:var(--ink)">Phase 2 · Load-aware infill (first goal)</text><text x="40" y="292" font-size="11.5" style="fill:var(--ink)">FEA stress field; infill paths and density follow the stress</text><text x="40" y="308" font-size="11.5" style="fill:var(--ink)">agents test variants in parallel in simulation</text><line x1="470" y1="272" x2="502" y2="272" style="stroke:var(--line-strong);stroke-width:1.25"/><polygon points="502,272 512,262 522,272 512,282" style="fill:var(--line-strong)"/><text x="532" y="276" font-weight="600" style="fill:var(--ink)">Gate 2</text><text x="532" y="292" font-size="11.5" style="fill:var(--ink-2)">+20% force at equal mass,</text><text x="532" y="308" font-size="11.5" style="fill:var(--ink-2)">at most +15% print time</text><rect x="24" y="348" width="446" height="72" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="40" y="372" font-weight="600" style="fill:var(--ink)">Phase 3 · Expansion</text><text x="40" y="388" font-size="11.5" style="fill:var(--ink-2)">part orientation, stress-aware perimeters</text><text x="40" y="404" font-size="11.5" style="fill:var(--ink-2)">a second printer, PETG next to PLA</text><line x1="470" y1="368" x2="502" y2="368" style="stroke:var(--line-strong);stroke-width:1.25"/><polygon points="502,368 512,358 522,368 512,378" style="fill:var(--line-strong)"/><text x="532" y="372" font-weight="600" style="fill:var(--ink)">Gate 3</text><text x="532" y="388" font-size="11.5" style="fill:var(--ink-2)">the gain holds on 2 printers</text><text x="532" y="404" font-size="11.5" style="fill:var(--ink-2)">and 2 materials</text><rect x="24" y="444" width="446" height="72" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="40" y="468" font-weight="600" style="fill:var(--ink)">Phase 4 · Learning from prints</text><text x="40" y="484" font-size="11.5" style="fill:var(--ink-2)">camera, accelerometer, results database for every print</text><text x="40" y="500" font-size="11.5" style="fill:var(--ink-2)">the learning engine calibrates per printer and filament</text><line x1="470" y1="464" x2="502" y2="464" style="stroke:var(--line-strong);stroke-width:1.25"/><polygon points="502,464 512,454 522,464 512,474" style="fill:var(--line-strong)"/><text x="532" y="468" font-weight="600" style="fill:var(--ink)">Gate 4</text><text x="532" y="484" font-size="11.5" style="fill:var(--ink-2)">predicted breaking force</text><text x="532" y="500" font-size="11.5" style="fill:var(--ink-2)">within ±10% of measured</text><rect x="24" y="540" width="446" height="72" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="40" y="564" font-weight="600" style="fill:var(--ink)">Phase 5 · New directions</text><text x="40" y="580" font-size="11.5" style="fill:var(--ink-2)">continuous toolpaths, slightly curved layers</text><text x="40" y="596" font-size="11.5" style="fill:var(--ink-2)">a user interface, opening the project to others</text></svg><figcaption>Project phases: six phases, five gates</figcaption></figure>
+<p>Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result can be trusted. A rough estimate for one person with AI agents is about 6 to 9 months to Gate 2, but it depends most on how fast physical tests go, so the estimate gets corrected after Phase 0.</p>
+</section><section class="chapter" aria-labelledby="team"><header class="ch-head"><span class="ch-num">07</span><h2 id="team">Team</h2></header>
+<ul>
+<li><strong>Wes, founder (US):</strong> owns the project and the campaign, and makes the decision at each gate.</li>
+<li><strong>Vasilije Mehandzic, project lead (CEO)*:</strong> runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. Budget: $5,000 for the whole project.</li>
+<li><strong>AI agents:</strong> write code and test variants in simulation, as described under Where AI agents work.</li>
+</ul>
+<p>* The project lead may change.</p>
+<p>If the project runs 12 to 18 months, $5,000 comes to about $280 to $420 a month, so this is a part-time role or an honorarium, not a full salary. Paying $1,000 at each of Gates 0 to 4 ties the money to measured results. A contract with someone in another country has tax and legal effects on both sides, so check them before signing. A lead in Serbia may also make it easier to use a testing rig at a local university.</p>
+</section><section class="chapter" aria-labelledby="financial-plan"><header class="ch-head"><span class="ch-num">08</span><h2 id="financial-plan">Financial plan</h2></header>
+<p>The whole project, Phases 0 to 5, costs roughly $6,500 to $14,000 without the expert lead, or $11,500 to $18,700 with the lead's $5,000. Reaching Gate 2, the first real test of the thesis, costs about $1,400 to $4,800 without the lead and $4,400 to $7,800 with them. Early on, tokens and measuring equipment cost the most; from Phase 3, filament and shipping for testers become the biggest item.</p>
+<p>All figures are rough estimates in US dollars, at US prices in December 2026. The low end is the frugal version: a printer we already own, a university testing rig and a cheaper model for routine tasks. The high end is the full version: everything is bought, the strongest model does all the work, and part of the work gets redone.</p>
+<p><strong>Assumptions:</strong></p>
+<ul>
+<li><strong>Tokens:</strong> one agent session uses about 3 million tokens, mostly cache reads, which is about $1.50 on Sonnet 5.5 and about $3 on Opus 5.5 at API prices. We count $2 to $6 per session, because some work gets redone. Sessions per phase: 40, 200, 250, 150, 150, 150. The low end is below the first estimate because Sonnet handles routine tasks.</li>
+<li><strong>Filament:</strong> PLA costs about $18 to $25 per kg; we count $20 to $25 because PETG comes in from Phase 3. One benchmark part is 10 to 25 g, plus about 30% for calibration and failed prints; Phase 2 is about 640 parts.</li>
+<li><strong>Testers, from Phase 3:</strong> each round, a tester gets 2 spools (one for the tests, one as a thank-you), about $40 to $50, plus shipping of the spools and prepaid return shipping for the parts, about $20 to $30. That is $60 to $80 per tester per round in the US; shipping to other countries costs more.</li>
+<li><strong>Expert lead:</strong> $5,000 for the whole project, paid as $1,000 at each of Gates 0 to 4.</li>
+<li><strong>Equipment:</strong> prices are approximate and should be checked before buying.</li>
+</ul>
+<table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Tokens</th>
+<th>Filament</th>
+<th>Shipping</th>
+<th>Equipment</th>
+<th>Lead</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0 · Measurement loop</td>
+<td>80–240</td>
+<td>40–50</td>
+<td>0</td>
+<td>110–1,420</td>
+<td>1,000</td>
+<td>1,230–2,710</td>
+</tr>
+<tr class="even">
+<td>1 · Slicer core</td>
+<td>400–1,200</td>
+<td>80–100</td>
+<td>0</td>
+<td>0</td>
+<td>1,000</td>
+<td>1,480–2,300</td>
+</tr>
+<tr class="odd">
+<td>2 · Load-aware infill</td>
+<td>500–1,500</td>
+<td>200–300</td>
+<td>0</td>
+<td>0</td>
+<td>1,000</td>
+<td>1,700–2,800</td>
+</tr>
+<tr class="even">
+<td>3 · Expansion, 10 testers</td>
+<td>300–900</td>
+<td>700–875</td>
+<td>200–300</td>
+<td>300–600</td>
+<td>1,000</td>
+<td>2,500–3,675</td>
+</tr>
+<tr class="odd">
+<td>4 · Learning from prints, 20 testers</td>
+<td>300–900</td>
+<td>1,100–1,375</td>
+<td>400–600</td>
+<td>40–530</td>
+<td>1,000</td>
+<td>2,840–4,405</td>
+</tr>
+<tr class="even">
+<td>5 · New directions, 20 testers</td>
+<td>300–900</td>
+<td>1,000–1,250</td>
+<td>400–600</td>
+<td>0–100</td>
+<td>0</td>
+<td>1,700–2,850</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>1,880–5,640</strong></td>
+<td><strong>3,120–3,950</strong></td>
+<td><strong>1,000–1,500</strong></td>
+<td><strong>450–2,650</strong></td>
+<td><strong>5,000</strong></td>
+<td><strong>11,450–18,740</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Amounts are in US dollars; without the lead, the total is $6,450 to $13,740. Equipment by phase:</p>
+<ul>
+<li><strong>Phase 0:</strong> a printer with Klipper, 0–600 (0 if one is already on hand); a testing rig, 0–600 (0 at a university, about 300 to build one modeled on TestrBot); a scale, micrometer and calipers, 60–120; a filament dryer and humidity meter, 50–100.</li>
+<li><strong>Phase 3:</strong> a second printer, 300–600.</li>
+<li><strong>Phase 4:</strong> a camera, 30–100; an accelerometer, 10–30; a thermal camera, 0–400 (optional).</li>
+<li><strong>Phase 5:</strong> hosting for the site and results, 0–100.</li>
+</ul>
+<h3 id="how-to-start-slowly">How to start slowly</h3>
+<p>Phase 0 can be split into three small steps, so money is spent only once the previous step works:</p>
+<ol type="1">
+<li><strong>Software only, about $50–150:</strong> agents set up the repository, automatic slicing with OrcaSlicer and PrusaSlicer, and the results database, with no equipment to buy.</li>
+<li><strong>First prints, about $100–200:</strong> a scale, calipers and 2 kg of PLA; the benchmark parts get printed, and mass and time are compared.</li>
+<li><strong>Testing rig, $0–600:</strong> an arrangement with a university or a self-built rig; only then is breaking force measured and Gate 0 checked.</li>
+</ol>
+<p>After that, Phases 1 and 2 take about 6 to 9 months and cost about $150 to $500 a month, mostly in tokens, plus the lead's payments at each gate. Testers come in only in Phase 3, when there is a result worth checking on other printers, so the call for testers can start after Gate 2.</p>
+<h3 id="donations-in-tokens">Donations in tokens</h3>
+<p>We found no way for someone to give tokens or API credit to another person's account, so donations come as money, and the money buys API credit. Two programs give free credit, but neither fits right now:</p>
+<ul>
+<li><strong>AI for Science:</strong> up to $20,000 in API credit over 6 months, but for researchers at universities and nonprofit institutes, with a focus on biology. It could only work through a partnership with a university, with no guarantee.</li>
+<li><strong>Startup program:</strong> credits and discounts worth up to $45,000 for early-stage companies, but the current cohort is full and applications are closed.</li>
+</ul>
+<p>In-kind donations are more realistic: it's worth asking filament and printer makers to sponsor the project with spools or equipment, and asking a university to lend a testing rig. That would cut costs most from Phase 3 on, where filament and shipping are the biggest item.</p>
+<h3 id="can-it-start-today-and-where">Can it start today, and where</h3>
+<p>Because the founder lives in the US, the big platforms are open to this project. Preparation can start today: the site and a public GitHub repository. Money starts arriving only after the platform checks the account, which takes from a few days to a few weeks. Checked on December 12, 2026.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Platform</th>
+<th>Good for</th>
+<th>Before launch</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://support.gofundme.com/hc/articles/360001972748">GoFundMe</a></td>
+<td>One-time donations; built mainly for personal causes, but a research project can run there</td>
+<td>Organizer in one of 20 supported countries, the US included</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://help.kickstarter.com/en-us/articles/16236411-how-long-does-it-take-to-build-and-launch-a-project">Kickstarter</a></td>
+<td>Hardware and software projects with rewards; all-or-nothing funding</td>
+<td>Kickstarter's Trust &amp; Safety team approves the project before launch</td>
+</tr>
+<tr class="odd">
+<td><a target="_blank" rel="noopener" href="https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account">GitHub Sponsors</a></td>
+<td>Monthly or one-time support for open-source work</td>
+<td>Two-factor sign-in, a Stripe account and a tax form; GitHub reviews the application in a few days</td>
+</tr>
+<tr class="even">
+<td><a target="_blank" rel="noopener" href="https://opencollective.com/opensource/updates/updating-open-source-collectives-eligability-criteria">Open Source Collective</a></td>
+<td>A public budget and expenses, donations from anyone</td>
+<td>Application review; the project must live under a GitHub organization, not a personal repository</td>
+</tr>
+</tbody>
+</table>
+<p>Suggested slow start:</p>
+<ol type="1">
+<li><strong>Today:</strong> a GitHub organization with a public repository, and the site published with this plan and budget.</li>
+<li><strong>This week:</strong> apply to GitHub Sponsors, and open a GoFundMe or send a Kickstarter campaign for review.</li>
+<li><strong>First fundraising goal:</strong> about $2,000, enough for Phase 0 and the lead's first payment; a bigger goal of about $3,200 to $5,100 for Phases 1 and 2 only after Gate 0.</li>
+</ol>
+<p>Opening accounts, tax forms and applications are done by the founder.</p>
+</section><section class="chapter" aria-labelledby="protecting-the-idea"><header class="ch-head"><span class="ch-num">09</span><h2 id="protecting-the-idea">Protecting the idea</h2></header>
+<p>Publishing this plan protects the idea against other people's patents, but not against copying.</p>
+<ul>
+<li><strong>Copyright</strong> covers the text, the diagrams and, later, the code, but not the idea. Anyone may build a similar slicer.</li>
+<li><strong>Prior art:</strong> once the plan is published with a date, it counts as prior art, so no one else can patent what it describes. A dated commit in a public repository is a simple record of that.</li>
+<li><strong>Our own patent is possible*:</strong> in the US, an inventor has one year after their own public disclosure to file. Europe has no such grace period, so publishing first rules out a European patent.</li>
+<li><strong>What is already public:</strong> stress-line infill itself was published in 2021, so on its own it most likely can't be patented. Only new, specific techniques that the project develops could be.</li>
+<li><strong>A patent to check:</strong> IBM's US 12623410, granted in May 2026, covers changing infill at stress points in regions that an ML model predicts people will hold. GenesisSlicer doesn't use that step, but a patent attorney should review it before launch.</li>
+</ul>
+<p>* A possibility, not a promise. A filing needs a patent attorney and money that isn't in this budget, and a patent can conflict with an open license. The decision comes after Gate 2, once it's clear whether the project has produced anything new.</p>
+</section><section class="chapter" aria-labelledby="open-by-default-funders-see-everything-and-help-steer"><header class="ch-head"><span class="ch-num">10</span><h2 id="open-by-default-funders-see-everything-and-help-steer">Open by default: funders see everything and help steer</h2></header>
+<p>Once Phase 0 works, the whole project runs in public through the site, and funders can follow every step and help choose what comes next.</p>
+<ul>
+<li><strong>Every result public:</strong> the code, every test print with its G-code hash, force-displacement curve and fracture photo go to the public results table on the site, failed results included.</li>
+<li><strong>Every dollar public:</strong> donations and expenses run through a platform with a public ledger, such as Open Collective, so anyone can see where the money went.</li>
+<li><strong>Funders vote on direction:</strong> before each gate, funders get a short report and vote on the next choice, such as which variant gets printed or which material comes next. Whether a gate is passed is decided by measurement, not by vote.</li>
+<li><strong>What Claude runs:</strong> AI agents write the code, run the simulations, update the site after every round, draft gate reports and voting proposals, and keep the public log.</li>
+<li><strong>What stays with people:</strong> money, contracts, accounts, legal and patent decisions, and confirming physical test results stay with Wes and the project lead. Claude can't hold funds or sign anything.</li>
+<li><strong>Steering versus owning:</strong> a vote that guides the work fits a donation campaign. If funders are meant to own a share of the project or its profits, that becomes an investment under US securities rules (<a target="_blank" rel="noopener" href="https://www.sec.gov/resources-small-businesses/regulation-crowdfunding-guidance-issuers">Regulation Crowdfunding</a>) and needs a lawyer.</li>
+</ul>
+<h3 id="the-first-30-days-in-public">The first 30 days, in public</h3>
+<p>So funders see action from day one, these are the targets for the first month:</p>
+<ol type="1">
+<li><strong>Day 1:</strong> the public repository goes live with this plan as its first dated commit, and the site gets a progress page.</li>
+<li><strong>Week 1:</strong> the five benchmark parts are sliced in OrcaSlicer and PrusaSlicer, and the predicted mass and print time are posted.</li>
+<li><strong>Week 2:</strong> first prints, weighed and timed, with photos, as the first rows of the public results table.</li>
+<li><strong>Weeks 3 and 4:</strong> a testing rig is built or a university lab arranged, the first breaking-force numbers are posted, and funders get the first update and vote.</li>
+</ol>
+</section><section class="chapter" aria-labelledby="tech-stack"><header class="ch-head"><span class="ch-num">11</span><h2 id="tech-stack">Tech stack</h2></header>
+<p>The proposal is a Rust core, with research and the AI layer in Python, joined by a thin binding layer.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Option A</th>
+<th>Option B</th>
+<th>Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Core: geometry, toolpaths, validator</td>
+<td>Rust, with the Rust ports of Clipper2 and Manifold</td>
+<td>C++, with the original Clipper2 and Manifold</td>
+<td>Rust: the compiler catches more errors in code that agents write, and both key libraries exist for it</td>
+</tr>
+<tr class="even">
+<td>Research and learning</td>
+<td>Python (NumPy, PyTorch)</td>
+<td>Julia</td>
+<td>Python, because the FEA and ML tools are there</td>
+</tr>
+<tr class="odd">
+<td>FEA for the stress field</td>
+<td>A Python FEA library (e.g. FEniCSx or scikit-fem)</td>
+<td>An external solver (e.g. CalculiX)</td>
+<td>Start with a Python library; check licenses before choosing</td>
+</tr>
+<tr class="even">
+<td>Input and output</td>
+<td>3MF and STL in, G-code out</td>
+<td></td>
+<td>The same, with load-case metadata in 3MF</td>
+</tr>
+<tr class="odd">
+<td>Printer firmware</td>
+<td>Klipper</td>
+<td>Marlin or Prusa firmware</td>
+<td>Klipper, because it gives the most data and control</td>
+</tr>
+<tr class="even">
+<td>Results database</td>
+<td>SQLite to start</td>
+<td>PostgreSQL once there are more printers</td>
+<td>SQLite, then switch when needed</td>
+</tr>
+<tr class="odd">
+<td>User interface</td>
+<td>Command line and a web G-code viewer</td>
+<td>A full desktop GUI</td>
+<td>No GUI until Phase 4</td>
+</tr>
+</tbody>
+</table>
+<p>License decision: the core is written without code from AGPL slicers, and PrusaSlicer, OrcaSlicer and CuraEngine serve only as reference and for comparison.</p>
+</section><section class="chapter" aria-labelledby="hardware-and-measuring-equipment"><header class="ch-head"><span class="ch-num">12</span><h2 id="hardware-and-measuring-equipment">Hardware and measuring equipment</h2></header>
+<p>For the first goal, one open printer and a testing rig are enough; the camera and sensors are needed only in Phase 4.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Equipment</th>
+<th>Purpose</th>
+<th>From phase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3-axis printer with Klipper firmware, 0.4 mm nozzle</td>
+<td>All test prints; open firmware gives access to data</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>A second unit of the same printer</td>
+<td>Checks that the result isn't tied to one machine, and doubles print capacity</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>Testing rig with a load cell up to about 5 kN and displacement measurement</td>
+<td>Breaking force and stiffness; can be built, or a university lab can be used</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Scale (0.01 g), micrometer, digital calipers</td>
+<td>Mass and dimensions</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Filament dryer and humidity meter</td>
+<td>The same conditions for all prints</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Camera above the bed</td>
+<td>A shot of every layer for learning print quality</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Accelerometer on the toolhead</td>
+<td>Vibration; Klipper already supports it for tuning</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>Thermal camera</td>
+<td>Cooling and layer temperature, for the physical model</td>
+<td>4, optional</td>
+</tr>
+</tbody>
+</table>
+<p>Everything uses one material (PLA from one maker) until the first goal is proven, then PETG and others are added.</p>
+</section><section class="chapter" aria-labelledby="where-ai-agents-work"><header class="ch-head"><span class="ch-num">13</span><h2 id="where-ai-agents-work">Where AI agents work</h2></header>
+<p>Agents work as a research team in simulation, while people and physical prints decide what is really better. Physical printing is the bottleneck, so the agents' main job is to reject weak ideas in simulation before they use up filament.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>What the agent does</th>
+<th>What stays with a person</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Algorithm researcher</td>
+<td>Each agent implements one variant in its own branch (e.g. paths along stress lines, density by von Mises stress, oriented gyroid)</td>
+<td>Choosing which directions to explore</td>
+</tr>
+<tr class="even">
+<td>Simulation judge</td>
+<td>Slices all variants, scores them with the FEA model and ranks them</td>
+<td>Deciding which 2 or 3 variants get printed</td>
+</tr>
+<tr class="odd">
+<td>Code reviewer</td>
+<td>Writes tests and checks that the validator lets through only allowed paths</td>
+<td>Approving every change to the validator</td>
+</tr>
+<tr class="even">
+<td>Results analyst</td>
+<td>Reads force-displacement curves and fracture photos, compares prediction with measurement, proposes the next round</td>
+<td>Setting up, testing and confirming results</td>
+</tr>
+<tr class="odd">
+<td>Report writer</td>
+<td>Makes a table and a short conclusion after each round</td>
+<td>The decision at each phase gate</td>
+</tr>
+</tbody>
+</table>
+<p>Two rules for agents: none may declare an improvement without a physical measurement, and none changes the validator without human review.</p>
+</section><section class="chapter" aria-labelledby="main-risks"><header class="ch-head"><span class="ch-num">14</span><h2 id="main-risks">Main risks</h2></header>
+<p>The biggest risk isn't technical but scope: a project chasing five directions at once proves none of them. That's why each phase has one goal and one gate.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Risk</th>
+<th>Why it matters</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Scope grows faster than proof</td>
+<td>Five research directions without measurement give only a demo</td>
+<td>One goal per phase, a criterion for dropping it</td>
+</tr>
+<tr class="even">
+<td>The user doesn't know the part's load</td>
+<td>No load case means no stress field</td>
+<td>A few typical cases at first, later suggestions from geometry (screw holes, supports)</td>
+</tr>
+<tr class="odd">
+<td>Fracture runs between layers, not through infill</td>
+<td>With force along Z, infill helps little</td>
+<td>Measure orientation too; part orientation is a candidate for Phase 3</td>
+</tr>
+<tr class="even">
+<td>The gain holds only for lab parts</td>
+<td>A cantilever isn't a real part</td>
+<td>L-bracket and hook in the benchmark from day one</td>
+</tr>
+<tr class="odd">
+<td>Longer prints because of curved paths</td>
+<td>Users won't accept +50% time</td>
+<td>An upper limit of +15%, path-order optimization</td>
+</tr>
+<tr class="even">
+<td>Physical prints are slow</td>
+<td>One round of tests takes days</td>
+<td>Filtering in simulation, a second printer, an automated pipeline</td>
+</tr>
+<tr class="odd">
+<td>AI generates unsafe G-code</td>
+<td>Collisions, overheating, printer damage</td>
+<td>A deterministic validator and a simulation before every print</td>
+</tr>
+<tr class="even">
+<td>AGPL license</td>
+<td>Copied code forces its license on the whole project</td>
+<td>A core without AGPL code; other slicers only for comparison</td>
+</tr>
+<tr class="odd">
+<td>Paying the lead, or a change of lead</td>
+<td>A new lead may be hard to find, and a contract across countries has tax and legal effects</td>
+<td>Payment tied to gates; check the contract before signing</td>
+</tr>
+<tr class="even">
+<td>Existing patents</td>
+<td>IBM's US 12623410 covers related stress-based infill changes</td>
+<td>Patent attorney review before launch; no ML step that predicts where people hold a part</td>
+</tr>
+</tbody>
+</table>
+</section><section class="chapter" aria-labelledby="sources"><header class="ch-head"><span class="ch-num">15</span><h2 id="sources">Sources</h2></header>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://research.tudelft.nl/en/publications/a-framework-for-adaptive-width-control-of-dense-contour-parallel-">A Framework for Adaptive Width Control of Dense Contour-Parallel Toolpaths in FDM</a>, Kuipers et al., CAD 2020</li>
+<li><a target="_blank" rel="noopener" href="https://help.prusa3d.com/article/arachne-perimeter-generator_352769?product=mini">Arachne perimeter generator</a>, Prusa Knowledge Base</li>
+<li><a target="_blank" rel="noopener" href="https://www.obico.io/blog/orca-slicer-adaptive-and-variable-layer-height-guide-smoother-3d-prints/">Orca Slicer: adaptive and variable layer height</a>, Obico</li>
+<li><a target="_blank" rel="noopener" href="https://courant.nyu.edu/gcl/papers/2019-CurviSlicer.pdf">CurviSlicer: Slightly curved slicing for 3-axis printers</a>, Etienne et al., ACM TOG 2019</li>
+<li><a target="_blank" rel="noopener" href="https://guoxinfang.github.io/S3_Slicer">S³-Slicer</a>, Zhang, Fang et al., SIGGRAPH Asia 2022</li>
+<li><a target="_blank" rel="noopener" href="https://par.nsf.gov/servlets/purl/10281574">Function-aware slicing using principal stress line for toolpath planning</a>, Sales, Kwok, Chen, Journal of Manufacturing Processes 2021</li>
+<li><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9378646">Generalisable 3D printing error detection and correction via multi-head neural networks</a>, Brion, Pattinson, Nature Communications 2022</li>
+<li><a target="_blank" rel="noopener" href="https://pypi.org/project/fullcontrol/">FullControl</a>, PyPI</li>
+<li><a target="_blank" rel="noopener" href="https://angusj.com/clipper2/Docs/Overview.htm">Clipper2</a>, documentation</li>
+<li><a target="_blank" rel="noopener" href="https://github.com/elalish/manifold">Manifold</a>, GitHub</li>
+<li><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/PrusaSlicer">PrusaSlicer</a>, Wikipedia</li>
+<li><a target="_blank" rel="noopener" href="https://www.linuxlinks.com/orcaslicer-g-code-generator-3d-printers/">OrcaSlicer</a>, LinuxLinks</li>
+<li><a target="_blank" rel="noopener" href="https://community.ultimaker.com/topic/18824-cura-license-update-%E2%80%93-from-agpl-to-lgpl/">Cura license update: from AGPL to LGPL</a>, UltiMaker Community</li>
+<li><a target="_blank" rel="noopener" href="https://www.snapmaker.com/blog/how-much-is-filament-for-a-3d-printer/">How Much Is Filament for a 3D Printer? (2026 Pricing &amp; Waste Guide)</a>, Snapmaker</li>
+<li><a target="_blank" rel="noopener" href="https://instructables.com/TestrBot-The-300-Universal-Test-Machine">TestrBot: the $300 Universal Test Machine</a>, Instructables</li>
+<li><a target="_blank" rel="noopener" href="https://www.ship.com/post/usps-ground-advantage-vs-priority-mail-2026">USPS Ground Advantage vs Priority Mail 2026</a>, Ship.com</li>
+<li><a target="_blank" rel="noopener" href="https://support.claude.com/en/articles/11199177-anthropics-ai-for-science-program">Anthropic's AI for Science Program</a>, Claude Help Center</li>
+<li><a target="_blank" rel="noopener" href="https://claude.com/programs/startups">Claude Startups</a>, Anthropic</li>
+<li><a target="_blank" rel="noopener" href="https://support.gofundme.com/hc/articles/360001972748">Who can start a fundraiser</a>, GoFundMe</li>
+<li><a target="_blank" rel="noopener" href="https://help.kickstarter.com/en-us/articles/16236411-how-long-does-it-take-to-build-and-launch-a-project">How long does it take to build and launch a project</a>, Kickstarter</li>
+<li><a target="_blank" rel="noopener" href="https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors">About GitHub Sponsors</a> and <a target="_blank" rel="noopener" href="https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account">Setting up GitHub Sponsors</a>, GitHub Docs</li>
+<li><a target="_blank" rel="noopener" href="https://opencollective.com/opensource/updates/updating-open-source-collectives-eligability-criteria">Updating Open Source Collective's Eligibility Criteria</a>, Open Collective</li>
+<li><a target="_blank" rel="noopener" href="https://www.uspto.gov/web/offices/pac/mpep/s2153.html">MPEP 2153: Prior art exceptions under AIA 35 U.S.C. 102(b)(1)</a>, USPTO</li>
+<li><a target="_blank" rel="noopener" href="https://www.epo.org/en/legal/guide-epc/2023/ga_c3_3_1.html">Guide for applicants: novelty and non-prejudicial disclosures</a>, European Patent Office</li>
+<li><a target="_blank" rel="noopener" href="https://www.goveda.com/patent/US-12623410-B2">US 12623410 B2: Dynamic print infill adjustment for determined stress points</a>, IBM</li>
+<li><a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Defensive_publication">Defensive publication</a>, Wikipedia</li>
+<li><a target="_blank" rel="noopener" href="https://www.sec.gov/resources-small-businesses/regulation-crowdfunding-guidance-issuers">Regulation Crowdfunding: Guidance for Issuers</a>, SEC</li>
+</ul>
+</section>
+<footer class="doc-foot">GenesisSlicer project plan · Vasilije Mehandzic · December 2026. Figures are rough estimates and will be corrected after Phase 0. The patent notes are not legal advice.</footer>
+</main>
+</div>
+</body>
+</html>
