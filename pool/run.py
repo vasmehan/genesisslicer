@@ -11,6 +11,24 @@ Results go to pool/results/<job id>.json. Send them as a pull request.
 Free: everything runs on your own computer, no account or API key needed.
 """
 import argparse, json, random, sys, pathlib
+
+if sys.version_info < (3, 10):
+    sys.exit(f"GenesisSlicer needs Python 3.10 or newer. This is Python {sys.version.split()[0]}.\n"
+             "Get a newer one at https://www.python.org/downloads/ and run this again.")
+
+_missing = []
+for _mod, _pkg in (("numpy", "numpy"), ("scipy", "scipy"), ("skfem", "scikit-fem"),
+                   ("shapely", "shapely"), ("matplotlib", "matplotlib")):
+    try:
+        __import__(_mod)
+    except ImportError:
+        _missing.append(_pkg)
+if _missing:
+    sys.exit("A few packages are missing: " + ", ".join(_missing) + ".\n"
+             "Install them once, from this folder:\n"
+             "    python -m pip install -r pool/requirements.txt\n"
+             "then run this again.")
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from pooljob import POOL, load_jobs, run_job, record, announce
 

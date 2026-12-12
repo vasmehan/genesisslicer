@@ -1,8 +1,11 @@
+# Python 3.10 or newer. The compute pool runs on any of them, including 3.14.
 numpy>=2.0
 scipy>=1.13
 scikit-fem>=12.0
-triangle>=20250106
 shapely>=2.0
+matplotlib>=3.8
+# Only needed to make new meshes and STL files (scripts/build_meshes.py, scripts/run_all.py).
+# triangle has no packages for Python 3.14 yet, so it is skipped there; the ready-made meshes are used instead.
+triangle>=20250106; python_version < "3.14"
 trimesh>=4.0
 mapbox_earcut>=1.0
-matplotlib>=3.8

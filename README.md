@@ -38,9 +38,11 @@ On average the stress-line infill puts about 21 percentage points more of its le
 Anyone can run simulation jobs at home, for free, with one command, and appear on the results page with a thank-you. No account, API key or payment is needed.
 
 ```
-pip install -r requirements.txt
+python -m pip install -r pool/requirements.txt
 python pool/run.py --name YOUR_GITHUB_NAME --count 3
 ```
+
+Any Python from 3.10 up works, including 3.14.
 
 Batch **sweep1** (5 parts × 5 infill densities, 10% to 40%) was run once as a test: 25 of 25 jobs, 187 seconds of CPU time, 0 AI tokens, $0. Every result reproduced when run again. Two jobs ended up with unequal plastic and do not count until they are fixed.
 
@@ -62,10 +64,10 @@ Batch **sweep1** (5 parts × 5 infill densities, 10% to 40%) was run once as a t
 
 ## Run it yourself
 
-Python 3.10 or newer:
+Python 3.10 or newer. On Python 3.14 the mesher `triangle` is not available yet, so the ready-made meshes in `genesis/meshes/` are used; to change a part and make new meshes you need Python 3.10 to 3.13 (`python scripts/build_meshes.py`).
 
 ```
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python scripts/run_all.py
 ```
 

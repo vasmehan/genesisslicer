@@ -5,10 +5,11 @@ Run simulation jobs on your own computer and help the project move faster. It is
 ## Run jobs in three steps
 
 1. Get the code: click **Code → Download ZIP** on the repository page and unzip it, or run `git clone https://github.com/vasmehan/genesisslicer`.
-2. In that folder, install once (Python 3.10 or newer):
+2. In that folder, install once. Any Python from 3.10 up works, including 3.14:
    ```
-   pip install -r requirements.txt
+   python -m pip install -r pool/requirements.txt
    ```
+   On Windows, if `python` is not found, use `py` instead.
 3. Run jobs:
    ```
    python pool/run.py --name YOUR_GITHUB_NAME --count 3
@@ -46,6 +47,12 @@ python pool/run.py --name YOUR_GITHUB_NAME --count 3 --announce
 - A GitHub check runs every job in your pull request again (`pool/validate.py`). The settings must be unchanged, the file's hash must match, and every number must come out the same within a small tolerance.
 - Only pull requests that pass are merged. Then your results appear on the [results page](https://vasmehan.github.io/genesisslicer/results/#pool), with your name in the list of contributors.
 - Two people running the same job is fine: it is an extra check.
+
+## If something goes wrong
+
+- **"Could not find a version that satisfies the requirement triangle"**: you used the main `requirements.txt` with an older copy of the code. Download the code again and use `pool/requirements.txt`. The pool doesn't need `triangle`: the meshes of the test parts come ready-made in `genesis/meshes/`, so every computer uses exactly the same mesh.
+- **"A few packages are missing"**: run the install line from step 2 in the same folder, with the same `python` you use to run the pool.
+- Anything else: open an issue and paste what the terminal shows.
 
 ## The current batch
 

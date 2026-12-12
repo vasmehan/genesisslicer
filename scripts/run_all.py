@@ -118,7 +118,7 @@ def plot_infill(part, sim, lines, color, path):
 
 def analyze(part, max_area=0.8, spacing=GRID_SPACING):
     """Stress field, both infills and the comparison numbers for one part."""
-    v, tri = triangulate(part.profile, max_area)
+    v, tri = triangulate(part.profile, max_area, key=part.key)
     sim = simulate(part, v, tri)
     field = StressField(sim)
     reg = infill_region(part.profile, 2, LINE_W)
