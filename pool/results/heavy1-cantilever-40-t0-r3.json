@@ -1,0 +1,42 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "heavy1-cantilever-40-t0-r3",
+    "batch": "heavy1",
+    "part": "cantilever",
+    "infill_pct": 40,
+    "load_angle_deg": 0,
+    "walls": 2,
+    "grid_spacing_mm": 2.25,
+    "max_triangle_area_mm2": 0.3,
+    "refine": 3,
+    "engine": 2,
+    "shift": 0.0,
+    "elements": 541760,
+    "ram_gb": 5
+  },
+  "metrics": {
+    "elements": 541760,
+    "peak_stress_mpa": 15.7,
+    "grid_length_mm": 1264.8,
+    "stress_length_mm": 1278.6,
+    "length_diff_pct": 1.1,
+    "stress_line_spacing_mm": 2.25,
+    "grid_alignment_pct": 51.6,
+    "stress_alignment_pct": 67.3,
+    "gain_pts": 15.7
+  },
+  "contributor": "vasmehan",
+  "seconds": 71.4,
+  "code_version": "f449e44",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-12T22:01:18Z",
+  "sha256": "a524a5a25fe0e585cd9ebd94653f40c846134849cbd524f076ec69974b1fe6d7"
+}
