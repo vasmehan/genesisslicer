@@ -14,7 +14,7 @@
     ".gx-card{background:#111827;color:#e5e7eb;border-radius:14px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.18);position:relative;overflow:hidden}" +
     ".gx-card.new{animation:gxin .7s cubic-bezier(.2,.8,.2,1) both}.gx-card.new:after{content:'new';position:absolute;top:10px;right:10px;background:#f8913f;color:#111827;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}" +
     "@keyframes gxin{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}" +
-    ".gx-pic{height:112px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}.gx-pic img{max-width:100%;max-height:112px}" +
+    ".gx-pic{height:140px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}.gx-pic img{max-width:100%;max-height:140px}" +
     ".gx-pic .none{font-size:12px;opacity:.6}.gx-labels{display:flex;justify-content:space-between;font-size:11px;opacity:.6;margin:-4px 4px 6px}" +
     ".gx-gain{font-size:34px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,#f8913f,#fbc12e);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}" +
     ".gx-gain small{font-size:13px;font-weight:600;color:#cbd5e1;-webkit-text-fill-color:#cbd5e1;margin-left:4px}" +
@@ -56,7 +56,7 @@
         nCards = +(box.dataset.cards || 12), shown = 120, seenKey = "gs-gallery-seen", first = true, last = null;
     box.className += " gx";
     box.innerHTML = '<div class="gx-top"><div class="gx-ring"></div><div class="gx-stats"></div></div>' +
-      '<div class="gx-cards"></div><p class="gx-legend">Each card: the usual grid on the left, stress lines on the right, same plastic. Line color: how hard that spot is loaded, low <i></i> high. Simulation only.</p>' +
+      '<div class="gx-cards"></div><p class="gx-legend">Each card: the usual grid and the stress lines, same amount of plastic. Line color: how hard that spot is loaded, low <i></i> high. Simulation only.</p>' +
       '<div class="gx-mosaic"></div><button class="btn ghost gx-more" type="button" hidden>Show more</button>';
     var more = box.querySelector(".gx-more");
     if (box.dataset.mosaic === "0") box.querySelector(".gx-mosaic").hidden = true;
@@ -85,8 +85,8 @@
         var isNew = seen && g[3] > seen;
         if (isNew && g[1] >= 30) bigNew = true;
         return '<article class="gx-card' + (isNew || (fresh && g[3] > (last && last.gallery[0] ? last.gallery[0][3] : "")) ? " new" : "") + '">' +
-          '<div class="gx-pic">' + (g[4] ? '<img loading="lazy" alt="Grid infill and stress-line infill of this part" src="' + thumbs + esc(g[0]) + '.svg">' : '<span class="none">picture on its way</span>') + "</div>" +
-          (g[4] ? '<div class="gx-labels"><span>grid</span><span>stress lines</span></div>' : "") +
+          '<div class="gx-pic">' + (g[4] ? '<img loading="lazy" alt="Grid infill and stress-line infill of this part" src="' + thumbs + esc(g[0]) + '.svg" onerror="this.outerHTML=\'<span class=none>picture on its way</span>\'">' : '<span class="none">picture on its way</span>') + "</div>" +
+          
           '<div class="gx-gain">' + (g[1] >= 0 ? "+" : "") + Number(g[1]).toFixed(1) + "<small>points</small></div>" +
           '<div class="gx-what">' + esc(what(g[0])) + "</div>" +
           '<div class="gx-who">by ' + esc(names[g[2]] || "anonymous") + " · " + ago(g[3]) + (g[5] ? " · ✓ checked twice" : "") + "</div></article>";

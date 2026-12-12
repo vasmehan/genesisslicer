@@ -28,10 +28,10 @@ You need a free [GitHub account](https://github.com/signup). It is your name on 
   ```
   python pool/run.py --name YOUR_GITHUB_NAME --workers auto --forever --submit
   ```
-  GitHub runs every job of each pull request again. When all of them come out the same, the pull request is merged by itself; nobody has to press anything. Use `--batch 64` (or any number) for smaller pull requests. Results you already computed can be sent with `python pool/submit.py`. If you are not a project member, GitHub first makes your own copy of the project (a fork); this happens by itself.
+  Every few minutes GitHub runs every job of each new pull request again. The results that come out the same are published by themselves; nobody has to press anything. Use `--batch 64` (or any number) for smaller pull requests. Results you already computed can be sent with `python pool/submit.py`. If you are not a project member, GitHub first makes your own copy of the project (a fork); this happens by itself.
 - **In the browser:** open [pool/results on GitHub](https://github.com/vasmehan/genesisslicer/upload/main/pool/results), drag in your new `.json` files and press **Propose changes**, then **Create pull request**. GitHub makes the fork for you.
 
-The automatic check then runs your new jobs again, with the project's own code, never with code from the pull request. A pull request that only adds new result files, all of which reproduce, is merged by itself. Anything else (a changed file, a result that comes out different) stays open for a person to look at.
+The automatic check then runs your new jobs again, with the project's own code, never with code from the pull request. When a pull request only adds new result files, every result that reproduces is published. If a few come out different, they are left out, the pull request is closed with a list of them, and their jobs stay open for anyone. Anything else (a changed or deleted file) stays open for a person to look at.
 
 ### Computers with lots of memory
 
@@ -73,7 +73,7 @@ python pool/run.py --name YOUR_GITHUB_NAME --count 3 --announce
 ## What happens to your results
 
 - A GitHub check runs every job in your pull request again (`pool/validate.py`). The settings must be unchanged, the file's hash must match, and every number must come out the same within a small tolerance.
-- Pull requests that pass are merged by themselves. Then your results appear on the [results page](https://vasmehan.github.io/genesisslicer/results/#pool), with your name in the list of contributors.
+- Results that reproduce are published by themselves. Then your results appear on the [results page](https://vasmehan.github.io/genesisslicer/results/#pool), with your name in the list of contributors.
 - Two people running the same job is fine: it is an extra check.
 
 ## If something goes wrong

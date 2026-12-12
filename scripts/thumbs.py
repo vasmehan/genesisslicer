@@ -4,7 +4,7 @@ infill of the same part side by side, each line colored by how hard that spot is
 Runs in GitHub Actions after results are merged, with the project's own code, so every
 picture comes from the same calculation that was checked. Pictures go to results/thumbs/.
 
-  python scripts/thumbs.py              draw up to 200 missing pictures, newest results first
+  python scripts/thumbs.py              draw up to 200 missing or outdated pictures, newest results first
   python scripts/thumbs.py --limit 20
   python scripts/thumbs.py --job sweep2-hook-20-t0     draw one (to look at it)
 """
@@ -51,7 +51,15 @@ def _outline(profile, dx, dy):
     return f'<path d="{"".join(d)}" fill="rgba(255,255,255,.05)" stroke="#94a3b8" stroke-width=".5" fill-rule="evenodd"/>'
 
 
+VERSION = 2       # bump to redraw every picture after a change to how they are drawn
+CARD = 2.3        # width / height of the picture box on the results page
+
+
 def render(job):
+    """Grid and stress lines of the same part, laid out to fill a card: side by side for tall parts,
+    one above the other for long ones, and for very long ones (the tensile bar) only the middle,
+    where it is pulled hardest."""
+    import math
     from genesis.parts import all_parts
     from scripts.run_all import analyze
     from shapely import affinity
@@ -60,16 +68,36 @@ def render(job):
                 job.get("walls", 2), job.get("refine", 0), job.get("engine", 1), job.get("shift", 0.0))
     minx, miny, maxx, maxy = part.profile.bounds
     w, h = maxx - minx, maxy - miny
-    gap, pad = max(w * 0.08, 3), 2
+    gap = max(min(w, h) * 0.12, 3)
+    fs = max(min(w, h) * 0.11, 3.2)              # label size, in mm like the drawing
+    lab = fs * 1.4
+    side = (2 * w + gap) / (h + lab)
+    stack = w / (2 * (h + lab) + gap)
+    stacked = abs(math.log(stack / CARD)) < abs(math.log(side / CARD))
     vmax = a["sim"]["p99_vm"]
-    shift = lambda ls, dx: [affinity.translate(l, dx - minx, 0) for l in ls]
-    dy = maxy
-    left = _paths(shift(a["grid"], 0), _Shifted(a["field"], -(0 - minx)), vmax, dy)
-    right = _paths(shift(a["lines"], w + gap), _Shifted(a["field"], -(w + gap - minx)), vmax, dy)
-    vb = f"{-pad:.1f} {-pad:.1f} {2 * w + gap + 2 * pad:.1f} {h + 2 * pad:.1f}"
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">'
-            f'{_outline(part.profile, -minx, dy)}{_outline(part.profile, w + gap - minx, dy)}'
-            f'<g fill="none" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round">{left}{right}</g></svg>')
+    if stacked:
+        offs = [(0, lab), (0, 2 * lab + h + gap)]
+        tw, th = w, 2 * (h + lab) + gap
+    else:
+        offs = [(0, lab), (w + gap, lab)]
+        tw, th = 2 * w + gap, h + lab
+    x0, vw = 0.0, tw
+    if stacked and tw / th > CARD * 1.35:          # very long: show the middle part
+        vw = CARD * 1.35 * th
+        x0 = (tw - vw) / 2
+    body, outl, labels = [], [], []
+    for (ox, oy), lines, name in zip(offs, (a["grid"], a["lines"]), ("grid", "stress lines")):
+        moved = [affinity.translate(l, ox - minx, 0) for l in lines]
+        top = oy + maxy                          # svg y = top - y
+        body.append(_paths(moved, _Shifted(a["field"], minx - ox), vmax, top))
+        outl.append(_outline(part.profile, ox - minx, top))
+        labels.append(f'<text x="{max(ox, x0) + 0.5:.1f}" y="{oy - fs * 0.35:.1f}">{name}</text>')
+    pad = 2
+    vb = f"{x0 - pad:.1f} {-pad:.1f} {vw + 2 * pad:.1f} {th + 2 * pad:.1f}"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" data-v="{VERSION}" viewBox="{vb}">'
+            f'<g font-family="system-ui,sans-serif" font-size="{fs:.1f}" fill="#94a3b8">{"".join(labels)}</g>'
+            f'{"".join(outl)}'
+            f'<g fill="none" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round">{"".join(body)}</g></svg>')
 
 
 class _Shifted:
@@ -82,6 +110,13 @@ class _Shifted:
         xy = np.atleast_2d(xy).copy()
         xy[:, 0] += self.dx
         return self.field.vm(xy)
+
+
+def _current(path):
+    try:
+        return f'data-v="{VERSION}"' in path.read_text()[:200]
+    except OSError:
+        return False
 
 
 def _one(job):
@@ -109,7 +144,7 @@ def main():
         for f in (ROOT / "pool" / "results").glob("*.json"):
             r = json.loads(f.read_text())
             j = jobs.get(r["job"]["id"])
-            if j and j.get("ram_gb", 0) <= 1 and not (OUT / f"{j['id']}.svg").exists():
+            if j and j.get("ram_gb", 0) <= 1 and not _current(OUT / f"{j['id']}.svg"):
                 recs.append((r.get("finished_utc") or "", j))
         recs.sort(key=lambda x: x[0], reverse=True)
         todo = [j for _, j in recs[:args.limit]]

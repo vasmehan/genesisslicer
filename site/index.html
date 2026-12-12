@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,24 +18,22 @@
 <body>
   <header class="topbar">
     <div class="wrap topbar__inner">
-      <a class="brand" href="#top" aria-label="GenesisSlicer home">
+      <a class="brand" href="#results" aria-label="GenesisSlicer home">
         <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><use href="#logo"/></svg>
         <span>GenesisSlicer</span>
       </a>
       <nav class="nav" aria-label="Sections">
-        <a href="#progress">Progress</a>
-        <a href="#how">How it works</a>
-        <a href="#measure">Measurement</a>
-        <a href="#open">Open project</a>
-        <a href="#testers">Testers</a>
-        <a href="#funding">Funding</a>
+        <a href="#results">Live results</a>
         <a href="#run">Run a job</a>
+        <a href="#idea">The idea</a>
+        <a href="#numbers">The numbers</a>
+        <a href="#progress">Plan</a>
+        <a href="#open">Open books</a>
         <a href="#team-section">Team</a>
-        <a href="#updates-section">Updates</a>
-        <a href="../results/">Results</a>
-        <a href="../results/#pool">Pool</a>
+        <a href="#funding">Support</a>
+        <a href="../results/">All results</a>
       </nav>
-      <a class="btn btn--small" href="#run">Run one job</a>
+      <a class="btn btn--small" href="#run">Add your computer</a>
     </div>
   </header>
 
@@ -50,28 +48,90 @@
   </svg>
 
   <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
+    <!-- ============ LIVE RESULTS ============ -->
+    <section class="live" id="results" aria-labelledby="live-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Live · open simulation pool · Day <span id="day-count">1</span></p>
+        <h1 id="live-title">Same plastic.<br><span class="grad">Stronger part.</span></h1>
+        <p class="lede">
+          Right now, volunteers' computers are testing one idea: lay a 3D print's infill along the lines the stress
+          follows, instead of a fixed grid. Every card below is one finished simulation, run again on GitHub before it counts.
+        </p>
+        <div class="hero__cta">
+          <a class="btn" href="#run">Add your computer</a>
+          <a class="btn btn--ghost" href="../results/#pool">Every result so far</a>
+          <a class="btn btn--ghost" href="#idea">What is this?</a>
+        </div>
+        <div data-gallery data-pool="../results/pool.json" data-thumbs="../results/thumbs/" data-cards="9" data-mosaic="0"></div>
+        <p class="live__more"><a href="../results/#pool">See every result in the gallery →</a> <span aria-hidden="true">·</span> <a href="#numbers">What the numbers mean ↓</a></p>
+      </div>
+    </section>
+
+    <!-- ============ RUN ONE JOB ============ -->
+    <section class="section section--alt" id="run" aria-labelledby="run-title">
+      <div class="wrap">
+        <h2 id="run-title" class="section__title">Add your computer. It costs nothing.</h2>
+        <p class="section__lede">
+          The simulations run on volunteers' own computers, so they need no money and no AI tokens.
+          One job takes from a second to about a minute. You need Python 3.10 or newer; no account, no API key.
+        </p>
+
+        <div class="runjob">
+          <div data-runbox><p>Get the code at <a href="https://github.com/vasmehan/genesisslicer/tree/main/pool">github.com/vasmehan/genesisslicer/pool</a> and follow the three steps there.</p></div>
+
+          <div class="meter" id="compute-meter" aria-live="polite">
+            <p class="status-card__label">Simulation compute, live</p>
+            <div class="meter__big"><span id="m-left">855</span><small>jobs waiting for volunteers</small></div>
+            <div class="bar bar--big" role="progressbar" aria-label="Progress of the current batch"><div class="bar__fill" id="m-fill" style="width:0%"></div></div>
+            <dl class="est">
+              <div><dt>Jobs done by volunteers, all batches</dt><dd id="m-done">25</dd></div>
+              <div><dt>Checks by a second computer</dt><dd id="m-checks">0</dd></div>
+              <div><dt>CPU time donated</dt><dd id="m-cpu">3 min</dd></div>
+              <div><dt>Paid for simulation compute</dt><dd class="good">$0</dd></div>
+              <div><dt>AI tokens used for simulations</dt><dd class="good">0</dd></div>
+              <div><dt>Same work in a cloud server</dt><dd id="m-cloud">under $0.01</dd></div>
+            </dl>
+            <p class="footnote">Cloud figure assumes $0.05 per CPU-core hour, a typical on-demand price. It shows how cheap one simulation is; the real saving is that no AI agent session has to run and watch them. Development work (AI agents writing and testing code) still costs tokens; see below.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:20px">
+          <div class="card">
+            <h3>How we stop fake results</h3>
+            <ul class="checklist">
+              <li><strong>Run again before it counts.</strong> Every few minutes GitHub picks up new batches of results and runs each job again from scratch on its own computers.</li>
+              <li><strong>Numbers must match.</strong> Only results whose numbers come out the same, within a small tolerance, are published. The few that differ are set aside and their jobs stay open.</li>
+              <li><strong>Results only.</strong> A pull request from the pool may only add result files; one that touches code fails the check.</li>
+              <li><strong>Settings can't be changed.</strong> The job inside the file must be exactly the job in the list.</li>
+              <li><strong>Hash check.</strong> Each file carries a fingerprint of its numbers; an edited file no longer matches it.</li>
+              <li><strong>Second computers.</strong> Checks by other volunteers run the same job again, so each result can be confirmed twice.</li>
+              <li><strong>Flagged, not hidden.</strong> A job where the two infills end up with different plastic is shown but not counted.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE IDEA ============ -->
+    <section class="section" id="idea" aria-labelledby="idea-title">
       <div class="wrap hero__grid">
         <div>
-          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Open project · Day <span id="day-count">1</span></p>
-          <h1>Same plastic.<br>Stronger part.</h1>
-          <p class="lede">
-            Every slicer fills a part with the same pattern, whatever load it carries. GenesisSlicer computes where
-            the stress runs and lays the infill along it. The first goal: <strong>20% more breaking force at the same weight</strong>,
-            proven on a testing rig, in public.
+          <p class="eyebrow">The idea</p>
+          <h2 id="idea-title" class="section__title">Every slicer fills a part the same way, whatever load it carries.</h2>
+          <p class="section__lede">
+            A slicer turns a 3D model into the path the printer follows. Inside the walls it lays infill, almost always a fixed
+            pattern such as a grid. GenesisSlicer first computes where the stress runs when the part is loaded, then lays the infill
+            along those lines. Same amount of plastic, placed where the force actually goes.
           </p>
-          <div class="hero__cta">
-            <a class="btn" href="#run">Run one job on your computer</a>
-            <a class="btn btn--ghost" href="#open">See how it's run in the open</a>
-          </div>
+          <p class="section__lede">
+            The first goal: <strong>20% more breaking force at the same weight</strong>, proven on a testing rig, in public.
+          </p>
           <ul class="hero__facts">
             <li><strong>6</strong> phases</li>
             <li><strong>5</strong> measured gates</li>
             <li><strong>100%</strong> public budget</li>
           </ul>
         </div>
-
         <figure class="hero__art" aria-labelledby="art-cap">
           <svg viewBox="0 0 520 400" role="img" aria-label="Two cantilever parts side by side: one filled with a uniform grid, one with infill lines that follow the stress from the clamp to the load">
             <defs>
@@ -129,13 +189,34 @@
           <figcaption id="art-cap" class="sr-only">Concept: infill that follows the stress lines from the clamp to the load, and the first goal of at least 20% more breaking force at equal mass.</figcaption>
         </figure>
       </div>
+    </section>
 
+    <!-- ============ WHAT THE NUMBERS MEAN ============ -->
+    <section class="section section--alt" id="numbers" aria-labelledby="numbers-title">
       <div class="wrap">
-        <div class="pulse">
-          <div class="pulse__item"><span class="pulse__k">Current phase</span><span class="pulse__v" id="current-phase">Phase 0 · Measurement loop</span> <span class="badge" id="current-status" data-status="next">Up next</span></div>
-          <div class="pulse__item"><span class="pulse__k">Gates passed</span><span class="pulse__v" id="gates-passed">0 of 5</span></div>
-          <div class="pulse__item"><span class="pulse__k">Spent so far</span><span class="pulse__v" id="spent-total">$0</span></div>
-          <div class="pulse__item"><span class="pulse__k">Last update</span><span class="pulse__v" id="last-updated">December 12, 2026</span></div>
+        <p class="eyebrow">Reading a card</p>
+        <h2 id="numbers-title" class="section__title">What the numbers mean</h2>
+        <p class="section__lede">
+          Each simulation takes one test part, one infill density and one load direction. It fills the part twice with the same
+          amount of plastic, once with the usual grid and once with stress lines, and measures how much of each runs along the load.
+          The big number on a card is the difference in percentage points.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>One result, in plain numbers</h3>
+            <p>One job takes one test part, one infill density and one load direction. It computes where the stress runs, then fills the part two ways with the same amount of plastic: a normal grid, and lines that follow the stress. It measures how much of each infill runs along the load. A real result, the hook at 20% infill:</p>
+            <pre class="sample">grid infill along the load      49.0 %
+stress lines along the load     84.3 %
+difference                     +35.3 points
+plastic, lines vs grid          -0.8 %   (same within 2.5 %)
+time on a laptop                10.7 s</pre>
+            <p class="muted">This is geometry from a 2D model, not breaking force. Simulation only. Nothing printed or measured yet.</p>
+          </div>
+          <div class="card">
+            <h3>The colors and the honest part</h3>
+            <p>In each picture the grid is on top or on the left, the stress lines below or on the right. Line color shows how hard that spot is loaded: dark purple is barely loaded, yellow is loaded the most. Good stress lines run long and straight through the yellow.</p>
+            <p style="margin-top:10px">Running along the load is a sign that a part may be stronger, not proof. Only printed and broken parts can show that, which is what the plan below is for.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -159,22 +240,6 @@
           <a href="https://par.nsf.gov/servlets/purl/10281574" target="_blank" rel="noopener">54.6% higher breaking force than Triangle infill at equal mass</a>
           on a cantilever part. No everyday slicer does this yet. GenesisSlicer aims to make it reliable and usable.
         </p>
-      </div>
-    </section>
-
-    <!-- ============ PROGRESS ============ -->
-    <section class="section" id="progress" aria-labelledby="progress-title">
-      <div class="wrap">
-        <h2 id="progress-title" class="section__title">Progress, phase by phase</h2>
-        <p class="section__lede">
-          Six phases. Each one ends with a gate that has to be met by physical measurement before the next phase starts.
-        </p>
-        <div class="now-next">
-          <h3 class="h3">What's happening now</h3>
-          <ol class="checklist" id="next-steps"></ol>
-        </div>
-        <ol class="phases" id="phase-list"></ol>
-        <noscript><p class="footnote">Turn on JavaScript to see the phase tracker.</p></noscript>
       </div>
     </section>
 
@@ -329,6 +394,28 @@
       </div>
     </section>
 
+    <!-- ============ PROGRESS ============ -->
+    <section class="section" id="progress" aria-labelledby="progress-title">
+      <div class="wrap">
+        <h2 id="progress-title" class="section__title">Progress, phase by phase</h2>
+        <p class="section__lede">
+          Six phases. Each one ends with a gate that has to be met by physical measurement before the next phase starts.
+        </p>
+        <div class="pulse">
+          <div class="pulse__item"><span class="pulse__k">Current phase</span><span class="pulse__v" id="current-phase">Phase 0 · Measurement loop</span> <span class="badge" id="current-status" data-status="next">Up next</span></div>
+          <div class="pulse__item"><span class="pulse__k">Gates passed</span><span class="pulse__v" id="gates-passed">0 of 5</span></div>
+          <div class="pulse__item"><span class="pulse__k">Spent so far</span><span class="pulse__v" id="spent-total">$0</span></div>
+          <div class="pulse__item"><span class="pulse__k">Last update</span><span class="pulse__v" id="last-updated">December 12, 2026</span></div>
+        </div>
+        <div class="now-next">
+          <h3 class="h3">What's happening now</h3>
+          <ol class="checklist" id="next-steps"></ol>
+        </div>
+        <ol class="phases" id="phase-list"></ol>
+        <noscript><p class="footnote">Turn on JavaScript to see the phase tracker.</p></noscript>
+      </div>
+    </section>
+
     <!-- ============ OPEN PROJECT ============ -->
     <section class="section section--dark" id="open" aria-labelledby="open-title">
       <div class="wrap">
@@ -397,62 +484,12 @@
       </div>
     </section>
 
-    <!-- ============ RUN ONE JOB ============ -->
-    <section class="section section--alt" id="run" aria-labelledby="run-title">
+    <!-- ============ TEAM ============ -->
+    <section class="section section--alt" id="team-section" aria-labelledby="team-title">
       <div class="wrap">
-        <h2 id="run-title" class="section__title">Run one job. It costs nothing.</h2>
-        <p class="section__lede">
-          The simulations run on volunteers' own computers, so they need no money and no AI tokens.
-          One job takes from a second to about a minute. You need Python 3.10 or newer; no account, no API key.
-        </p>
-
-        <h3 style="margin:8px 0 4px">Latest results from volunteers</h3>
-        <div data-gallery data-pool="../results/pool.json" data-thumbs="../results/thumbs/" data-cards="6" data-mosaic="0"></div>
-        <p style="margin:-6px 0 22px"><a href="../results/#pool">See every result in the gallery →</a></p>
-
-        <div class="runjob">
-          <div data-runbox><p>Get the code at <a href="https://github.com/vasmehan/genesisslicer/tree/main/pool">github.com/vasmehan/genesisslicer/pool</a> and follow the three steps there.</p></div>
-
-          <div class="meter" id="compute-meter" aria-live="polite">
-            <p class="status-card__label">Simulation compute, live</p>
-            <div class="meter__big"><span id="m-left">855</span><small>jobs waiting for volunteers</small></div>
-            <div class="bar bar--big" role="progressbar" aria-label="Progress of the current batch"><div class="bar__fill" id="m-fill" style="width:0%"></div></div>
-            <dl class="est">
-              <div><dt>Jobs done by volunteers, all batches</dt><dd id="m-done">25</dd></div>
-              <div><dt>Checks by a second computer</dt><dd id="m-checks">0</dd></div>
-              <div><dt>CPU time donated</dt><dd id="m-cpu">3 min</dd></div>
-              <div><dt>Paid for simulation compute</dt><dd class="good">$0</dd></div>
-              <div><dt>AI tokens used for simulations</dt><dd class="good">0</dd></div>
-              <div><dt>Same work in a cloud server</dt><dd id="m-cloud">under $0.01</dd></div>
-            </dl>
-            <p class="footnote">Cloud figure assumes $0.05 per CPU-core hour, a typical on-demand price. It shows how cheap one simulation is; the real saving is that no AI agent session has to run and watch them. Development work (AI agents writing and testing code) still costs tokens; see below.</p>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-top:20px">
-          <div class="card">
-            <h3>What one result means</h3>
-            <p>One job takes one test part, one infill density and one load direction. It computes where the stress runs, then fills the part two ways with the same amount of plastic: a normal grid, and lines that follow the stress. It measures how much of each infill runs along the load. A real result, the hook at 20% infill:</p>
-            <pre class="sample">grid infill along the load      49.0 %
-stress lines along the load     84.3 %
-difference                     +35.3 points
-plastic, lines vs grid          -0.8 %   (same within 2.5 %)
-time on a laptop                10.7 s</pre>
-            <p class="muted">This is geometry from a 2D model, not breaking force. Simulation only. Nothing printed or measured yet.</p>
-          </div>
-          <div class="card">
-            <h3>How we stop fake results</h3>
-            <ul class="checklist">
-              <li><strong>Run again before it counts.</strong> Every pull request with results starts an automatic GitHub check that runs each job again from scratch on GitHub's computers.</li>
-              <li><strong>Numbers must match.</strong> Every metric has to come out the same within a small tolerance, or the pull request fails.</li>
-              <li><strong>Results only.</strong> A pull request from the pool may only add result files; one that touches code fails the check.</li>
-              <li><strong>Settings can't be changed.</strong> The job inside the file must be exactly the job in the list.</li>
-              <li><strong>Hash check.</strong> Each file carries a fingerprint of its numbers; an edited file no longer matches it.</li>
-              <li><strong>Second computers.</strong> Checks by other volunteers run the same job again, so each result can be confirmed twice.</li>
-              <li><strong>Flagged, not hidden.</strong> A job where the two infills end up with different plastic is shown but not counted.</li>
-            </ul>
-          </div>
-        </div>
+        <h2 id="team-title" class="section__title">Who's behind it</h2>
+        <p class="section__lede">Vasilije Mehandzic wrote the plan and, for now, also leads the project. AI agents do much of the coding and simulation work. The lead role is paid per gate, so the money follows measured results.</p>
+        <div class="cards" id="team"></div>
       </div>
     </section>
 
@@ -500,15 +537,6 @@ time on a laptop                10.7 s</pre>
             <tbody id="budget-rows"></tbody>
           </table>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ TEAM ============ -->
-    <section class="section section--alt" id="team-section" aria-labelledby="team-title">
-      <div class="wrap">
-        <h2 id="team-title" class="section__title">Who's behind it</h2>
-        <p class="section__lede">Vasilije Mehandzic wrote the plan and, for now, also leads the project. AI agents do much of the coding and simulation work. The lead role is paid per gate, so the money follows measured results.</p>
-        <div class="cards" id="team"></div>
       </div>
     </section>
 

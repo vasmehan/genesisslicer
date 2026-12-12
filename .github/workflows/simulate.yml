@@ -35,7 +35,7 @@ jobs:
       - name: Gather pool results and redraw the page
         run: |
           python pool/plan.py
-          python scripts/thumbs.py --limit 250
+          python scripts/thumbs.py --limit 400
           python pool/collect.py
           python -c "import json,pathlib,sys; sys.path.insert(0,'.'); from scripts.page import write_page; write_page(json.loads(pathlib.Path('results/results.json').read_text()), pathlib.Path('results/index.html'))"
       - name: Commit the new results
