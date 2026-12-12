@@ -307,9 +307,11 @@ def main():
     n = jobs_done = checks_done = agree = 0
     cpu = 0.0
     t0 = time.time()
+    if args.forever:                      # start from the newest job list, whatever state the folder is in
+        print("git pull:", _git_pull())
     last_pull = time.time()
     _refresh_sent()
-    said_checks = said_idle = False
+    said_checks = said_idle = said_wait = False
 
     sender = {"thread": None, "again": False, "min": 0}
 
@@ -434,9 +436,15 @@ def main():
                     if n == 0:
                         print("Nothing left to run or check right now. Thank you! Watch the repository for the next batch.")
                     break
-                if not said_idle:
-                    print("Nothing to run right now. Waiting for new jobs (checking every 10 minutes). Press Ctrl+C to stop.")
+                if not said_idle:                # first look for new jobs right away
                     said_idle = True
+                    print("Nothing left in this folder's job list. Fetching the latest jobs ...")
+                    print("git pull:", _git_pull()); _refresh_sent()
+                    last_pull = time.time()
+                    continue
+                if not said_wait:
+                    print("Nothing to run right now. Waiting for new jobs (checking every 10 minutes). Press Ctrl+C to stop.")
+                    said_wait = True
                 time.sleep(600)
                 print("git pull:", _git_pull()); _refresh_sent()
                 last_pull = time.time()
