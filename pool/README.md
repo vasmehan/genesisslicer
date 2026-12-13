@@ -39,7 +39,7 @@ Add `--heavy` to also take big-memory jobs (meshes split up to 1.4 million trian
 
 ### Where new jobs come from
 
-Nobody writes them by hand. [pool/plan.py](plan.py) holds the research plan for the simulation phase (5,827 jobs in all). When fewer than 300 jobs are left open, GitHub opens the next batch of the plan by itself, and running runners fetch it within half an hour. When the plan is done, the simulation phase is over, and the next step is real prints and breaking tests.
+Nobody writes them by hand. [pool/plan.py](plan.py) holds the research plan for the simulation phase (7,807 jobs in all). When fewer than 1,500 jobs are left open, GitHub opens the next batch of the plan by itself, and running runners fetch it within half an hour. When the plan is done, the simulation phase is over, and the next step is real prints and breaking tests.
 
 ### Engine 2: the same numbers on every computer
 
