@@ -228,42 +228,10 @@ def _pool(folder):
             else:
                 g = sum(r["gain_pts"] for r in ok) / len(ok)
                 light = max(30, 88 - g * 1.2)
-                who = ok[-1].get("contributor") or "anonymous"
                 tiles.append(f'<div class="tile done" style="background:hsl(18 90% {light:.0f}%);color:{"#fff" if light < 60 else "#5a2306"}" '
                              f'title="{e(part)} at {d}% infill: {len(res)} of {len(js)} done, average +{g:.1f} points">+{g:.0f}'
-                             f'<small>{len(res)}/{len(js)}</small><i style="background:hsl({_hue(who)} 80% 50%)"></i></div>')
+                             f'<small>{len(res)}/{len(js)}</small></div>')
     board = f'<div class="jobboard" style="grid-template-columns:96px repeat({len(dens)},minmax(34px,1fr))">{"".join(tiles)}</div>'
-
-    # leaderboard
-    medals = ["🥇", "🥈", "🥉"]
-    leaders = []
-    for i, b in enumerate(P.get("leaderboard", [])[:10]):
-        badges = ["<span class='badge b1'>First results</span>"] if i == 0 else []
-        if b["jobs"] >= 10:
-            badges.append("<span class='badge b2'>10+ jobs</span>")
-        if len(b["parts"]) >= 5:
-            badges.append("<span class='badge b3'>All five parts</span>")
-        if b.get("checks"):
-            badges.append("<span class='badge b4'>Checker</span>")
-        leaders.append(f"""<div class="leader"><div class="rank">{medals[i] if i < 3 else i + 1}</div>{_avatar(b['name'], 46)}
-<div class="who"><b>{e(_display(b['name']))}</b><div class="badges">{''.join(badges)}</div></div>
-<div class="score"><b>{b['jobs']}</b><span>jobs</span></div><div class="score"><b>{b.get('checks', 0)}</b><span>checks</span></div>
-<div class="score"><b>{b['seconds'] / 60:.1f}</b><span>CPU min</span></div></div>""")
-
-    # activity feed
-    feed = []
-    for it in P.get("feed", [])[:12]:
-        who = it.get("contributor") or "anonymous"
-        t = it["job"].split("-")
-        part, d = t[1], t[2]
-        if it.get("kind") == "check":
-            verb, tail = "checked", ('<span class="gain">same numbers ✓</span>' if it["matches"] else '<span class="muted">different numbers, looking into it</span>')
-        else:
-            verb = "computed"
-            tail = (f'<span class="gain">+{it["gain_pts"]:.1f} points</span>' if it["mass_matched"]
-                    else '<span class="muted">plastic not matched, rerun needed</span>')
-        feed.append(f"""<li>{_avatar(who, 34)}<div><b>{e(_display(who))}</b> {verb} <b style="color:{PART_COLORS.get(part, 'inherit')}">{e(part.replace('_', '-'))}</b> at {int(d)}% infill{e(_tilt(it['job']))}
-{tail}<time datetime="{e(it.get('finished_utc') or '')}">{e((it.get('finished_utc') or '').replace('T', ' ').replace('Z', ' UTC'))}</time></div></li>""")
 
     # chart: gain against infill density; current batch if it has results, else the latest batch that does
     src = next((b for b in P.get("batches", []) if any(j["result"] and j["result"]["mass_matched"] for j in b["jobs"])), None)
@@ -298,39 +266,28 @@ def _pool(folder):
         chart = f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Gain in points along the load against infill density, per part">{"".join(g)}</svg>'
         chart_note = f"From batch {e(src['batch'])}" + (" (average over load directions)" if src["batch"] != "sweep1" else "") + ". "
 
-    names = [_display(b["name"]) for b in P.get("leaderboard", [])]
-    thanks = ", ".join(e(n) for n in names[:12]) + (f" and {len(names) - 12} more" if len(names) > 12 else "") or "the first volunteer"
     older = [b for b in P.get("batches", []) if b["batch"] != P["batch"] and not b.get("heavy")]
     older_txt = " · ".join(f"batch {e(b['batch'])}: {b['done']} of {b['total']} done" for b in older)
     odd = sum(1 for j in P["jobs"] if j["result"] and not j["result"]["mass_matched"])
     newest = (P.get("feed") or [{}])[0].get("finished_utc") or ""
     return f"""<section id="pool" data-newest="{e(newest)}"><div class="wrap">
-<div class="pool-head"><h2>Compute pool <span class="live"><span></span>live</span></h2>
-<button class="btn ghost" type="button" onclick="gsConfetti()">🎉 Celebrate</button></div>
-<p class="sub">Volunteers take jobs from the pool, run them on their own computers for free, and send the results back.
-Every result is run again automatically before it counts. When all jobs are taken, the runner re-checks other people's results, so there is always work.</p>
-<div class="thanks"><div class="big">🎉 Thank you, {thanks}!</div>
+<div class="pool-head"><h2>Simulations <span class="live"><span></span>live</span></h2></div>
+<p class="sub">All simulations run on our own Ryzen 9 computer. Every result is run again automatically on GitHub before it counts.</p>
+<div class="thanks">
 <div><b>Batch {e(P['batch'])}:</b> {e(P['title'])}</div>
 <div>{P['done']} of {P['total']} jobs done · {P.get('checks', 0)} checks · {P['cpu_seconds']/60:.1f} CPU minutes in all · 0 AI tokens · $0{(' · ' + older_txt) if older_txt else ''}</div>
 <div class="bar" style="height:12px;margin-top:12px;background:rgba(255,255,255,.35)"><i style="width:{max(pct, 1):.1f}%;background:#fff"></i></div>
 {f'<div style="margin-top:10px">🧭 <b>Simulation phase:</b> {P["phase_done"]} of {P["phase_total"]} jobs done. New batches open by themselves from a fixed plan when jobs run low. After that come real prints and breaking tests.</div>' if P.get("phase_total") else ''}
 {f'<div style="margin-top:10px">🔁 <b>Starting over, honestly:</b> {P["unverified"]} earlier results are set aside because about 1 in 5 came out different on another computer. The jobs are open again with code that gives every computer the same numbers, and only results that a rerun confirms are shown.</div>' if P.get("unverified") else ''}
-{''.join(f'<div style="margin-top:10px">🧠 <b>Big-memory batch {e(h["batch"])}:</b> {h["done"]} of {h["total"]} done, for computers with lots of memory (jobs need up to {h["ram_gb_max"]} GB). Add <code>--heavy</code> to the run command.' + (f' {h["waiting_for_second_computer"]} wait for a second big computer to confirm them.' if h["waiting_for_second_computer"] else '') + '</div>' for h in P.get("heavy", []))}</div>
+{''.join(f'<div style="margin-top:10px">🧠 <b>Big-memory batch {e(h["batch"])}:</b> {h["done"]} of {h["total"]} done, jobs that need up to {h["ram_gb_max"]} GB of memory.' + (f' {h["waiting_for_second_computer"]} wait for a second run to confirm them.' if h["waiting_for_second_computer"] else '') + '</div>' for h in P.get("heavy", []))}</div>
 
 <h3 class="mini" style="margin-top:22px">Every result, as it comes in</h3>
 <p style="margin:0 0 6px"><a href="../gallery/"><b>Open the full gallery →</b></a> every picture, with filters by part, infill, load angle and walls.</p>
 <div data-gallery data-pool="pool.json" data-thumbs="thumbs/" data-cards="12"><p class="muted">The live gallery needs JavaScript; the lists below show the same results.</p></div>
 
-<div data-runbox style="margin-bottom:18px"><p>Run jobs yourself: see <a href="{REPO}/tree/main/pool">pool/README</a>.</p></div>
-
 <div class="pool-grid">
 <div class="chart"><h3 class="mini">Job board</h3><p class="muted" style="margin:0 0 10px">Each tile is one part at one infill density, with {len(P['jobs']) // max(len(parts) * len(dens), 1)} jobs inside (load directions, walls or mesh sizes). The darker the orange, the more of the infill runs along the load. The small number is jobs done.</p>{board}
 {f'<p class="muted" style="margin:10px 0 0">{odd} job(s) ended up with different amounts of plastic in the two infills (more than {P["mass_tolerance_pct"]}%). They don\'t count until they are fixed and run again.</p>' if odd else ''}</div>
-<div class="chart"><h3 class="mini">Leaderboard</h3>{''.join(leaders) or '<p class="muted">Be the first!</p>'}</div>
-</div>
-
-<div class="pool-grid">
-<div class="chart"><h3 class="mini">Latest results</h3><ul class="feed">{''.join(feed) or '<li>No results yet.</li>'}</ul></div>
 <div class="chart"><h3 class="mini">More infill along the load than a grid, by infill density</h3>{chart or '<p class="muted">The chart appears with the first results.</p>'}
 <p class="muted" style="margin:6px 0 0">{chart_note}Points, same plastic in both infills. Simulation only, nothing printed yet.</p></div>
 </div>
@@ -346,32 +303,13 @@ time on a laptop                10.7 s</pre></div>
 <div class="chart"><h3 class="mini">How we stop fake results</h3><ul style="margin:0;padding-left:18px;display:grid;gap:7px">
 <li><b>Run again before it counts:</b> each pull request with results starts an automatic check that runs every job again on GitHub's computers.</li>
 <li><b>Numbers must match:</b> every metric within a small tolerance, or the pull request fails.</li>
-<li><b>Results only:</b> a pool pull request may only add result files.</li>
+<li><b>Results only:</b> a pull request with results may only add result files.</li>
 <li><b>Settings can't change:</b> the job in the file must be exactly the job in the list.</li>
 <li><b>Hash check:</b> each file carries a fingerprint of its numbers.</li>
-<li><b>Second computers:</b> checks by other volunteers confirm results twice.</li>
+<li><b>Checked twice:</b> a second run of the same job confirms a result.</li>
 <li><b>Flagged, not hidden:</b> jobs with unequal plastic are shown but not counted.</li></ul></div>
 </div>
 
-<h3 class="mini" style="margin-top:26px">This is what it looks like on your computer</h3>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>Terminal</span></div><pre>{e(TERMINAL)}</pre></div>
-<p style="margin-top:14px"><a class="btn" href="{REPO}/tree/main/pool">Join the pool</a> <a class="btn ghost" href="{REPO}/issues/1">Live activity</a></p>
-</div></section>"""
-
-
-def _help():
-    return f"""<section id="help"><div class="wrap">
-<h2>How you can help</h2>
-<p class="sub">The fastest help is compute, printers and careful eyes. Every contribution shows up on this page.</p>
-<div class="help">
-<div class="step"><span class="tag">Run compute</span><h4>Join the compute pool</h4><p>Download the repository, run <code>python pool/run.py --name YOUR_NAME</code>, and send the result files as a pull request. GitHub runs your jobs again automatically and only counts results that match. Free, no account or key needed.</p></div>
-<div class="step"><span class="tag">Bring your own AI</span><h4>Use your own Claude or other AI account</h4><p>Let your own AI agent, on your own computer, try a new infill idea in this code. Send the code and results as a pull request with the tokens you used. We rerun it here; only results that reproduce are counted, and your tokens are credited in the log.</p></div>
-<div class="step"><span class="tag">Review</span><h4>Check our work</h4><p>Read the code and the numbers, and open an issue when something looks wrong. Finding a mistake helps as much as new code.</p></div>
-<div class="step"><span class="tag">Print and test</span><h4>Print test parts on your printer</h4><p>Testers print both versions of a part with the same filament and send weight, time, photos and, if they can, breaking force. Filament is reimbursed.</p></div>
-</div>
-<p class="muted" style="margin-top:14px">If you would rather support the project with money, a small, fully public budget is described in the <a href="https://genesisslicer.com/plan/plan.html">plan</a>.</p>
-<p class="keynote"><b>Never share an API key.</b> This site cannot keep a key secret, and AI providers do not allow sharing keys. Your key stays on your computer; only code and results come to us.
-Details in <a href="{REPO}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
 </div></section>"""
 
 
@@ -414,7 +352,6 @@ def write_page(meta, path):
     m = meta["material"]
     inf = meta["infill"]
     compute_html = _pool(path.parent) + _compute(path.parent)
-    help_html = _help()
 
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -425,7 +362,7 @@ def write_page(meta, path):
 <meta property="og:description" content="Infill that follows the load: +{avg_gain:.0f} points more infill along the load than a grid, with the same plastic. Simulation only.">
 <style>{CSS}</style></head><body>
 <header class="top"><div class="wrap"><a class="brand" href="{SITE}">{LOGO}<span>GenesisSlicer</span></a>
-<nav><a href="#chart">Results</a><a href="#parts" class="opt">Parts</a><a href="#pool" class="opt">Pool</a><a href="#compute" class="opt">Compute log</a><a href="#help">Help</a><a href="../gallery/">Gallery</a><a href="{REPO}">Code</a><a href="{SITE}">Project</a></nav></div></header>
+<nav><a href="#chart">Results</a><a href="#parts" class="opt">Parts</a><a href="#pool" class="opt">Simulations</a><a href="#compute" class="opt">Compute log</a><a href="../gallery/">Gallery</a><a href="{REPO}">Code</a><a href="{SITE}">Project</a></nav></div></header>
 <main>
 <div class="hero"><div class="wrap">
 <span class="eyebrow"><span class="dot"></span>Round {meta['round']} · simulation · {meta['date']}</span>
@@ -471,7 +408,6 @@ Raw numbers: <a href="results.json">results.json</a>.</p></div>
 </div></section>
 
 {compute_html}
-{help_html}
 <section><div class="wrap"><div class="next">
 <h2>What comes next</h2>
 <p class="sub" style="margin-bottom:10px">Print each part both ways on the same printer, with the same filament and the same weight, then break them on a test rig and publish every force curve and fracture photo.
@@ -491,8 +427,6 @@ if(++t<160)requestAnimationFrame(f);else c.remove()}})()}}
 (function(){{var s=document.getElementById("pool");if(!s)return;var n=Date.parse(s.dataset.newest||"");
 if(n&&Date.now()-n<48*3600e3&&!matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(gsConfetti,600)}})();
 </script>
-<script src="../site/assets/pool-live.js" data-pool="pool.json" defer></script>
-<script src="../site/assets/runbox.js" defer></script>
 <script src="../site/assets/pool-gallery.js" defer></script>
 </body></html>"""
     path.write_text(page)

@@ -1,13 +1,10 @@
 # Contributing to GenesisSlicer
 
-Thank you for helping. Every contribution shows up on the [results page](https://genesisslicer.com/results/#help).
+Thank you for helping.
 
-1. **Join the compute pool.** Run simulation jobs on your own computer for free and send the results as a pull request. You need Python 3.10 or newer (3.14 works too) and one install line. See [pool/README.md](pool/README.md).
-2. **Bring your own AI.** Use your own Claude or other AI account, on your own computer, to try new infill ideas in this code. Send code and results as a pull request with the tokens used. Results count only if they reproduce here.
-3. **Print and test.** Testers print both versions of a test part with the same filament and report weight, time, photos and, if they can, breaking force. Filament is reimbursed.
-4. **Review.** Read the code and results and open an issue when something looks wrong. Pointing out a mistake is as valuable as new code.
-
-If you would rather support the project with money, the plan describes a small, fully public budget.
+1. **Bring your own AI.** Use your own Claude or other AI account, on your own computer, to try new infill ideas in this code. Send code and results as a pull request with the tokens used. Results count only if they reproduce here.
+2. **Print and test.** Testers print both versions of a test part with the same filament and report weight, time, photos and, if they can, breaking force. Filament is reimbursed.
+3. **Review.** Read the code and results and open an issue when something looks wrong. Pointing out a mistake is as valuable as new code.
 
 ## Rules that keep results honest
 

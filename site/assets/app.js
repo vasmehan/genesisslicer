@@ -105,28 +105,7 @@
     });
   }
 
-  /* ---------- funding ---------- */
-  var f = D.funding || {};
-  var goalBox = document.getElementById("funding-goal");
-  if (goalBox) {
-    if (f.goal) {
-      var pctF = Math.max(0, Math.min(100, Math.round((f.raised / f.goal) * 100)));
-      setText("funding-raised", money(f.raised || 0));
-      setText("funding-of", "raised of " + money(f.goal) + " goal");
-      var ff = document.getElementById("funding-fill");
-      if (ff) ff.style.width = pctF + "%";
-      var fb = document.getElementById("funding-bar");
-      if (fb) fb.setAttribute("aria-valuenow", String(pctF));
-      setText("funding-backers", (f.backers || 0) + (f.backers === 1 ? " backer" : " backers"));
-    } else {
-      setText("funding-raised", "Goal to be announced");
-      setText("funding-of", "The campaign has not launched yet.");
-      var fbar = document.getElementById("funding-bar");
-      if (fbar) fbar.hidden = true;
-      setText("funding-backers", "");
-    }
-  }
-
+  /* ---------- cost estimate ---------- */
   var E = D.estimate || {};
   setText("est-own", E.ownFunds || "");
   setText("est-gate2", E.toGate2 || "");
@@ -271,7 +250,4 @@
       a.hidden = true;   // no link yet and nowhere useful to point
     }
   });
-  if (!L.campaign) {
-    document.querySelectorAll("[data-when-no-campaign]").forEach(function (n) { n.hidden = false; });
-  }
 })();

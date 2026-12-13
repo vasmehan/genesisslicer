@@ -2,7 +2,7 @@
    GenesisSlicer progress site: THE ONLY FILE YOU NEED TO EDIT
    --------------------------------------------------------------------------
    Everything that changes over time lives here: phase status, progress,
-   funding numbers, links and the updates log. Edit the values, save, and
+   costs, links and the updates log. Edit the values, save, and
    re-upload this one file. The page redraws itself from this data.
 
    Phase status must be one of:
@@ -20,8 +20,6 @@ window.GENESIS = {
   startDate: "2026-12-12",   // day 1 of the project; the site counts days from here
 
   links: {
-    // Your crowdfunding page. Leave "" to hide the Support buttons.
-    campaign: "",
     // Code repository, if you make one public. Leave "" to hide.
     repository: "https://github.com/vasmehan/genesisslicer",
     // Contact email or page. Leave "" to hide.
@@ -29,10 +27,7 @@ window.GENESIS = {
   },
 
   funding: {
-    currency: "USD",
-    goal: null,     // e.g. 8000  (null shows "Goal to be announced")
-    raised: 0,      // update as donations come in
-    backers: 0
+    currency: "USD"
   },
 
   // Cost estimate (USD, US prices, December 2026), rounded to thousands.
@@ -45,16 +40,16 @@ window.GENESIS = {
     toGate2: "About $3,000 to $4,000",
     projectTotal: "About $8,000 to $10,000",
     server: "About $280 a month",
-    work: "No AI token or salary costs: the team writes the code, runs the research and builds the testing rig itself. If we want more computing than the volunteers give, a Hetzner AX102 server (16 cores, 128 GB RAM) can be rented month by month for about $280, plus about $140 once; it is not in the totals."
+    work: "No AI token or salary costs: the team writes the code, runs the research and builds the testing rig itself. If we need more computing than our own computer gives, a Hetzner AX102 server (16 cores, 128 GB RAM) can be rented month by month for about $280, plus about $140 once; it is not in the totals."
   },
 
   // Cost per funding phase, rounded to thousands. Funding phase 1, the
   // simulations, costs nothing and has no row. Columns: phase, items, total.
   budget: [
-    { phase: "2 · First printer, own funds", items: "QIDI Plus5 Combo printer with filament dryer ($849) and 10 kg of PLA; paid from our own funds", total: "About $1,000" },
-    { phase: "3 · Testing rig and measuring tools", items: "Self-built testing rig, scale, micrometer, calipers, humidity meter and 10 kg of PLA; first fundraising goal, Gate 0", total: "About $1,000" },
+    { phase: "2 · First printer", items: "QIDI Plus5 Combo printer with filament dryer ($849) and 10 kg of PLA", total: "About $1,000" },
+    { phase: "3 · Testing rig and measuring tools", items: "Self-built testing rig, scale, micrometer, calipers, humidity meter and 10 kg of PLA; Gate 0", total: "About $1,000" },
     { phase: "4 · Second printer", items: "QIDI Q3D Combo ($999) once it is available, or a second Plus5", total: "About $1,000" },
-    { phase: "5 · First 5 testers", items: "Spools and shipping for the first 5 community testers", total: "About $1,000" },
+    { phase: "5 · First 5 testers", items: "Spools and shipping for the first 5 testers", total: "About $1,000" },
     { phase: "6 · Next 5 testers", items: "Spools and shipping for 5 more testers; Gate 3", total: "About $1,000" },
     { phase: "7 · Learning from prints, part 1", items: "Camera, accelerometer, filament and shipping for testers", total: "About $1,000" },
     { phase: "8 · Learning from prints, part 2", items: "Optional thermal camera, filament and shipping for testers", total: "About $1,000" },
@@ -66,7 +61,7 @@ window.GENESIS = {
 
   // People. Replace the [placeholders] with real names and details.
   team: [
-    { role: "Author and founder", name: "Vasilije Mehandzic", text: "Wrote the plan and runs the project and the campaign. [One or two sentences on your background.]" },
+    { role: "Author and founder", name: "Vasilije Mehandzic", text: "Wrote the plan and runs the project. [One or two sentences on your background.]" },
     { role: "Project lead (CEO)", name: "Vasilije Mehandzic*", text: "Runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. The role is unpaid for now; the budget goes only to equipment, filament and shipping.", note: "* For now. The project lead may change, for example to an expert in mechanical engineering or 3D printing." },
     { role: "AI agents", name: "Research team in simulation", text: "Write the code and test infill variants in simulation. No agent may claim an improvement without a physical measurement." }
   ],
@@ -139,38 +134,28 @@ window.GENESIS = {
 
   // The first 30 days, in public. status: "done", "now" or "next".
   nextSteps: [
-    { when: "Before day 1", title: "Plan, budget, site and campaign drafted", cost: "$0", status: "done" },
+    { when: "Before day 1", title: "Plan, budget and site drafted", cost: "$0", status: "done" },
     { when: "Day 1", title: "Public repository goes live with the plan as its first dated commit; this site gets its progress page", cost: "$0", status: "now" },
     { when: "Week 1", title: "The five benchmark parts sliced in OrcaSlicer and PrusaSlicer; predicted mass and print time posted", cost: "$0", status: "next" },
-    { when: "Week 2", title: "First prints, timed, with photos, as the first rows of the public results table", cost: "About $1,000, from our own funds", status: "next" },
-    { when: "Weeks 3–4", title: "Scale and testing rig bought and built, or a university lab arranged; first mass and breaking-force numbers; first update and funder vote", cost: "About $1,000, the first fundraising goal", status: "next" }
+    { when: "Week 2", title: "First prints, timed, with photos, as the first rows of the public results table", cost: "About $1,000", status: "next" },
+    { when: "Weeks 3–4", title: "Scale and testing rig bought and built, or a university lab arranged; first mass and breaking-force numbers; first update", cost: "About $1,000", status: "next" }
   ],
 
   // Public spending ledger. Add one line per expense, newest first.
   // e.g. { date: "2027-01-05", item: "Digital scale 0.01 g", amount: 32, category: "Equipment" }
   ledger: [],
 
-  // How the project is run in public. status: "live" or "planned".
-  openProject: [
-    { name: "Public plan and budget", status: "live", text: "The goal, the six phases, their gates and the cost of each phase are on this site." },
-    { name: "Every result public", status: "planned", text: "Code on GitHub at github.com/vasmehan/genesisslicer, and every test print with its G-code hash, force curve and fracture photo, failed results included." },
-    { name: "Every dollar public", status: "planned", text: "Donations and expenses run through a platform with a public ledger, such as Open Collective, and are listed below." },
-    { name: "Funders vote on direction", status: "planned", text: "Before each gate, funders get a short report and vote on the next choice, such as which variant gets printed. Measurements, not votes, decide whether a gate passes." },
-    { name: "What the AI agents run", status: "planned", text: "Claude agents write the code, run the simulations, update this site after every round, draft gate reports and voting proposals, and keep the public work log." },
-    { name: "What stays with people", status: "live", text: "Money, contracts, accounts, legal and patent decisions, and confirming physical test results stay with the author and the project lead." }
-  ],
-
   // Newest first. Add a new entry at the top for each update.
   updates: [
     {
       date: "2026-12-13",
-      title: "Budget split into small funding phases",
-      text: "The budget is now ten small funding phases of about $1,000 each, about $8,000 to $10,000 in all, with Washoe County, Nevada sales tax. We pay for the first, the QIDI Plus5 Combo and 10 kg of PLA, from our own funds; fundraising starts with the testing rig and goes on in order. There are no AI token or salary costs: the team does the work and builds the rig itself. Nothing has been bought yet."
+      title: "Simulations now run on our own computer",
+      text: "All simulations now run on our own Ryzen 9 computer and are checked again on GitHub before they count. This page shows the rough results, the pictures and what each phase of the project costs."
     },
     {
-      date: "2026-12-12",
-      title: "Compute pool is open: anyone can help from home",
-      text: "Download the code, run one command, and your computer works through simulation jobs for free, with no account and no API key. Each result is run again before it counts, and every contributor is thanked on the results page. The first test batch of 25 jobs took about 3 minutes of CPU time and cost $0. See Pool in the menu."
+      date: "2026-12-13",
+      title: "Budget split into small funding phases",
+      text: "The budget is now ten small funding phases of about $1,000 each, about $8,000 to $10,000 in all, with Washoe County, Nevada sales tax. The first is the QIDI Plus5 Combo and 10 kg of PLA, then the testing rig, and the rest follow in order. There are no AI token or salary costs: the team does the work and builds the rig itself. Nothing has been bought yet."
     },
     {
       date: "2026-12-12",
@@ -181,16 +166,6 @@ window.GENESIS = {
       date: "2026-12-12",
       title: "Author and project lead named",
       text: "Vasilije Mehandzic is the author and, for now, the project lead. The lead may change later; the role's budget stays at $5,000, paid per gate."
-    },
-    {
-      date: "2026-12-12",
-      title: "Project opened for funders",
-      text: "Decided to run the whole project in public: open results, a public ledger, and funder votes on direction. Patent questions noted honestly; see the note at the bottom of this page."
-    },
-    {
-      date: "2026-12-12",
-      title: "Site and campaign drafted",
-      text: "This site, the budget and the first campaign text are ready as a proposal. Nothing has been printed or measured yet."
     },
     {
       date: "2026-12-12",

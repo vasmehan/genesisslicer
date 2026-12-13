@@ -78,7 +78,6 @@
       box.querySelector(".gx-stats").innerHTML =
         '<div class="gx-stat"><b>' + (avg >= 0 ? "+" : "") + avg.toFixed(1) + "</b><span>points on average</span></div>" +
         '<div class="gx-stat"><b>+' + best.toFixed(1) + "</b><span>best single result</span></div>" +
-        '<div class="gx-stat"><b>' + names.filter(function (n) { return n !== "anonymous"; }).length + "</b><span>people computing</span></div>" +
         '<div class="gx-stat"><b>' + (P.checks || 0) + "</b><span>second-computer checks</span></div>";
       var bigNew = false;
       box.querySelector(".gx-cards").innerHTML = G.slice(0, nCards).map(function (g) {
@@ -89,7 +88,7 @@
           
           '<div class="gx-gain">' + (g[1] >= 0 ? "+" : "") + Number(g[1]).toFixed(1) + "<small>points</small></div>" +
           '<div class="gx-what">' + esc(what(g[0])) + "</div>" +
-          '<div class="gx-who">by ' + esc(names[g[2]] || "anonymous") + " · " + ago(g[3]) + (g[5] ? " · ✓ checked twice" : "") + "</div></article>";
+          '<div class="gx-who">' + ago(g[3]) + (g[5] ? " · ✓ checked twice" : "") + "</div></article>";
       }).join("");
       box.querySelector(".gx-mosaic").innerHTML = G.slice(0, shown).map(function (g) {
         return '<div class="gx-tile" style="--g:' + hue(g[1]) + '" title="' + esc(g[0] + ": " + (g[1] >= 0 ? "+" : "") + g[1] + " points") + '">' +

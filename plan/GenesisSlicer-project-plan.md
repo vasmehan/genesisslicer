@@ -99,7 +99,7 @@ Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result
 
 ## Team
 
-- **Wes, founder (US):** owns the project and the campaign, and makes the decision at each gate.
+- **Wes, founder (US):** owns the project and makes the decision at each gate.
 - **Vasilije Mehandzic, project lead (CEO)\*:** runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. The role is unpaid for now.
 - **AI agents:** write code and test variants in simulation, as described under Where AI agents work.
 
@@ -109,7 +109,7 @@ For now nobody is paid from the budget: the team writes the code, runs the resea
 
 ## Financial plan
 
-The project is paid for in small funding phases. Each starts only once the one before it is done, and rounded to thousands each paid phase comes to about $1,000; the whole plan comes to about $8,000 to $10,000. Funding phase 1, the simulations, costs nothing, because volunteers run them on their own computers. Funding phase 2, the first printer and 10 kg of PLA, is paid from our own funds. Fundraising starts with funding phase 3, the testing rig, and goes on in order. Gate 2, the first real test of the thesis, is reached after funding phase 4, at about $3,000 to $4,000. The table below keeps the detailed estimate.
+The project is paid for in small funding phases. Each starts only once the one before it is done, and rounded to thousands each paid phase comes to about $1,000; the whole plan comes to about $8,000 to $10,000. Funding phase 1, the simulations, costs nothing, because they run on our own Ryzen 9 computer. Funding phase 2 is the first printer and 10 kg of PLA, funding phase 3 the testing rig, and the rest follow in order. Gate 2, the first real test of the thesis, is reached after funding phase 4, at about $3,000 to $4,000. The table below keeps the detailed estimate.
 
 All figures are estimates in US dollars, at US prices in December 2026. Equipment and filament include Nevada sales tax for Washoe County, 8.265%; shipping doesn't, and amounts are rounded to $10. The budget has no AI token or salary costs: the team does the work itself. The low end assumes a cheaper frame for the testing rig and no optional equipment.
 
@@ -118,11 +118,11 @@ All figures are estimates in US dollars, at US prices in December 2026. Equipmen
 - **Filament:** PLA Rapido costs $24.99 per kg, about $27 with tax, and we count the same price for PETG, which comes in from Phase 3. One benchmark part is 10 to 25 g, plus about 30% for calibration and failed prints; Phase 2 is about 640 parts. The 20 kg bought in funding phases 2 and 3 also cover research Phases 1 and 2.
 - **Testers, from Phase 3:** each round, a tester gets 2 spools (one for the tests, one as a thank-you), about $54 with tax, plus shipping of the spools and prepaid return shipping for the parts, about $20 to $30. That is about $75 to $85 per tester per round in the US; shipping to other countries costs more.
 - **Equipment:** the two QIDI printers at their listed prices and the testing rig from its parts list; the rest is approximate and should be checked before buying.
-- **Server, optional:** if we want more computing than the volunteers give, a Hetzner AX102 server (16-core Ryzen 9 7950X3D, 128 GB RAM, 2 × 1.92 TB NVMe) can be rented for €259 a month plus €129 once, about $280 a month and $140 once at the ECB rate of December 11, 2026 (1 EUR = 1.0820 USD). It is rented month by month, only when needed, and is not in the totals.
+- **Server, optional:** if we need more computing than our own computer gives, a Hetzner AX102 server (16-core Ryzen 9 7950X3D, 128 GB RAM, 2 × 1.92 TB NVMe) can be rented for €259 a month plus €129 once, about $280 a month and $140 once at the ECB rate of December 11, 2026 (1 EUR = 1.0820 USD). It is rented month by month, only when needed, and is not in the totals.
 
 | Funding phase | What it pays for | Equipment | Filament | Shipping | Total |
 | --- | --- | --- | --- | --- | --- |
-| 2 · First printer, own funds | QIDI Plus5 Combo, 10 kg PLA | 920 | 270 | 0 | 1,190 |
+| 2 · First printer | QIDI Plus5 Combo, 10 kg PLA | 920 | 270 | 0 | 1,190 |
 | 3 · Testing rig and measuring tools | Rig parts, scale and measuring tools, 10 kg PLA; Gate 0 | 850–1,020 | 270 | 0 | 1,120–1,290 |
 | 4 · Second printer | QIDI Q3D Combo, or a second Plus5 | 1,080 | 0 | 0 | 1,080 |
 | 5 · First 5 testers | Spools and shipping; research Phase 3 | 0 | 480 | 100–150 | 580–630 |
@@ -149,39 +149,11 @@ Equipment by funding phase:
 
 Money is spent only once the previous step works:
 
-1. **Funding phase 1, now, $0:** simulations run on volunteers' computers, and we set up the repository, automatic slicing with OrcaSlicer and PrusaSlicer, and the results database, with no equipment to buy.
-2. **Funding phase 2, about $1,000, from our own funds:** the QIDI Plus5 Combo and 10 kg of PLA Rapido; the benchmark parts get printed, and print time is compared.
-3. **Funding phase 3, about $1,000, the first fundraising goal:** the parts for the self-built rig, a scale and the other measuring tools, and 10 kg of PLA; then mass and breaking force are measured and Gate 0 is checked.
+1. **Funding phase 1, now, $0:** simulations run on our own Ryzen 9 computer, and we set up the repository, automatic slicing with OrcaSlicer and PrusaSlicer, and the results database, with no equipment to buy.
+2. **Funding phase 2, about $1,000:** the QIDI Plus5 Combo and 10 kg of PLA Rapido; the benchmark parts get printed, and print time is compared.
+3. **Funding phase 3, about $1,000:** the parts for the self-built rig, a scale and the other measuring tools, and 10 kg of PLA; then mass and breaking force are measured and Gate 0 is checked.
 
 After that the slicer core is built at no cost, funding phase 4 adds the second printer (about $1,000), and Gate 2 is tested with filament already bought. Testers come in only from funding phase 5, when there is a result worth checking on other printers, so the call for testers can start after Gate 2.
-
-### Donations in tokens
-
-We found no way for someone to give tokens or API credit to another person's account, so donations come as money, and the money buys API credit. Two programs give free credit, but neither fits right now:
-
-- **AI for Science:** up to $20,000 in API credit over 6 months, but for researchers at universities and nonprofit institutes, with a focus on biology. It could only work through a partnership with a university, with no guarantee.
-- **Startup program:** credits and discounts worth up to $45,000 for early-stage companies, but the current cohort is full and applications are closed.
-
-In-kind donations are more realistic: it's worth asking filament and printer makers to sponsor the project with spools or equipment, and asking a university to lend a testing rig. That would cut costs most from Phase 3 on, where filament and shipping are the biggest item.
-
-### Can it start today, and where
-
-Because the founder lives in the US, the big platforms are open to this project. Preparation can start today: the site and a public GitHub repository. Money starts arriving only after the platform checks the account, which takes from a few days to a few weeks. Checked on December 12, 2026.
-
-| Platform | Good for | Before launch |
-| --- | --- | --- |
-| [GoFundMe](https://support.gofundme.com/hc/articles/360001972748) | One-time donations; built mainly for personal causes, but a research project can run there | Organizer in one of 20 supported countries, the US included |
-| [Kickstarter](https://help.kickstarter.com/en-us/articles/16236411-how-long-does-it-take-to-build-and-launch-a-project) | Hardware and software projects with rewards; all-or-nothing funding | Kickstarter's Trust & Safety team approves the project before launch |
-| [GitHub Sponsors](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account) | Monthly or one-time support for open-source work | Two-factor sign-in, a Stripe account and a tax form; GitHub reviews the application in a few days |
-| [Open Source Collective](https://opencollective.com/opensource/updates/updating-open-source-collectives-eligability-criteria) | A public budget and expenses, donations from anyone | Application review; the project must live under a GitHub organization, not a personal repository |
-
-Suggested slow start:
-
-1. **Today:** a GitHub organization with a public repository, and the site published with this plan and budget.
-2. **This week:** apply to GitHub Sponsors, and open a GoFundMe or send a Kickstarter campaign for review.
-3. **First fundraising goal:** about $1,000 for funding phase 3, the testing rig and measuring tools; funding phase 2 is paid from our own funds, and later goals follow the funding phases in order.
-
-Opening accounts, tax forms and applications are done by the founder.
 
 ## Protecting the idea
 
@@ -195,25 +167,23 @@ Publishing this plan protects the idea against other people's patents, but not a
 
 \* A possibility, not a promise. A filing needs a patent attorney and money that isn't in this budget, and a patent can conflict with an open license. The decision comes after Gate 2, once it's clear whether the project has produced anything new.
 
-## Open by default: funders see everything and help steer
+## Open by default
 
-Once Phase 0 works, the whole project runs in public through the site, and funders can follow every step and help choose what comes next.
+Once Phase 0 works, the whole project runs in public through the site, so anyone can follow every step.
 
 - **Every result public:** the code, every test print with its G-code hash, force-displacement curve and fracture photo go to the public results table on the site, failed results included.
-- **Every dollar public:** donations and expenses run through a platform with a public ledger, such as Open Collective, so anyone can see where the money went.
-- **Funders vote on direction:** before each gate, funders get a short report and vote on the next choice, such as which variant gets printed or which material comes next. Whether a gate is passed is decided by measurement, not by vote.
-- **What Claude runs:** AI agents write the code, run the simulations, update the site after every round, draft gate reports and voting proposals, and keep the public log.
+- **Every dollar public:** every expense is listed on the site with its date, what it bought and what it cost.
+- **What Claude runs:** AI agents write the code, run the simulations, update the site after every round, draft gate reports, and keep the public log.
 - **What stays with people:** money, contracts, accounts, legal and patent decisions, and confirming physical test results stay with Wes and the project lead. Claude can't hold funds or sign anything.
-- **Steering versus owning:** a vote that guides the work fits a donation campaign. If funders are meant to own a share of the project or its profits, that becomes an investment under US securities rules ([Regulation Crowdfunding](https://www.sec.gov/resources-small-businesses/regulation-crowdfunding-guidance-issuers)) and needs a lawyer.
 
 ### The first 30 days, in public
 
-So funders see action from day one, these are the targets for the first month:
+These are the targets for the first month:
 
 1. **Day 1:** the public repository goes live with this plan as its first dated commit, and the site gets a progress page.
 2. **Week 1:** the five benchmark parts are sliced in OrcaSlicer and PrusaSlicer, and the predicted mass and print time are posted.
 3. **Week 2:** first prints, weighed and timed, with photos, as the first rows of the public results table.
-4. **Weeks 3 and 4:** a testing rig is built or a university lab arranged, the first breaking-force numbers are posted, and funders get the first update and vote.
+4. **Weeks 3 and 4:** a testing rig is built or a university lab arranged, the first breaking-force numbers and the first update are posted.
 
 ## Tech stack
 
@@ -297,14 +267,7 @@ The biggest risk isn't technical but scope: a project chasing five directions at
 - [How Much Is Filament for a 3D Printer? (2026 Pricing & Waste Guide)](https://www.snapmaker.com/blog/how-much-is-filament-for-a-3d-printer/), Snapmaker
 - [TestrBot: the $300 Universal Test Machine](https://instructables.com/TestrBot-The-300-Universal-Test-Machine), Instructables
 - [USPS Ground Advantage vs Priority Mail 2026](https://www.ship.com/post/usps-ground-advantage-vs-priority-mail-2026), Ship.com
-- [Anthropic's AI for Science Program](https://support.claude.com/en/articles/11199177-anthropics-ai-for-science-program), Claude Help Center
-- [Claude Startups](https://claude.com/programs/startups), Anthropic
-- [Who can start a fundraiser](https://support.gofundme.com/hc/articles/360001972748), GoFundMe
-- [How long does it take to build and launch a project](https://help.kickstarter.com/en-us/articles/16236411-how-long-does-it-take-to-build-and-launch-a-project), Kickstarter
-- [About GitHub Sponsors](https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors) and [Setting up GitHub Sponsors](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/setting-up-github-sponsors-for-your-personal-account), GitHub Docs
-- [Updating Open Source Collective's Eligibility Criteria](https://opencollective.com/opensource/updates/updating-open-source-collectives-eligability-criteria), Open Collective
 - [MPEP 2153: Prior art exceptions under AIA 35 U.S.C. 102(b)(1)](https://www.uspto.gov/web/offices/pac/mpep/s2153.html), USPTO
 - [Guide for applicants: novelty and non-prejudicial disclosures](https://www.epo.org/en/legal/guide-epc/2023/ga_c3_3_1.html), European Patent Office
 - [US 12623410 B2: Dynamic print infill adjustment for determined stress points](https://www.goveda.com/patent/US-12623410-B2), IBM
 - [Defensive publication](https://en.wikipedia.org/wiki/Defensive_publication), Wikipedia
-- [Regulation Crowdfunding: Guidance for Issuers](https://www.sec.gov/resources-small-businesses/regulation-crowdfunding-guidance-issuers), SEC

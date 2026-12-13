@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GenesisSlicer · an AI-native slicer that prints stronger parts</title>
-  <meta name="claude:search" content="A project website for GenesisSlicer, an open research effort to build a 3D printing slicer that lays infill along stress lines. Visitors see a phase-by-phase progress tracker with measurement gates, an architecture diagram, the testing method, a community tester program and a funding breakdown. Similar to a crowdfunding or open-source project landing page.">
+  <meta name="claude:search" content="A project website for GenesisSlicer, an open research effort to build a 3D printing slicer that lays infill along stress lines. Visitors see a phase-by-phase progress tracker with measurement gates, an architecture diagram, the testing method, a tester program and a cost breakdown. Similar to an open-source research project landing page.">
   <meta name="author" content="Vasilije Mehandzic">
   <meta name="description" content="GenesisSlicer is an open research project to build a 3D printing slicer that lays infill along the stress lines in a part. Follow the progress, phase by phase.">
   <link rel="canonical" href="https://genesisslicer.com/">
@@ -24,17 +24,16 @@
       </a>
       <nav class="nav" aria-label="Sections">
         <a href="#results">Live results</a>
-        <a href="#run">Run a job</a>
         <a href="#idea">The idea</a>
         <a href="#numbers">The numbers</a>
         <a href="#progress">Plan</a>
-        <a href="#open">Open books</a>
+        <a href="#open">Spending</a>
         <a href="#team-section">Team</a>
-        <a href="#funding">Support</a>
+        <a href="#funding">Cost</a>
         <a href="gallery/">Gallery</a>
         <a href="results/">All results</a>
       </nav>
-      <a class="btn btn--small" href="#run">Add your computer</a>
+      <a class="btn btn--small" href="gallery/">See the gallery</a>
     </div>
   </header>
 
@@ -52,64 +51,19 @@
     <!-- ============ LIVE RESULTS ============ -->
     <section class="live" id="results" aria-labelledby="live-title">
       <div class="wrap">
-        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Live · open simulation pool · Day <span id="day-count">1</span></p>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Live · simulations · Day <span id="day-count">1</span></p>
         <h1 id="live-title">Same plastic.<br><span class="grad">Stronger part.</span></h1>
         <p class="lede">
-          Right now, volunteers' computers are testing one idea: lay a 3D print's infill along the lines the stress
+          Right now our own Ryzen 9 computer is testing one idea: lay a 3D print's infill along the lines the stress
           follows, instead of a fixed grid. Every card below is one finished simulation, run again on GitHub before it counts.
         </p>
         <div class="hero__cta">
-          <a class="btn" href="#run">Add your computer</a>
+          <a class="btn" href="gallery/">See the gallery</a>
           <a class="btn btn--ghost" href="results/#pool">Every result so far</a>
           <a class="btn btn--ghost" href="#idea">What is this?</a>
         </div>
         <div data-gallery data-pool="results/pool.json" data-thumbs="results/thumbs/" data-cards="9" data-mosaic="0"></div>
         <p class="live__more"><a href="gallery/">See every result in the gallery →</a> <span aria-hidden="true">·</span> <a href="#numbers">What the numbers mean ↓</a></p>
-      </div>
-    </section>
-
-    <!-- ============ RUN ONE JOB ============ -->
-    <section class="section section--alt" id="run" aria-labelledby="run-title">
-      <div class="wrap">
-        <h2 id="run-title" class="section__title">Add your computer. It costs nothing.</h2>
-        <p class="section__lede">
-          The simulations run on volunteers' own computers, so they need no money and no AI tokens.
-          One job takes from a second to about a minute. You need Python 3.10 or newer; no account, no API key.
-        </p>
-
-        <div class="runjob">
-          <div data-runbox><p>Get the code at <a href="https://github.com/vasmehan/genesisslicer/tree/main/pool">github.com/vasmehan/genesisslicer/pool</a> and follow the three steps there.</p></div>
-
-          <div class="meter" id="compute-meter" aria-live="polite">
-            <p class="status-card__label">Simulation compute, live</p>
-            <div class="meter__big"><span id="m-left">855</span><small>jobs waiting for volunteers</small></div>
-            <div class="bar bar--big" role="progressbar" aria-label="Progress of the current batch"><div class="bar__fill" id="m-fill" style="width:0%"></div></div>
-            <dl class="est">
-              <div><dt>Jobs done by volunteers, all batches</dt><dd id="m-done">25</dd></div>
-              <div><dt>Checks by a second computer</dt><dd id="m-checks">0</dd></div>
-              <div><dt>CPU time donated</dt><dd id="m-cpu">3 min</dd></div>
-              <div><dt>Paid for simulation compute</dt><dd class="good">$0</dd></div>
-              <div><dt>AI tokens used for simulations</dt><dd class="good">0</dd></div>
-              <div><dt>Same work in a cloud server</dt><dd id="m-cloud">under $0.01</dd></div>
-            </dl>
-            <p class="footnote">Cloud figure assumes $0.05 per CPU-core hour, a typical on-demand price. It shows how cheap one simulation is; the real saving is that no AI agent session has to run and watch them.</p>
-          </div>
-        </div>
-
-        <div style="margin-top:20px">
-          <div class="card">
-            <h3>How we stop fake results</h3>
-            <ul class="checklist">
-              <li><strong>Run again before it counts.</strong> As soon as a batch of results arrives, GitHub runs each job again from scratch on its own computers, up to ten batches at a time.</li>
-              <li><strong>Numbers must match.</strong> Only results whose numbers come out the same, within a small tolerance, are published. The few that differ are set aside and their jobs stay open.</li>
-              <li><strong>Results only.</strong> A pull request from the pool may only add result files; one that touches code fails the check.</li>
-              <li><strong>Settings can't be changed.</strong> The job inside the file must be exactly the job in the list.</li>
-              <li><strong>Hash check.</strong> Each file carries a fingerprint of its numbers; an edited file no longer matches it.</li>
-              <li><strong>Second computers.</strong> Checks by other volunteers run the same job again, so each result can be confirmed twice.</li>
-              <li><strong>Flagged, not hidden.</strong> A job where the two infills end up with different plastic is shown but not counted.</li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -420,13 +374,11 @@ time on a laptop                10.7 s</pre>
     <!-- ============ OPEN PROJECT ============ -->
     <section class="section section--dark" id="open" aria-labelledby="open-title">
       <div class="wrap">
-        <p class="eyebrow eyebrow--light">Built in the open*</p>
-        <h2 id="open-title" class="section__title">You can see every dollar, every test and every decision.</h2>
+        <p class="eyebrow eyebrow--light">Open books</p>
+        <h2 id="open-title" class="section__title">Every dollar we spend is listed here.</h2>
         <p class="section__lede">
-          Funders don't just donate and wait. Once Phase 0 works, the whole project runs in public through this site:
-          every result, every dollar, and a vote before each gate on what comes next. Items marked planned start with the work; nothing here is shown as already built.
+          Each expense appears with its date, what it bought and what it cost, so the real cost can be compared with the estimate below.
         </p>
-        <div class="open-grid" id="open-features"></div>
 
         <div class="ledger">
           <div class="ledger__head">
@@ -441,10 +393,6 @@ time on a laptop                10.7 s</pre>
           </div>
         </div>
 
-        <p class="open-how">
-          <strong>Steering, not owning.</strong> Backers donate and help steer the work; they don't buy a share of the project or its profits.
-          Offering a share would make this an investment under US securities rules and would need a lawyer first.
-        </p>
       </div>
     </section>
 
@@ -497,29 +445,18 @@ time on a laptop                10.7 s</pre>
     <!-- ============ FUNDING ============ -->
     <section class="section" id="funding" aria-labelledby="funding-title">
       <div class="wrap">
-        <h2 id="funding-title" class="section__title">What support pays for</h2>
+        <h2 id="funding-title" class="section__title">What the project costs</h2>
         <p class="section__lede">
-          Simulations cost nothing: volunteers run them on their own computers. Money is only needed for the measuring equipment, a second printer, and filament and shipping for test prints and community testers. We pay for the first printer ourselves.
+          Simulations cost nothing: they run on our own computer. Money is only needed for the measuring equipment, a second printer, and filament and shipping for test prints and testers.
         </p>
 
-        <div class="funding">
-          <div class="funding__card" id="funding-goal">
-            <p class="funding__raised" id="funding-raised">Goal to be announced</p>
-            <p class="funding__of" id="funding-of">The campaign has not launched yet.</p>
-            <div class="bar bar--big" id="funding-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Funding progress">
-              <div class="bar__fill" id="funding-fill" style="width:0%"></div>
-            </div>
-            <p class="funding__backers" id="funding-backers"></p>
-            <a class="btn" data-link="campaign" href="#">Support the project</a>
-            <p class="footnote" data-when-no-campaign hidden>The support link will appear here when the campaign opens.</p>
-          </div>
-
+        <div class="funding funding--one">
           <div class="funding__card funding__card--compute">
             <p class="status-card__label">Estimated cost</p>
             <dl class="est">
-              <div><dt>Running simulations</dt><dd class="good">$0, volunteers' computers</dd></div>
-              <div><dt>Funding phase 2, the first printer, from our own funds</dt><dd id="est-own">About $1,000</dd></div>
-              <div><dt>First fundraising goal: funding phase 3, the testing rig and measuring tools</dt><dd id="est-goal">About $1,000</dd></div>
+              <div><dt>Running simulations</dt><dd class="good">$0, our own computer</dd></div>
+              <div><dt>Funding phase 2, the first printer and 10 kg of PLA</dt><dd id="est-own">About $1,000</dd></div>
+              <div><dt>Funding phase 3, the testing rig and measuring tools</dt><dd id="est-goal">About $1,000</dd></div>
               <div><dt>Funding phases 2 to 4, to Gate 2, the first real proof</dt><dd id="est-gate2">About $3,000 to $4,000</dd></div>
               <div class="est__total"><dt>All ten paid funding phases</dt><dd id="est-total">About $8,000 to $10,000</dd></div>
               <div><dt>Optional: a rented server for heavier simulations</dt><dd id="est-server">About $280 a month</dd></div>
@@ -605,8 +542,6 @@ time on a laptop                10.7 s</pre>
         <a href="results/">Simulation results</a>
         <a data-link="repository" href="https://github.com/vasmehan/genesisslicer">Code on GitHub</a>
         <a data-link="contact" href="#">Contact</a>
-        <a href="#run">Run one job</a>
-        <a data-link="campaign" href="#">Support</a>
       </p>
       <p class="muted small">
         Related work: <a href="https://research.tudelft.nl/en/publications/a-framework-for-adaptive-width-control-of-dense-contour-parallel-" target="_blank" rel="noopener">Arachne</a>,
@@ -621,34 +556,6 @@ time on a laptop                10.7 s</pre>
 
   <script src="site/assets/data.js"></script>
   <script src="site/assets/app.js"></script>
-  <script src="site/assets/pool-live.js" data-pool="results/pool.json" data-page="results/#pool" defer></script>
-  <script src="site/assets/runbox.js" defer></script>
   <script src="site/assets/pool-gallery.js" defer></script>
-  <script>
-  (function () {
-    document.querySelectorAll(".cmd__copy").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var t = b.parentNode.querySelector("code").textContent;
-        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
-          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
-        }, function () { b.textContent = "Select and copy"; });
-      });
-    });
-    var COST_PER_CORE_HOUR = 0.05;
-    function set(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
-    fetch("results/pool.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (P) {
-      if (!P) return;
-      var left = P.open_in_queue != null ? P.open_in_queue : P.total - P.done, pct = P.total ? 100 * P.done / P.total : 0;
-      set("m-left", left.toLocaleString("en-US"));
-      document.getElementById("m-fill").style.width = Math.max(pct, 1) + "%";
-      set("m-done", (P.all_jobs_done || P.done).toLocaleString("en-US"));
-      set("m-checks", (P.checks || 0).toLocaleString("en-US"));
-      var min = (P.cpu_seconds || 0) / 60;
-      set("m-cpu", min < 120 ? Math.round(min) + " min" : (min / 60).toFixed(1) + " h");
-      var usd = (P.cpu_seconds || 0) / 3600 * COST_PER_CORE_HOUR;
-      set("m-cloud", usd < 0.01 ? "under $0.01" : "$" + usd.toFixed(2));
-    }).catch(function () {});
-  })();
-  </script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GenesisSlicer · Gallery of every result</title>
   <meta name="author" content="Vasilije Mehandzic">
-  <meta name="description" content="Every accepted GenesisSlicer pool result as a picture: a normal grid and infill along the stress lines, same amount of plastic. Filter by part, infill, load angle and walls. Simulation only.">
+  <meta name="description" content="Every accepted GenesisSlicer simulation result as a picture: a normal grid and infill along the stress lines, same amount of plastic. Filter by part, infill, load angle and walls. Simulation only.">
   <link rel="canonical" href="https://genesisslicer.com/gallery/">
   <meta property="og:url" content="https://genesisslicer.com/gallery/">
   <meta property="og:type" content="website">
@@ -95,12 +95,11 @@
       </a>
       <nav class="nav" aria-label="Sections">
         <a href="../#results">Live results</a>
-        <a href="../#run">Run a job</a>
         <a href="./" aria-current="page" style="color:var(--ink)">Gallery</a>
         <a href="../results/">All results</a>
         <a href="https://github.com/vasmehan/genesisslicer">Code</a>
       </nav>
-      <a class="btn btn--small" href="../#run">Add your computer</a>
+      <a class="btn btn--small" href="../">Project home</a>
     </div>
   </header>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -116,7 +115,7 @@
       <div class="wrap">
         <h1>Every result, <span>as a picture</span></h1>
         <p>Each picture shows one part twice: the usual grid infill and infill laid along the stress lines, with the same amount of plastic.
-          Every result was computed by a volunteer's computer and reproduced by GitHub before it counts.</p>
+          Every result was computed on our own computer and reproduced by GitHub before it counts.</p>
         <p class="small muted"><b style="color:var(--warn)">Simulation only.</b> “Along the load” is a geometric measure from a 2D model, not measured strength. Nothing here has been printed or broken yet.</p>
         <div class="gl-stats" id="stats"></div>
         <p class="gl-legend"><span>Line color: how hard that spot is loaded, low</span> <i></i> <span>high. Click any card to see it large with its numbers.</span></p>
@@ -225,7 +224,7 @@
       var avg = g.length ? g.reduce(function (a, b) { return a + b; }, 0) / g.length : 0;
       $("count").textContent = list.length.toLocaleString() + (list.length === rows.length ? " results" : " of " + rows.length.toLocaleString() + " results") +
         (g.length ? " · average " + sign(avg) + " points" : "");
-      $("grid").innerHTML = list.length ? "" : '<p class="gl-empty">No result matches these filters yet. More arrive as volunteers compute them.</p>';
+      $("grid").innerHTML = list.length ? "" : '<p class="gl-empty">No result matches these filters yet. More arrive as the simulations run.</p>';
       shown = 0; more();
       writeUrl();
     }
@@ -236,7 +235,7 @@
         html += '<button class="gl-card" type="button" data-i="' + i + '"><div class="gl-pic">' + pic(r) + "</div>" +
           '<div class="gl-gain' + (r.gain_pts < 0 ? " neg" : "") + '">' + sign(r.gain_pts) + "<small>points</small></div>" +
           '<div class="gl-what">' + esc(what(r)) + "</div>" +
-          '<div class="gl-who">by ' + esc(names[r.who] || "anonymous") + " · " + ago(r.finished_utc) + (r.checked ? " · ✓ checked twice" : "") + "</div></button>";
+          '<div class="gl-who">' + ago(r.finished_utc) + (r.checked ? " · ✓ checked twice" : "") + "</div></button>";
       }
       $("grid").insertAdjacentHTML("beforeend", html);
       shown = end;
@@ -276,7 +275,6 @@
           row("Stress line spacing", r.stress_line_spacing_mm == null ? "–" : r.stress_line_spacing_mm.toFixed(2) + " mm") +
           row("Peak stress", r.peak_stress_mpa == null ? "–" : r.peak_stress_mpa + " MPa") +
           row("Mesh", (r.elements || 0).toLocaleString() + " triangles") +
-          row("Computed by", esc(names[r.who] || "anonymous")) +
           row("Time", r.seconds == null ? "–" : r.seconds.toFixed(1) + " s") +
           row("Finished", esc(ago(r.finished_utc))) +
           row("Second computer", r.checked ? "✓ matched" : "not yet") +
@@ -312,13 +310,11 @@
       opts($("f-walls"), uniq("walls"), function (v) { return v + (v === 1 ? " wall" : " walls"); }, "All");
       var g = rows.map(function (r) { return r.gain_pts; }).filter(function (x) { return x != null; });
       var avg = g.length ? g.reduce(function (a, b) { return a + b; }, 0) / g.length : 0;
-      var people = names.filter(function (n) { return n !== "anonymous"; }).length;
       $("stats").innerHTML =
         '<div class="gl-stat"><b>' + rows.length.toLocaleString() + "</b><span>accepted results</span></div>" +
         '<div class="gl-stat"><b>' + rows.filter(function (r) { return r.picture; }).length.toLocaleString() + "</b><span>with a picture so far</span></div>" +
         '<div class="gl-stat"><b>' + sign(avg) + "</b><span>points on average</span></div>" +
-        '<div class="gl-stat"><b>' + sign(g.length ? Math.max.apply(null, g) : 0) + "</b><span>best single result</span></div>" +
-        '<div class="gl-stat"><b>' + people + "</b><span>" + (people === 1 ? "person" : "people") + " computing</span></div>";
+        '<div class="gl-stat"><b>' + sign(g.length ? Math.max.apply(null, g) : 0) + "</b><span>best single result</span></div>";
       readUrl(); apply();
       var h = decodeURIComponent(location.hash.slice(1));
       if (h) { var i = list.findIndex(function (r) { return r.id === h; }); if (i >= 0) show(i); }

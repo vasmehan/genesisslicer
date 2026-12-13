@@ -33,22 +33,12 @@ On average the stress-line infill puts about 21 percentage points more of its le
 |---|---|---|
 | ![Hook stress field](results/hook_stress.png) | ![Hook grid infill](results/hook_grid.png) | ![Hook stress-line infill](results/hook_lines.png) |
 
-## Compute pool: help from your own computer
+## Simulations
 
-Anyone can run simulation jobs at home, for free, with one command, and appear on the results page with a thank-you. No account, API key or payment is needed.
+All simulation jobs run on our own Ryzen 9 computer. Every result is run again on GitHub before it counts, at no cost and with no AI tokens.
 
-```
-python -m pip install -r pool/requirements.txt
-python pool/run.py --name YOUR_GITHUB_NAME --workers auto --forever --submit
-```
-
-That uses every processor core, keeps going until you press Ctrl+C, and sends the results 128 at a time; GitHub runs them again and publishes the ones that come out the same (after `gh auth login` once; see [pool/README.md](pool/README.md#sending-your-results)). Any Python from 3.10 up works, including 3.14.
-
-Batch **sweep1** (5 parts × 5 infill densities, 10% to 40%) was run once as a test: 25 of 25 jobs, 187 seconds of CPU time, 0 AI tokens, $0. Every result reproduced when run again. Two jobs ended up with unequal plastic and do not count until they are fixed.
-
-- How it works: [pool/README.md](pool/README.md)
-- Live board, leaderboard and latest results: [results page](https://genesisslicer.com/results/#pool)
-- Other ways to help (your own AI, printing tests, reviews): [CONTRIBUTING.md](CONTRIBUTING.md)
+- Rough results and the job board: [results page](https://genesisslicer.com/results/#pool)
+- Every result as a picture: [gallery](https://genesisslicer.com/gallery/)
 
 ## What is in this repository
 
@@ -58,9 +48,9 @@ Batch **sweep1** (5 parts × 5 infill densities, 10% to 40%) was run once as a t
 | `scripts/run_all.py` | Runs the whole round: parts, STLs, stress fields, both infills, pictures, `results.json` and the results page |
 | `parts/` | The five test parts as STL files |
 | `results/` | Round 1 pictures, raw numbers (`results.json`), the compute log (`runs.json`), the pool summary (`pool.json`) and the results page |
-| `pool/` | The compute pool: jobs, the runner, the checker and everyone's results |
+| `pool/` | The simulation jobs, the runner, the checker and the results |
 | `plan/` | The project plan as a web page, PDF and Markdown |
-| `site/` | The progress website, served at genesisslicer.com (the page itself is `index.html` at the top of the project), with the plan and the crowdfunding campaign text in `site/docs/` |
+| `site/` | The progress website, served at genesisslicer.com (the page itself is `index.html` at the top of the project), with the plan in `site/docs/` |
 
 ## Run it yourself
 
