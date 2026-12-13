@@ -182,6 +182,9 @@ def _refresh_sent():
         print(f"{len(SENT)} job(s) already sent by someone and waiting for the check; this computer skips them.")
 
 
+RECYCLE = 100   # after this many jobs per worker, the worker processes are replaced: memory they keep does not pile up
+
+
 def _git_pull():
     """Fetch new batches. Result files that are already in the project (yours, merged) are not in the way."""
     if not (ROOT / ".git").exists():
@@ -320,6 +323,7 @@ def main():
     sender = {"thread": None, "again": False, "min": 0}
 
     pending = {"n": 0}
+    fresh = {"since": 0}                  # jobs the current worker processes have run
 
     def send(wait=False, min_files=0):
         """Send new results in the background, so computing never waits. Several finished at once go together."""
@@ -364,6 +368,7 @@ def main():
         nonlocal jobs_done, checks_done, agree, cpu
         line, match = _save(job, metrics, seconds, verify, args, me)
         cpu += seconds
+        fresh["since"] += 1
         if verify:
             checks_done += 1
             agree += bool(match)
@@ -384,8 +389,15 @@ def main():
             if args.forever and time.time() - last_pull > 1800:
                 print("git pull:", _git_pull()); _refresh_sent()
                 last_pull = time.time()
+            if pool is not None and fresh["since"] >= RECYCLE * workers and not running:
+                pool.shutdown(wait=True)          # replace the worker processes, so memory they keep is given back
+                pool = ProcessPoolExecutor(max_workers=workers)
+                fresh["since"] = 0
+                print("Started fresh worker processes (done now and then, so memory does not pile up).")
             started = n
             want = (workers - len(running)) if limit is None else min(workers - len(running), limit - n)
+            if pool is not None and fresh["since"] >= RECYCLE * workers:
+                want = 0                          # let the running jobs finish, then replace the workers
             if want > 0:
                 busy = {j["id"] for j, _, _ in running.values()} | too_big
                 mem = None
@@ -432,6 +444,7 @@ def main():
                     running.clear()
                     pool.shutdown(wait=False, cancel_futures=True)
                     pool = ProcessPoolExecutor(max_workers=workers)
+                    fresh["since"] = 0
                 continue
             if limit is not None and n >= limit:
                 break
