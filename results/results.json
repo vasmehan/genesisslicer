@@ -37,7 +37,7 @@
       "lines_png": "cantilever_lines.png",
       "grid_lines": 45,
       "stress_lines": 40,
-      "seconds": 2.8
+      "seconds": 5.0
     },
     {
       "key": "beam",
@@ -85,7 +85,7 @@
       "lines_png": "l_bracket_lines.png",
       "grid_lines": 55,
       "stress_lines": 49,
-      "seconds": 1.3
+      "seconds": 2.1
     },
     {
       "key": "hook",
@@ -133,7 +133,7 @@
       "lines_png": "tensile_lines.png",
       "grid_lines": 88,
       "stress_lines": 64,
-      "seconds": 2.9
+      "seconds": 4.9
     }
   ]
 }
