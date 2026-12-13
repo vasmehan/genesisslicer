@@ -1,0 +1,38 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "sweep11-hook-35-tm50-s0",
+    "batch": "sweep11",
+    "part": "hook",
+    "infill_pct": 35,
+    "load_angle_deg": -50,
+    "grid_spacing_mm": 2.57,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 2,
+    "shift": 0.0
+  },
+  "metrics": {
+    "elements": 4888,
+    "peak_stress_mpa": 56.7,
+    "grid_length_mm": 538.7,
+    "stress_length_mm": 549.0,
+    "length_diff_pct": 1.9,
+    "stress_line_spacing_mm": 2.34,
+    "grid_alignment_pct": 50.4,
+    "stress_alignment_pct": 80.9,
+    "gain_pts": 30.4
+  },
+  "contributor": "vasmehan",
+  "seconds": 34.7,
+  "code_version": "07c5f51",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-13T05:34:47Z",
+  "sha256": "6d25556fb235b7be12e99555c3a9e09de76f2d547d405c3624a3f52bb7921003"
+}
