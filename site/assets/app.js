@@ -128,23 +128,22 @@
   }
 
   var E = D.estimate || {};
-  setText("est-phase0", E.phase0 || "");
+  setText("est-own", E.ownFunds || "");
   setText("est-gate2", E.toGate2 || "");
-  setText("est-project", E.projectNoLead || "");
-  setText("est-lead", E.lead || "");
   setText("est-total", E.projectTotal || "");
-  setText("est-tokens", E.tokens || "");
+  setText("est-server", E.server || "");
+  setText("est-work", E.work || "");
   setText("est-goal", E.firstGoal || "");
   setText("est-note", E.note || "");
 
   var tbody = document.getElementById("budget-rows");
-  var COLS = ["phase", "compute", "filament", "shipping", "equipment", "lead", "total"];
+  var COLS = ["phase", "items", "total"];
   function budgetRow(b, cls) {
     var tr = el("tr", cls || null);
     COLS.forEach(function (k, i) {
       var v = b[k] === undefined ? "" : b[k];
-      var td = el("td", i ? "num" : null, v);
-      td.setAttribute("data-l", ["Phase", "AI agents (code)", "Filament", "Shipping", "Equipment", "Project lead", "Total"][i]);
+      var td = el("td", i === COLS.length - 1 ? "num" : null, v);
+      td.setAttribute("data-l", ["Funding phase", "What it pays for", "Total"][i]);
       tr.appendChild(td);
     });
     return tr;

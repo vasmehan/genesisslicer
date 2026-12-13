@@ -100,53 +100,60 @@ Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result
 ## Team
 
 - **Wes, founder (US):** owns the project and the campaign, and makes the decision at each gate.
-- **Vasilije Mehandzic, project lead (CEO)\*:** runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. Budget: $5,000 for the whole project.
+- **Vasilije Mehandzic, project lead (CEO)\*:** runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. The role is unpaid for now.
 - **AI agents:** write code and test variants in simulation, as described under Where AI agents work.
 
 \* The project lead may change.
 
-If the project runs 12 to 18 months, $5,000 comes to about $280 to $420 a month, so this is a part-time role or an honorarium, not a full salary. Paying $1,000 at each of Gates 0 to 4 ties the money to measured results. A contract with someone in another country has tax and legal effects on both sides, so check them before signing. A lead in Serbia may also make it easier to use a testing rig at a local university.
+For now nobody is paid from the budget: the team writes the code, runs the research and builds the testing rig itself, so the money goes only to equipment, filament and shipping. If a paid lead joins later, for example an expert in mechanical engineering, that becomes a new line in the budget. A contract with someone in another country has tax and legal effects on both sides, so check them before signing. A lead in Serbia may also make it easier to use a testing rig at a local university.
 
 ## Financial plan
 
-The whole project, Phases 0 to 5, costs roughly $6,500 to $14,000 without the expert lead, or $11,500 to $18,700 with the lead's $5,000. Reaching Gate 2, the first real test of the thesis, costs about $1,400 to $4,800 without the lead and $4,400 to $7,800 with them. Early on, tokens and measuring equipment cost the most; from Phase 3, filament and shipping for testers become the biggest item.
+The project is paid for in small funding phases. Each starts only once the one before it is done, and rounded to thousands each paid phase comes to about $1,000; the whole plan comes to about $8,000 to $10,000. Funding phase 1, the simulations, costs nothing, because volunteers run them on their own computers. Funding phase 2, the first printer and 10 kg of PLA, is paid from our own funds. Fundraising starts with funding phase 3, the testing rig, and goes on in order. Gate 2, the first real test of the thesis, is reached after funding phase 4, at about $3,000 to $4,000. The table below keeps the detailed estimate.
 
-All figures are rough estimates in US dollars, at US prices in December 2026. The low end is the frugal version: a printer we already own, a university testing rig and a cheaper model for routine tasks. The high end is the full version: everything is bought, the strongest model does all the work, and part of the work gets redone.
+All figures are estimates in US dollars, at US prices in December 2026. Equipment and filament include Nevada sales tax for Washoe County, 8.265%; shipping doesn't, and amounts are rounded to $10. The budget has no AI token or salary costs: the team does the work itself. The low end assumes a cheaper frame for the testing rig and no optional equipment.
 
 **Assumptions:**
 
-- **Tokens:** one agent session uses about 3 million tokens, mostly cache reads, which is about $1.50 on Sonnet 5.5 and about $3 on Opus 5.5 at API prices. We count $2 to $6 per session, because some work gets redone. Sessions per phase: 40, 200, 250, 150, 150, 150. The low end is below the first estimate because Sonnet handles routine tasks.
-- **Filament:** PLA costs about $18 to $25 per kg; we count $20 to $25 because PETG comes in from Phase 3. One benchmark part is 10 to 25 g, plus about 30% for calibration and failed prints; Phase 2 is about 640 parts.
-- **Testers, from Phase 3:** each round, a tester gets 2 spools (one for the tests, one as a thank-you), about $40 to $50, plus shipping of the spools and prepaid return shipping for the parts, about $20 to $30. That is $60 to $80 per tester per round in the US; shipping to other countries costs more.
-- **Expert lead:** $5,000 for the whole project, paid as $1,000 at each of Gates 0 to 4.
-- **Equipment:** prices are approximate and should be checked before buying.
+- **Filament:** PLA Rapido costs $24.99 per kg, about $27 with tax, and we count the same price for PETG, which comes in from Phase 3. One benchmark part is 10 to 25 g, plus about 30% for calibration and failed prints; Phase 2 is about 640 parts. The 20 kg bought in funding phases 2 and 3 also cover research Phases 1 and 2.
+- **Testers, from Phase 3:** each round, a tester gets 2 spools (one for the tests, one as a thank-you), about $54 with tax, plus shipping of the spools and prepaid return shipping for the parts, about $20 to $30. That is about $75 to $85 per tester per round in the US; shipping to other countries costs more.
+- **Equipment:** the two QIDI printers at their listed prices and the testing rig from its parts list; the rest is approximate and should be checked before buying.
+- **Server, optional:** if we want more computing than the volunteers give, a Hetzner AX102 server (16-core Ryzen 9 7950X3D, 128 GB RAM, 2 × 1.92 TB NVMe) can be rented for €259 a month plus €129 once, about $280 a month and $140 once at the ECB rate of December 11, 2026 (1 EUR = 1.0820 USD). It is rented month by month, only when needed, and is not in the totals.
 
-| Phase | Tokens | Filament | Shipping | Equipment | Lead | Total |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0 · Measurement loop | 80–240 | 40–50 | 0 | 110–1,420 | 1,000 | 1,230–2,710 |
-| 1 · Slicer core | 400–1,200 | 80–100 | 0 | 0 | 1,000 | 1,480–2,300 |
-| 2 · Load-aware infill | 500–1,500 | 200–300 | 0 | 0 | 1,000 | 1,700–2,800 |
-| 3 · Expansion, 10 testers | 300–900 | 700–875 | 200–300 | 300–600 | 1,000 | 2,500–3,675 |
-| 4 · Learning from prints, 20 testers | 300–900 | 1,100–1,375 | 400–600 | 40–530 | 1,000 | 2,840–4,405 |
-| 5 · New directions, 20 testers | 300–900 | 1,000–1,250 | 400–600 | 0–100 | 0 | 1,700–2,850 |
-| **Total** | **1,880–5,640** | **3,120–3,950** | **1,000–1,500** | **450–2,650** | **5,000** | **11,450–18,740** |
+| Funding phase | What it pays for | Equipment | Filament | Shipping | Total |
+| --- | --- | --- | --- | --- | --- |
+| 2 · First printer, own funds | QIDI Plus5 Combo, 10 kg PLA | 920 | 270 | 0 | 1,190 |
+| 3 · Testing rig and measuring tools | Rig parts, scale and measuring tools, 10 kg PLA; Gate 0 | 850–1,020 | 270 | 0 | 1,120–1,290 |
+| 4 · Second printer | QIDI Q3D Combo, or a second Plus5 | 1,080 | 0 | 0 | 1,080 |
+| 5 · First 5 testers | Spools and shipping; research Phase 3 | 0 | 480 | 100–150 | 580–630 |
+| 6 · Next 5 testers | Spools and shipping; Gate 3 | 0 | 480 | 100–150 | 580–630 |
+| 7 · Learning from prints, part 1 | Camera, accelerometer, filament; research Phase 4 | 50–140 | 500 | 130–200 | 680–840 |
+| 8 · Learning from prints, part 2 | Optional thermal camera, filament | 0–430 | 500 | 130–200 | 630–1,130 |
+| 9 · Learning from prints, part 3 | Filament and shipping; Gate 4 | 0 | 500 | 130–200 | 630–700 |
+| 10 · New directions, part 1 | Hosting, filament; research Phase 5 | 0–50 | 680 | 200–300 | 880–1,030 |
+| 11 · New directions, part 2 | Hosting, filament | 0–50 | 680 | 200–300 | 880–1,030 |
+| **All paid phases** | | **2,900–3,690** | **4,360** | **990–1,500** | **8,250–9,550** |
 
-Amounts are in US dollars; without the lead, the total is $6,450 to $13,740. Equipment by phase:
+The research phases (0 to 5, under Project phases) run alongside the funding phases. Besides funding phase 1, two research steps need no money and so have no funding phase of their own: the slicer core (Phase 1, Gate 1), built after funding phase 3, and load-aware infill with about 640 test parts (Phase 2, Gate 2), built after funding phase 4 and printed from the 20 kg already bought.
 
-- **Phase 0:** a printer with Klipper, 0–600 (0 if one is already on hand); a testing rig, 0–600 (0 at a university, about 300 to build one modeled on TestrBot); a scale, micrometer and calipers, 60–120; a filament dryer and humidity meter, 50–100.
-- **Phase 3:** a second printer, 300–600.
-- **Phase 4:** a camera, 30–100; an accelerometer, 10–30; a thermal camera, 0–400 (optional).
-- **Phase 5:** hosting for the site and results, 0–100.
+Equipment by funding phase:
+
+- **Funding phase 2:** the QIDI Plus5 Combo printer, 849, whose QIDI Box dries filament, so no separate dryer is needed; 920 with tax.
+- **Funding phase 3:** a testing rig built from parts, modeled on the open MT-02 rig from TU Wien (up to 3.5 kN), 724–822 depending on the frame; a scale (0.01 g), micrometer, calipers and humidity meter, 60–120. With tax: 850–1,020.
+- **Funding phase 4:** the QIDI Q3D Combo as the second printer, 999, bought once it is available; 1,080 with tax. A second Plus5 (920 with tax) can take its place.
+- **Funding phase 7:** a camera, 30–100, and an accelerometer, 10–30; about 50–140 with tax.
+- **Funding phase 8:** a thermal camera, 0–400 (optional); 0–430 with tax.
+- **Funding phases 10 and 11:** hosting for the site and results, 0–50 each.
 
 ### How to start slowly
 
-Phase 0 can be split into three small steps, so money is spent only once the previous step works:
+Money is spent only once the previous step works:
 
-1. **Software only, about $50–150:** agents set up the repository, automatic slicing with OrcaSlicer and PrusaSlicer, and the results database, with no equipment to buy.
-2. **First prints, about $100–200:** a scale, calipers and 2 kg of PLA; the benchmark parts get printed, and mass and time are compared.
-3. **Testing rig, $0–600:** an arrangement with a university or a self-built rig; only then is breaking force measured and Gate 0 checked.
+1. **Funding phase 1, now, $0:** simulations run on volunteers' computers, and we set up the repository, automatic slicing with OrcaSlicer and PrusaSlicer, and the results database, with no equipment to buy.
+2. **Funding phase 2, about $1,000, from our own funds:** the QIDI Plus5 Combo and 10 kg of PLA Rapido; the benchmark parts get printed, and print time is compared.
+3. **Funding phase 3, about $1,000, the first fundraising goal:** the parts for the self-built rig, a scale and the other measuring tools, and 10 kg of PLA; then mass and breaking force are measured and Gate 0 is checked.
 
-After that, Phases 1 and 2 take about 6 to 9 months and cost about $150 to $500 a month, mostly in tokens, plus the lead's payments at each gate. Testers come in only in Phase 3, when there is a result worth checking on other printers, so the call for testers can start after Gate 2.
+After that the slicer core is built at no cost, funding phase 4 adds the second printer (about $1,000), and Gate 2 is tested with filament already bought. Testers come in only from funding phase 5, when there is a result worth checking on other printers, so the call for testers can start after Gate 2.
 
 ### Donations in tokens
 
@@ -172,7 +179,7 @@ Suggested slow start:
 
 1. **Today:** a GitHub organization with a public repository, and the site published with this plan and budget.
 2. **This week:** apply to GitHub Sponsors, and open a GoFundMe or send a Kickstarter campaign for review.
-3. **First fundraising goal:** about $2,000, enough for Phase 0 and the lead's first payment; a bigger goal of about $3,200 to $5,100 for Phases 1 and 2 only after Gate 0.
+3. **First fundraising goal:** about $1,000 for funding phase 3, the testing rig and measuring tools; funding phase 2 is paid from our own funds, and later goals follow the funding phases in order.
 
 Opening accounts, tax forms and applications are done by the founder.
 
@@ -234,7 +241,7 @@ For the first goal, one open printer and a testing rig are enough; the camera an
 | A second unit of the same printer | Checks that the result isn't tied to one machine, and doubles print capacity | 3 |
 | Testing rig with a load cell up to about 5 kN and displacement measurement | Breaking force and stiffness; can be built, or a university lab can be used | 1 |
 | Scale (0.01 g), micrometer, digital calipers | Mass and dimensions | 1 |
-| Filament dryer and humidity meter | The same conditions for all prints | 1 |
+| Filament drying (the QIDI Box in the Plus5 Combo) and a humidity meter | The same conditions for all prints | 1 |
 | Camera above the bed | A shot of every layer for learning print quality | 4 |
 | Accelerometer on the toolhead | Vibration; Klipper already supports it for tuning | 4 |
 | Thermal camera | Cooling and layer temperature, for the physical model | 4, optional |
@@ -269,7 +276,7 @@ The biggest risk isn't technical but scope: a project chasing five directions at
 | Physical prints are slow | One round of tests takes days | Filtering in simulation, a second printer, an automated pipeline |
 | AI generates unsafe G-code | Collisions, overheating, printer damage | A deterministic validator and a simulation before every print |
 | AGPL license | Copied code forces its license on the whole project | A core without AGPL code; other slicers only for comparison |
-| Paying the lead, or a change of lead | A new lead may be hard to find, and a contract across countries has tax and legal effects | Payment tied to gates; check the contract before signing |
+| A change of lead | A new lead may be hard to find, and a paid contract across countries has tax and legal effects | The role is unpaid for now; any pay becomes a new budget line, and the contract is checked before signing |
 | Existing patents | IBM's US 12623410 covers related stress-based infill changes | Patent attorney review before launch; no ML step that predicts where people hold a part |
 
 ## Sources

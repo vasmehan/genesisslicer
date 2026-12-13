@@ -92,7 +92,7 @@
               <div><dt>AI tokens used for simulations</dt><dd class="good">0</dd></div>
               <div><dt>Same work in a cloud server</dt><dd id="m-cloud">under $0.01</dd></div>
             </dl>
-            <p class="footnote">Cloud figure assumes $0.05 per CPU-core hour, a typical on-demand price. It shows how cheap one simulation is; the real saving is that no AI agent session has to run and watch them. Development work (AI agents writing and testing code) still costs tokens; see below.</p>
+            <p class="footnote">Cloud figure assumes $0.05 per CPU-core hour, a typical on-demand price. It shows how cheap one simulation is; the real saving is that no AI agent session has to run and watch them.</p>
           </div>
         </div>
 
@@ -489,7 +489,7 @@ time on a laptop                10.7 s</pre>
     <section class="section section--alt" id="team-section" aria-labelledby="team-title">
       <div class="wrap">
         <h2 id="team-title" class="section__title">Who's behind it</h2>
-        <p class="section__lede">Vasilije Mehandzic wrote the plan and, for now, also leads the project. AI agents do much of the coding and simulation work. The lead role is paid per gate, so the money follows measured results.</p>
+        <p class="section__lede">Vasilije Mehandzic wrote the plan and, for now, also leads the project. AI agents do much of the coding and simulation work. Nobody is paid from the budget for now: the team does the work and builds the testing rig itself.</p>
         <div class="cards" id="team"></div>
       </div>
     </section>
@@ -499,7 +499,7 @@ time on a laptop                10.7 s</pre>
       <div class="wrap">
         <h2 id="funding-title" class="section__title">What support pays for</h2>
         <p class="section__lede">
-          Simulations cost nothing: volunteers run them on their own computers. Money is only needed for AI agents that write and test the code, the measuring rig, filament and shipping for test prints and community testers, and a project lead.
+          Simulations cost nothing: volunteers run them on their own computers. Money is only needed for the measuring equipment, a second printer, and filament and shipping for test prints and community testers. We pay for the first printer ourselves.
         </p>
 
         <div class="funding">
@@ -518,23 +518,22 @@ time on a laptop                10.7 s</pre>
             <p class="status-card__label">Estimated cost</p>
             <dl class="est">
               <div><dt>Running simulations</dt><dd class="good">$0, volunteers' computers</dd></div>
-              <div><dt>Phase 0, the measurement loop</dt><dd id="est-phase0">$1,230 to $2,710</dd></div>
-              <div><dt>To Gate 2, the first real proof</dt><dd id="est-gate2">$4,400 to $7,800</dd></div>
-              <div><dt>All six phases without the lead</dt><dd id="est-project">$6,450 to $13,740</dd></div>
-              <div><dt>Project lead, paid $1,000 per gate</dt><dd id="est-lead">$5,000</dd></div>
-              <div class="est__total"><dt>Whole project with the lead</dt><dd id="est-total">$11,450 to $18,740</dd></div>
-              <div><dt>First fundraising goal: Phase 0 and the lead's first payment</dt><dd id="est-goal">About $2,000</dd></div>
+              <div><dt>Funding phase 2, the first printer, from our own funds</dt><dd id="est-own">About $1,000</dd></div>
+              <div><dt>First fundraising goal: funding phase 3, the testing rig and measuring tools</dt><dd id="est-goal">About $1,000</dd></div>
+              <div><dt>Funding phases 2 to 4, to Gate 2, the first real proof</dt><dd id="est-gate2">About $3,000 to $4,000</dd></div>
+              <div class="est__total"><dt>All ten paid funding phases</dt><dd id="est-total">About $8,000 to $10,000</dd></div>
+              <div><dt>Optional: a rented server for heavier simulations</dt><dd id="est-server">About $280 a month</dd></div>
             </dl>
-            <p class="compute__tokens" id="est-tokens"></p>
+            <p class="compute__tokens" id="est-work"></p>
             <p class="footnote" id="est-note"></p>
           </div>
         </div>
 
-        <p class="footnote">The low end assumes a printer already owned, a university testing rig and a cheaper AI model for routine work. The high end buys everything and uses the strongest model throughout. Phase 0 starts small: software only, then a scale and the first prints, and the testing rig last.</p>
+        <p class="footnote">Amounts are rounded to thousands; equipment and filament include Washoe County, Nevada sales tax (8.265%). Each funding phase starts only when the one before it is done. Funding phase 1, the simulations, costs nothing, and so do the slicer core (Gate 1) and the first load-aware infill tests (Gate 2), which use filament already bought.</p>
 
         <div class="table-wrap">
           <table class="table table--budget stack">
-            <thead><tr><th>Phase</th><th class="num">AI agents (code)</th><th class="num">Filament</th><th class="num">Shipping</th><th class="num">Equipment</th><th class="num">Lead</th><th class="num">Total (USD)</th></tr></thead>
+            <thead><tr><th>Funding phase</th><th>What it pays for</th><th class="num">Total (USD)</th></tr></thead>
             <tbody id="budget-rows"></tbody>
           </table>
         </div>

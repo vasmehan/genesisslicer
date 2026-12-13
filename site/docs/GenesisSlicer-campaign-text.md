@@ -48,7 +48,7 @@ And if the idea doesn't work, you'll hear that too. If the gain is under 10% on 
 
 ### Why your support matters now
 
-The plan is written; no parts have been printed or tested yet. Your support pays for the AI compute that writes and tests the code, the measuring rig that turns ideas into numbers, the filament for hundreds of test prints, and a project lead. Progress is public on the project site: \[project site URL\].
+The plan is written; no parts have been printed or tested yet. Your support pays for the measuring rig that turns ideas into numbers, a second printer, and the filament and shipping for hundreds of test prints. We pay for the first printer ourselves. Progress is public on the project site: \[project site URL\].
 
 ## Built in the open\*
 
@@ -81,25 +81,27 @@ Infill that follows stress lines was published in 2021, so on its own it most li
 
 ## What the money buys
 
-The whole project, all six phases plus the project lead, comes to roughly **$11,450 to $18,740**, or $6,450 to $13,740 without the lead. Reaching the first real proof (Gate 2) costs about **$4,400 to $7,800** with the lead, and Phase 0 about $1,230 to $2,710. The lead's $5,000 is paid as $1,000 at each of Gates 0 to 4, so the money follows measured results. These are rough estimates in US dollars at US prices, December 2026, to be corrected after Phase 0.
+The project is paid for in ten small funding phases of about **$1,000** each, about **$8,000 to $10,000** in all, rounded to thousands. Funding phase 1, the simulations, costs nothing: volunteers run them on their own computers. We pay for funding phase 2, the first printer and 10 kg of PLA, from our own funds; fundraising starts with funding phase 3, the testing rig, and goes on in order. Reaching the first real proof (Gate 2) takes funding phases 2 to 4, about $3,000 to $4,000. There are no AI token or salary costs: the team does the work and builds the testing rig itself. These are estimates in US dollars at US prices, December 2026, with Washoe County, Nevada sales tax on equipment and filament, to be corrected after the first prints.
 
-The low end assumes a printer already owned, a university testing rig and a cheaper AI model for routine work. The high end buys everything and uses the strongest model throughout. AI compute to Gate 2 is about 490 agent sessions, roughly 1.5 billion tokens.
+| Funding phase | What it pays for | Total (USD) |
+| --- | --- | --- |
+| 2 · First printer, own funds | QIDI Plus5 Combo printer with filament dryer ($849) and 10 kg of PLA; paid from our own funds | about 1,000 |
+| 3 · Testing rig and measuring tools | Self-built testing rig, scale, micrometer, calipers, humidity meter and 10 kg of PLA; first fundraising goal, Gate 0 | about 1,000 |
+| 4 · Second printer | QIDI Q3D Combo ($999) once it is available, or a second Plus5 | about 1,000 |
+| 5 · First 5 testers | Spools and shipping for the first 5 community testers | about 1,000 |
+| 6 · Next 5 testers | Spools and shipping for 5 more testers; Gate 3 | about 1,000 |
+| 7 · Learning from prints, part 1 | Camera, accelerometer, filament and shipping for testers | about 1,000 |
+| 8 · Learning from prints, part 2 | Optional thermal camera, filament and shipping for testers | about 1,000 |
+| 9 · Learning from prints, part 3 | Filament and shipping for testers; Gate 4 | about 1,000 |
+| 10 · New directions, part 1 | Hosting, filament and shipping for testers | about 1,000 |
+| 11 · New directions, part 2 | Hosting, filament and shipping for testers | about 1,000 |
+| **All paid phases** | | **about 8,000–10,000** |
 
-| Phase | AI compute | Filament | Shipping | Equipment | Lead | Total (USD) |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0 · Measurement loop | 80–240 | 40–50 | 0 | 110–1,420 | 1,000 | 1,230–2,710 |
-| 1 · Slicer core | 400–1,200 | 80–100 | 0 | 0 | 1,000 | 1,480–2,300 |
-| 2 · Stress-following infill | 500–1,500 | 200–300 | 0 | 0 | 1,000 | 1,700–2,800 |
-| 3 · Expansion, 10 testers | 300–900 | 700–875 | 200–300 | 300–600 | 1,000 | 2,500–3,675 |
-| 4 · Learning from prints, 20 testers | 300–900 | 1,100–1,375 | 400–600 | 40–530 | 1,000 | 2,840–4,405 |
-| 5 · New directions, 20 testers | 300–900 | 1,000–1,250 | 400–600 | 0–100 | 0 | 1,700–2,850 |
-| **All phases** | **1,880–5,640** | **3,120–3,950** | **1,000–1,500** | **450–2,650** | **5,000** | **11,450–18,740** |
-
-Equipment by phase: in Phase 0 a Klipper printer ($0–600, $0 if already owned), a testing rig ($0–600: free at a university lab, about $300 to build one), a scale, micrometer and caliper ($60–120), and a filament dryer with humidity meter ($50–100). Phase 3 adds a second printer ($300–600); Phase 4 a camera ($30–100), an accelerometer ($10–30) and an optional thermal camera ($0–400). Platform and payment fees come on top: \[percent, from the platform's fee page\].
+If we want more computing than the volunteers give, we can rent a server month by month for about $280; it is not in the totals. Platform and payment fees come on top: \[percent, from the platform's fee page\].
 
 Suggested wording for the page:
 
-> Every dollar goes to AI compute, measuring equipment, filament and shipping for test prints, and a project lead who is paid only as each measured gate is reached. We start small: our first goal of about $2,000 covers Phase 0 and the lead's first payment. If the campaign raises more than the goal, the extra goes to \[your choice, e.g. more community testers or a second material\].
+> Every dollar goes to measuring equipment, a second printer, and filament and shipping for test prints; nobody on the team is paid from it. We start small: we pay for the first printer ourselves, and our first goal of about $1,000 builds the testing rig and buys the measuring tools. If the campaign raises more than the goal, the extra goes to \[your choice, e.g. more community testers or a second material\].
 
 ## Community testers: print with us
 
@@ -133,7 +135,7 @@ The project runs in six phases. Each ends with a gate that must be met by physic
 5. **Phase 4: Learning from prints.** Camera, accelerometer and a results database; the model calibrates itself per printer and filament. *Gate 4:* predicted breaking force within 10% of measured.
 6. **Phase 5: New directions.** Continuous toolpaths, slightly curved layers, a user interface, opening the project to others.
 
-A first raise of about $2,000 covers Phase 0 and the lead's first payment; a bigger goal of about $3,200 to $5,100 for Phases 1 and 2 follows after Gate 0. \[Adjust if you'd rather raise for more at once.\]
+We pay for the first printer ourselves. A first raise of about $1,000 covers the testing rig and measuring tools, and later goals follow the funding phases in order, about $1,000 each. \[Adjust if you'd rather raise for more at once.\]
 
 ## Risks and challenges
 
@@ -160,9 +162,9 @@ Only you can write this part. Backers fund people as much as ideas, so keep it s
 
 **Project lead (CEO): Vasilije Mehandzic\***
 
-> For now I also lead the project and run the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. The budget sets aside $5,000 for this role over the whole project, paid as $1,000 at each of Gates 0 to 4, so the money follows measured results.
+> For now I also lead the project and run the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. For now the role is unpaid; the budget goes only to equipment, filament and shipping.
 
-*\* For now. The project lead may change, for example to an expert in mechanical engineering or 3D printing; the role's budget stays the same.*
+*\* For now. The project lead may change, for example to an expert in mechanical engineering or 3D printing.*
 
 **AI agents**
 
@@ -183,7 +185,7 @@ Running it from the US opens the big platforms. Accounts are reviewed before mon
 | [Kickstarter](https://help.kickstarter.com/en-us/articles/16236650-who-can-use-kickstarter) | Hardware and software projects with rewards; all-or-nothing | Kickstarter [reviews the project before launch](https://help.kickstarter.com/en-us/articles/16236411-how-long-does-it-take-to-build-and-launch-a-project) |
 | [GoFundMe](https://support.gofundme.com/hc/articles/360001972748) | One-time donations; built mainly for personal causes, but a research project can run there | Organizer in one of 20 supported countries, the US included |
 
-Suggested slow start: a GitHub organization and public repository with the site today; this week, apply to GitHub Sponsors and open a GoFundMe or send a Kickstarter campaign for review. First goal: about $2,000.
+Suggested slow start: a GitHub organization and public repository with the site today; this week, apply to GitHub Sponsors and open a GoFundMe or send a Kickstarter campaign for review. First goal: about $1,000.
 
 If the project lead later changes to someone abroad, for example in Serbia, paying them from US funds is a contractor payment with tax and legal effects on both sides, so check them with an accountant before signing.
 

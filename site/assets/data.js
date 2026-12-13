@@ -16,7 +16,7 @@
    ========================================================================== */
 
 window.GENESIS = {
-  lastUpdated: "2026-12-12",
+  lastUpdated: "2026-12-13",
   startDate: "2026-12-12",   // day 1 of the project; the site counts days from here
 
   links: {
@@ -35,35 +35,39 @@ window.GENESIS = {
     backers: 0
   },
 
-  // Rough cost estimate (USD, US prices, December 2026). Low = thrifty
-  // (printer already owned, university testing rig, a cheaper model for
-  // routine agent work); high = everything bought, strongest model throughout.
+  // Cost estimate (USD, US prices, December 2026), rounded to thousands.
+  // Equipment and filament include Washoe County, Nevada sales tax (8.265%).
+  // The detailed estimate is in the project plan (Financial plan).
   estimate: {
-    note: "Rough estimates in US dollars at US prices, December 2026, including the project lead. They will be corrected after Phase 0.",
-    phase0: "$1,230 to $2,710",
-    toGate2: "$4,400 to $7,800",
-    projectNoLead: "$6,450 to $13,740",
-    lead: "$5,000",
-    projectTotal: "$11,450 to $18,740",
-    firstGoal: "About $2,000",
-    tokens: "AI agents writing and testing code: about 490 sessions to Gate 2, roughly 1.5 billion tokens. Running the simulations takes no tokens: volunteers do it on their own computers."
+    note: "Estimates in US dollars at US prices, December 2026, rounded to thousands, with Washoe County, Nevada sales tax on equipment and filament. The detailed estimate is in the project plan. They will be corrected after the first prints.",
+    ownFunds: "About $1,000",
+    firstGoal: "About $1,000",
+    toGate2: "About $3,000 to $4,000",
+    projectTotal: "About $8,000 to $10,000",
+    server: "About $280 a month",
+    work: "No AI token or salary costs: the team writes the code, runs the research and builds the testing rig itself. If we want more computing than the volunteers give, a Hetzner AX102 server (16 cores, 128 GB RAM) can be rented month by month for about $280, plus about $140 once; it is not in the totals."
   },
 
-  // Cost per phase. Columns: AI compute (agents that write and test code; simulations run free on volunteers' computers), filament, shipping, equipment, lead, total.
+  // Cost per funding phase, rounded to thousands. Funding phase 1, the
+  // simulations, costs nothing and has no row. Columns: phase, items, total.
   budget: [
-    { phase: "0 · Measurement loop",                 compute: "80–240",    filament: "40–50",       shipping: "0",       equipment: "110–1,420", lead: "1,000", total: "1,230–2,710" },
-    { phase: "1 · Slicer core",                      compute: "400–1,200", filament: "80–100",      shipping: "0",       equipment: "0",         lead: "1,000", total: "1,480–2,300" },
-    { phase: "2 · Stress-following infill",          compute: "500–1,500", filament: "200–300",     shipping: "0",       equipment: "0",         lead: "1,000", total: "1,700–2,800" },
-    { phase: "3 · Expansion, 10 testers",            compute: "300–900",   filament: "700–875",     shipping: "200–300", equipment: "300–600",   lead: "1,000", total: "2,500–3,675" },
-    { phase: "4 · Learning from prints, 20 testers", compute: "300–900",   filament: "1,100–1,375", shipping: "400–600", equipment: "40–530",    lead: "1,000", total: "2,840–4,405" },
-    { phase: "5 · New directions, 20 testers",       compute: "300–900",   filament: "1,000–1,250", shipping: "400–600", equipment: "0–100",     lead: "0",     total: "1,700–2,850" }
+    { phase: "2 · First printer, own funds", items: "QIDI Plus5 Combo printer with filament dryer ($849) and 10 kg of PLA; paid from our own funds", total: "About $1,000" },
+    { phase: "3 · Testing rig and measuring tools", items: "Self-built testing rig, scale, micrometer, calipers, humidity meter and 10 kg of PLA; first fundraising goal, Gate 0", total: "About $1,000" },
+    { phase: "4 · Second printer", items: "QIDI Q3D Combo ($999) once it is available, or a second Plus5", total: "About $1,000" },
+    { phase: "5 · First 5 testers", items: "Spools and shipping for the first 5 community testers", total: "About $1,000" },
+    { phase: "6 · Next 5 testers", items: "Spools and shipping for 5 more testers; Gate 3", total: "About $1,000" },
+    { phase: "7 · Learning from prints, part 1", items: "Camera, accelerometer, filament and shipping for testers", total: "About $1,000" },
+    { phase: "8 · Learning from prints, part 2", items: "Optional thermal camera, filament and shipping for testers", total: "About $1,000" },
+    { phase: "9 · Learning from prints, part 3", items: "Filament and shipping for testers; Gate 4", total: "About $1,000" },
+    { phase: "10 · New directions, part 1", items: "Hosting, filament and shipping for testers", total: "About $1,000" },
+    { phase: "11 · New directions, part 2", items: "Hosting, filament and shipping for testers", total: "About $1,000" }
   ],
-  budgetTotal: { phase: "All phases", compute: "1,880–5,640", filament: "3,120–3,950", shipping: "1,000–1,500", equipment: "450–2,650", lead: "5,000", total: "11,450–18,740" },
+  budgetTotal: { phase: "All paid phases", items: "Ten funding phases, each started only when the one before it is done", total: "About $8,000 to $10,000" },
 
   // People. Replace the [placeholders] with real names and details.
   team: [
     { role: "Author and founder", name: "Vasilije Mehandzic", text: "Wrote the plan and runs the project and the campaign. [One or two sentences on your background.]" },
-    { role: "Project lead (CEO)", name: "Vasilije Mehandzic*", text: "Runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. The budget sets aside $5,000 for this role over the whole project, paid $1,000 at each of Gates 0 to 4.", note: "* For now. The project lead may change, for example to an expert in mechanical engineering or 3D printing." },
+    { role: "Project lead (CEO)", name: "Vasilije Mehandzic*", text: "Runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. The role is unpaid for now; the budget goes only to equipment, filament and shipping.", note: "* For now. The project lead may change, for example to an expert in mechanical engineering or 3D printing." },
     { role: "AI agents", name: "Research team in simulation", text: "Write the code and test infill variants in simulation. No agent may claim an improvement without a physical measurement." }
   ],
 
@@ -137,9 +141,9 @@ window.GENESIS = {
   nextSteps: [
     { when: "Before day 1", title: "Plan, budget, site and campaign drafted", cost: "$0", status: "done" },
     { when: "Day 1", title: "Public repository goes live with the plan as its first dated commit; this site gets its progress page", cost: "$0", status: "now" },
-    { when: "Week 1", title: "The five benchmark parts sliced in OrcaSlicer and PrusaSlicer; predicted mass and print time posted", cost: "About $50–150", status: "next" },
-    { when: "Week 2", title: "First prints, weighed and timed, with photos, as the first rows of the public results table", cost: "About $100–200", status: "next" },
-    { when: "Weeks 3–4", title: "Testing rig built or a university lab arranged; first breaking-force numbers; first update and funder vote", cost: "$0–600", status: "next" }
+    { when: "Week 1", title: "The five benchmark parts sliced in OrcaSlicer and PrusaSlicer; predicted mass and print time posted", cost: "$0", status: "next" },
+    { when: "Week 2", title: "First prints, timed, with photos, as the first rows of the public results table", cost: "About $1,000, from our own funds", status: "next" },
+    { when: "Weeks 3–4", title: "Scale and testing rig bought and built, or a university lab arranged; first mass and breaking-force numbers; first update and funder vote", cost: "About $1,000, the first fundraising goal", status: "next" }
   ],
 
   // Public spending ledger. Add one line per expense, newest first.
@@ -158,6 +162,11 @@ window.GENESIS = {
 
   // Newest first. Add a new entry at the top for each update.
   updates: [
+    {
+      date: "2026-12-13",
+      title: "Budget split into small funding phases",
+      text: "The budget is now ten small funding phases of about $1,000 each, about $8,000 to $10,000 in all, with Washoe County, Nevada sales tax. We pay for the first, the QIDI Plus5 Combo and 10 kg of PLA, from our own funds; fundraising starts with the testing rig and goes on in order. There are no AI token or salary costs: the team does the work and builds the rig itself. Nothing has been bought yet."
+    },
     {
       date: "2026-12-12",
       title: "Compute pool is open: anyone can help from home",
