@@ -58,9 +58,62 @@ def sweep7():
             "jobs": jobs}
 
 
+SHIFTS = (0, 25, 50, 75)
+
+
+def sweep8():
+    """Steep loads: the load turned 45, 60 or 90 degrees, four stress-line layouts."""
+    jobs = []
+    for part in PARTS:
+        for pct in DENS:
+            for t in (45, -45, 60, -60, 90):
+                for s in SHIFTS:
+                    jobs.append({"id": f"sweep8-{part}-{pct}-{_tag(t)}-s{s}", "batch": "sweep8", "part": part,
+                                 "infill_pct": pct, "load_angle_deg": t, "grid_spacing_mm": round(90 / pct, 2),
+                                 "max_triangle_area_mm2": 0.3, "engine": 2, "shift": s / 100})
+    return {"batch": "sweep8", "engine": 2,
+            "title": "Steep loads: does the gain hold when the load turns 45, 60 or 90 degrees?",
+            "notes": "Every part at nine densities, the load turned 45, 60 or 90 degrees, each in four layouts of the stress lines. Simulation only.",
+            "jobs": jobs}
+
+
+def sweep9():
+    """Walls under tilted loads: 1, 3 and 4 walls with the load turned 30 degrees either way."""
+    jobs = []
+    for part in PARTS:
+        for pct in DENS:
+            for t in (30, -30):
+                for w in (1, 3, 4):
+                    for s in SHIFTS:
+                        jobs.append({"id": f"sweep9-{part}-{pct}-{_tag(t)}-w{w}-s{s}", "batch": "sweep9", "part": part,
+                                     "infill_pct": pct, "load_angle_deg": t, "walls": w, "grid_spacing_mm": round(90 / pct, 2),
+                                     "max_triangle_area_mm2": 0.3, "engine": 2, "shift": s / 100})
+    return {"batch": "sweep9", "engine": 2,
+            "title": "Walls under tilted loads: does the gain hold with 1, 3 or 4 walls when the load turns 30 degrees?",
+            "notes": "Every part at nine densities, the load turned 30 degrees either way, 1, 3 or 4 walls, each in four layouts of the stress lines. Simulation only.",
+            "jobs": jobs}
+
+
+def sweep10():
+    """Mesh check under tilted loads: coarser and finer meshes with the load turned 15 or 30 degrees."""
+    jobs = []
+    for part in PARTS:
+        for pct in DENS:
+            for area, tag in ((0.5, "m05"), (0.2, "m02")):
+                for t in (15, -15, 30, -30):
+                    for s in (0, 50):
+                        jobs.append({"id": f"sweep10-{part}-{pct}-{_tag(t)}-{tag}-s{s}", "batch": "sweep10", "part": part,
+                                     "infill_pct": pct, "load_angle_deg": t, "grid_spacing_mm": round(90 / pct, 2),
+                                     "max_triangle_area_mm2": area, "engine": 2, "shift": s / 100})
+    return {"batch": "sweep10", "engine": 2,
+            "title": "Mesh check under tilted loads: do the numbers stay put on coarser and finer meshes when the load turns?",
+            "notes": "Every part at nine densities with a coarser and a finer mesh, the load turned 15 or 30 degrees either way, two layouts of the stress lines. Simulation only.",
+            "jobs": jobs}
+
+
 # Batches already in pool/jobs.json come first; these are opened one by one after them.
-PLAN = [sweep6, sweep7]
-PHASE = ["sweep2", "sweep3", "sweep4", "sweep5", "heavy1", "sweep6", "sweep7"]   # engine 2 batches of this phase
+PLAN = [sweep6, sweep7, sweep8, sweep9, sweep10]
+PHASE = ["sweep2", "sweep3", "sweep4", "sweep5", "heavy1", "sweep6", "sweep7", "sweep8", "sweep9", "sweep10"]   # engine 2 batches of this phase
 
 
 def phase_total(d=None):
