@@ -11,6 +11,7 @@ A static site: plain HTML, CSS and a little JavaScript. No build step, no server
 | `assets/data.js` | **Everything you update**: phase status and progress, cost estimate, budget, links, testers, updates log |
 | `docs/plan.html` | The full project plan as a web page, linked from the site footer as "Full plan" |
 | `docs/GenesisSlicer-project-plan.pdf` | The same plan as a PDF, with a table of contents and each chapter on a new page |
+| `assets/pool-gallery.js` | The live result cards at the top of the page |
 | `assets/app.js` | Draws the tracker, cost estimate, budget table and updates from `data.js`. No need to edit |
 | `assets/styles.css` | Look and feel; follows the visitor's light or dark mode |
 | `assets/favicon.svg` | Browser tab icon |

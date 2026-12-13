@@ -249,12 +249,12 @@ def _save(job, metrics, seconds, verify, args, me):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--name", help="your GitHub name, shown in the public log", default=None)
+    ap.add_argument("--name", help="GitHub account the results are sent as (vasmehan)", default=None)
     ap.add_argument("--count", type=int, default=None, help="how many jobs to run (default 1, or no limit with --forever)")
     ap.add_argument("--job")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--verify", action="store_true",
-                    help="re-run jobs that other people already finished, as an independent check")
+                    help="re-run jobs that were already finished, as an independent check")
     ap.add_argument("--workers", default="1",
                     help="jobs to run side by side: a number, or 'auto' for one per processor core")
     ap.add_argument("--forever", action="store_true",
@@ -425,7 +425,7 @@ def main():
                 fixed = [] if fixed is not None else None
                 for job, verify in picks[:want]:
                     if verify and not _is_heavy(job) and not said_checks and not args.verify:
-                        print("No open jobs left: switching to checks of other people's results.")
+                        print("No open jobs left: switching to checks of finished results.")
                         said_checks = True
                     res = start(job, verify)
                     if res is not None:
@@ -463,7 +463,7 @@ def main():
             if n == started:                     # nothing to run right now
                 if not args.forever:
                     if n == 0:
-                        print("Nothing left to run or check right now. Thank you! Watch the repository for the next batch.")
+                        print("Nothing left to run or check right now.")
                     break
                 if not said_idle:                # first look for new jobs right away
                     said_idle = True
@@ -500,8 +500,7 @@ def main():
             send(wait=True)
         else:
             print("Send them as a pull request (python pool/submit.py does it in one step). They are checked again automatically,")
-            print("then you appear on the results page.")
-        print("Thank you for computing for GenesisSlicer!")
+            print("then they appear on the results page.")
 
 
 if __name__ == "__main__":

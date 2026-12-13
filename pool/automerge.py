@@ -14,6 +14,10 @@ When only some results reproduce, those are published to main by themselves and 
 request is closed with a list of the ones left out; their jobs stay open for anyone.
 Anything else is left for a person to look at, with a short note why.
 
+Only results from the project's own computer are taken: the pull request must come from a
+branch of this repository (not a fork) and be opened by one of OWNERS. Any other pull request
+is never checked or merged.
+
   python pool/automerge.py 12            check pull request 12 and merge it if it passes
   python pool/automerge.py 12 --dry-run  check it, merge nothing
   python pool/automerge.py --open        check every open pool pull request, oldest first
@@ -27,6 +31,13 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "vasmehan/genesisslicer")
 ALLOWED = re.compile(r"^pool/(results|checks)/[A-Za-z0-9_.-]+\.json$")
 MAX_BYTES = 100_000
 MAX_FILES = 600
+OWNERS = {"vasmehan"}       # GitHub accounts whose pool results are taken
+
+
+def from_owner(p):
+    """True when the pull request was opened by an owner from a branch of this repository."""
+    head = (p.get("head") or {}).get("repo") or {}
+    return (p.get("user") or {}).get("login") in OWNERS and head.get("full_name") == REPO
 
 
 def gh(*args, check=True):
@@ -73,7 +84,7 @@ def start_page_update():
 def waiting(limit=12):
     """Open pool pull requests that still need a check, oldest first."""
     prs = json.loads(gh(f"repos/{REPO}/pulls?state=open&sort=created&direction=asc&per_page=100", check=False) or "[]")
-    todo = [p["number"] for p in prs if p["head"]["ref"].startswith("pool-") and not p["draft"]
+    todo = [p["number"] for p in prs if p["head"]["ref"].startswith("pool-") and not p["draft"] and from_owner(p)
             and not failed_before(p["number"], p["head"]["sha"])]
     return todo[:limit]
 
@@ -88,7 +99,7 @@ def check_open(max_ram, stay_minutes=45, limit_minutes=270):
     seen, to_page = set(), 0
     while True:
         prs = json.loads(gh(f"repos/{REPO}/pulls?state=open&sort=created&direction=asc&per_page=100", check=False) or "[]")
-        todo = [p for p in prs if p["head"]["ref"].startswith("pool-") and not p["draft"]
+        todo = [p for p in prs if p["head"]["ref"].startswith("pool-") and not p["draft"] and from_owner(p)
                 and (p["number"], p["head"]["sha"]) not in seen and not failed_before(p["number"], p["head"]["sha"])]
         if todo:
             p = todo[0]
@@ -141,6 +152,9 @@ def main():
 
     pr = json.loads(gh(f"repos/{REPO}/pulls/{args.pr}"))
     sha = pr["head"]["sha"]
+    if not from_owner(pr):
+        print(f"#{args.pr} is not from the project's own computer; it is not checked or merged.")
+        sys.exit(1)
     files = []
     for page in range(1, 40):
         batch = json.loads(gh(f"repos/{REPO}/pulls/{args.pr}/files?per_page=100&page={page}"))

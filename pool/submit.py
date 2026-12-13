@@ -5,15 +5,14 @@
   (pool/run.py --submit does this for you, every 128 results, and once more when it stops)
 
 Each send is its own pull request. GitHub runs every job in it again; when all of them
-come out the same, it is merged by itself and you appear on the results page.
+come out the same, it is merged by itself and the results appear on the results page.
 Files that are already in a pull request waiting to be merged are not sent twice
 (the list is kept in pool/.sent.json on your computer).
 
 You need a free GitHub account and the GitHub CLI (https://cli.github.com), logged in once:
   gh auth login
-Your GitHub account is your name on the leaderboard; it also helps keep results honest.
-If you are not a member of the project, a copy of the repository (a fork) is made in your
-account first; that is how GitHub lets anyone propose changes. Your working folder is not
+Only pull requests from the project's own account (vasmehan), sent from a branch of the
+project itself, are checked and published (see pool/automerge.py). Your working folder is not
 changed: the results are committed on top of the project's latest version, straight from disk.
 """
 import argparse, datetime, json, os, pathlib, shutil, subprocess, sys, tempfile
