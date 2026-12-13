@@ -37,7 +37,7 @@
       "lines_png": "cantilever_lines.png",
       "grid_lines": 45,
       "stress_lines": 40,
-      "seconds": 3.2
+      "seconds": 2.4
     },
     {
       "key": "beam",
@@ -61,7 +61,7 @@
       "lines_png": "beam_lines.png",
       "grid_lines": 40,
       "stress_lines": 36,
-      "seconds": 1.8
+      "seconds": 1.5
     },
     {
       "key": "l_bracket",
@@ -85,7 +85,7 @@
       "lines_png": "l_bracket_lines.png",
       "grid_lines": 55,
       "stress_lines": 49,
-      "seconds": 1.6
+      "seconds": 1.2
     },
     {
       "key": "hook",
@@ -109,7 +109,7 @@
       "lines_png": "hook_lines.png",
       "grid_lines": 53,
       "stress_lines": 27,
-      "seconds": 2.9
+      "seconds": 2.2
     },
     {
       "key": "tensile",
@@ -133,7 +133,7 @@
       "lines_png": "tensile_lines.png",
       "grid_lines": 88,
       "stress_lines": 64,
-      "seconds": 3.4
+      "seconds": 2.5
     }
   ]
 }
