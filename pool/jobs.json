@@ -88726,6 +88726,18 @@
       "level": 0,
       "start": 18108,
       "end": 19188
+    },
+    {
+      "batch": "explore19",
+      "level": 0,
+      "start": 19188,
+      "end": 20257
+    },
+    {
+      "batch": "explore20",
+      "level": 0,
+      "start": 20257,
+      "end": 21337
     }
   ]
 }
