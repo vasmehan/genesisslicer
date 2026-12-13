@@ -88624,6 +88624,12 @@
       "level": 0,
       "start": 0,
       "end": 1069
+    },
+    {
+      "batch": "explore2",
+      "level": 0,
+      "start": 1069,
+      "end": 2130
     }
   ]
 }
