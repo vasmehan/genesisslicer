@@ -88654,6 +88654,12 @@
       "level": 0,
       "start": 5311,
       "end": 6379
+    },
+    {
+      "batch": "explore7",
+      "level": 0,
+      "start": 6379,
+      "end": 7439
     }
   ]
 }
