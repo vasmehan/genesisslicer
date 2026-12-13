@@ -180,5 +180,5 @@ def compare(a, b):
     for k, tol in TOLERANCE.items():
         x, y = a.get(k), b.get(k)
         if x is None or y is None or abs(x - y) > tol:
-            bad.append(f"{k}: {x} vs {y} (allowed Â±{tol})")
+            bad.append(f"{k}: {x} vs {y} (allowed ±{tol})")
     return bad
