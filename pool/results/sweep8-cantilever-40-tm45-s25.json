@@ -1,0 +1,38 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "sweep8-cantilever-40-tm45-s25",
+    "batch": "sweep8",
+    "part": "cantilever",
+    "infill_pct": 40,
+    "load_angle_deg": -45,
+    "grid_spacing_mm": 2.25,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 2,
+    "shift": 0.25
+  },
+  "metrics": {
+    "elements": 8465,
+    "peak_stress_mpa": 9.8,
+    "grid_length_mm": 1264.8,
+    "stress_length_mm": 1284.6,
+    "length_diff_pct": 1.6,
+    "stress_line_spacing_mm": 2.34,
+    "grid_alignment_pct": 52.2,
+    "stress_alignment_pct": 66.2,
+    "gain_pts": 14.0
+  },
+  "contributor": "vasmehan",
+  "seconds": 13.9,
+  "code_version": "6581101",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-13T04:17:23Z",
+  "sha256": "b97e8604c1b6319dc1ba65c0dae4b8bd30f42dba05f7ab3e85a74e4e86aa8ea2"
+}
