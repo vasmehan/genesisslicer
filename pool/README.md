@@ -39,7 +39,7 @@ Add `--heavy` to also take big-memory jobs (meshes split up to 1.4 million trian
 
 ### Where new jobs come from
 
-Nobody writes them by hand. [pool/plan.py](plan.py) holds the research plan for the simulation phase (7,807 jobs in all). When fewer than 1,500 jobs are left open, GitHub opens the next batch of the plan by itself, and running runners fetch it within half an hour. When the plan is done, the simulation phase is over, and the next step is real prints and breaking tests.
+Nobody writes them by hand. [pool/plan.py](plan.py) holds the research plan for the simulation phase (7,807 jobs in all). When fewer than 1,500 jobs are left open, GitHub opens the next batch of the plan by itself, and running runners fetch it within half an hour. After the fixed batches the plan never runs out: "explore" batches of 1,000 jobs keep covering every combination of part, density (8 to 60%), load direction, wall count, layout and mesh, a coarse grid first (about 120,000 jobs), then a finer one (about 7.6 million). Runners never stand idle, and every new computer computes new jobs. Older runners keep working but only see the new jobs after a restart.
 
 ### Engine 2: the same numbers on every computer
 
