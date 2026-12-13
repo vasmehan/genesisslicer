@@ -1,0 +1,39 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "explore20-tensile-20-tp30-w2-s250-m20",
+    "batch": "explore20",
+    "part": "tensile",
+    "infill_pct": 20,
+    "load_angle_deg": 30,
+    "walls": 2,
+    "grid_spacing_mm": 4.5,
+    "max_triangle_area_mm2": 0.2,
+    "engine": 2,
+    "shift": 0.25
+  },
+  "metrics": {
+    "elements": 27557,
+    "peak_stress_mpa": 404.0,
+    "grid_length_mm": 914.8,
+    "stress_length_mm": 918.0,
+    "length_diff_pct": 0.4,
+    "stress_line_spacing_mm": 4.22,
+    "grid_alignment_pct": 50.4,
+    "stress_alignment_pct": 81.1,
+    "gain_pts": 30.8
+  },
+  "contributor": "vasmehan",
+  "seconds": 9.7,
+  "code_version": "df41ba7c",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-13T11:17:37Z",
+  "sha256": "caf400c15963df732d9998670ad775cbd552fa907e4b580e37a0d4ec6548e41e"
+}
