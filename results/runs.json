@@ -1,24 +1,24 @@
 [
   {
-    "when": "2026-12-13 15:30 UTC",
+    "when": "2026-12-13 15:41 UTC",
     "what": "Test: mesh refinement check (2.7x finer mesh)",
     "where": "GitHub Actions (free for public repositories)",
     "by": "GitHub Actions",
-    "commit": "69272c6",
-    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49127992249",
-    "seconds": 23.2,
+    "commit": "5983ba5",
+    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49128642564",
+    "seconds": 23.7,
     "ai_tokens": 0,
     "cost_usd": 0.0,
     "result": "Did not pass: the gain moved by at most 5.0 points on a finer mesh"
   },
   {
-    "when": "2026-12-13 15:30 UTC",
+    "when": "2026-12-13 15:40 UTC",
     "what": "Round 1 simulation: five parts, grid vs stress-line infill",
     "where": "GitHub Actions (free for public repositories)",
     "by": "GitHub Actions",
-    "commit": "69272c6",
-    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49127992249",
-    "seconds": 11.0,
+    "commit": "5983ba5",
+    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49128642564",
+    "seconds": 12.7,
     "ai_tokens": 0,
     "cost_usd": 0.0,
     "result": "+20.9 points along the load on average, same plastic within 1.6%"
