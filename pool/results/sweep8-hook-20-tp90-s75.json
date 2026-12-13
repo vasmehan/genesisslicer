@@ -1,0 +1,38 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "sweep8-hook-20-tp90-s75",
+    "batch": "sweep8",
+    "part": "hook",
+    "infill_pct": 20,
+    "load_angle_deg": 90,
+    "grid_spacing_mm": 4.5,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 2,
+    "shift": 0.75
+  },
+  "metrics": {
+    "elements": 4888,
+    "peak_stress_mpa": 61.8,
+    "grid_length_mm": 309.7,
+    "stress_length_mm": 307.8,
+    "length_diff_pct": -0.6,
+    "stress_line_spacing_mm": 3.72,
+    "grid_alignment_pct": 49.7,
+    "stress_alignment_pct": 75.3,
+    "gain_pts": 25.5
+  },
+  "contributor": "vasmehan",
+  "seconds": 4.4,
+  "code_version": "6581101",
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-13T04:18:21Z",
+  "sha256": "bf48d8ad5cbc27825ee90a5897b57fdecae21c50b8c32aed9d4fa5efa7fc203b"
+}
