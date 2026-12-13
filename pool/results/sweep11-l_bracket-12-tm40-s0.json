@@ -1,0 +1,38 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "sweep11-l_bracket-12-tm40-s0",
+    "batch": "sweep11",
+    "part": "l_bracket",
+    "infill_pct": 12,
+    "load_angle_deg": -40,
+    "grid_spacing_mm": 7.5,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 2,
+    "shift": 0.0
+  },
+  "metrics": {
+    "elements": 8243,
+    "peak_stress_mpa": 11.2,
+    "grid_length_mm": 293.9,
+    "stress_length_mm": 289.5,
+    "length_diff_pct": -1.5,
+    "stress_line_spacing_mm": 5.7,
+    "grid_alignment_pct": 57.4,
+    "stress_alignment_pct": 80.7,
+    "gain_pts": 23.3
+  },
+  "contributor": "vasmehan",
+  "seconds": 14.9,
+  "code_version": "07c5f51",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-13T05:49:37Z",
+  "sha256": "162e6be5a0d2a0bc71c8320f80cf5c090d389811b89f52df3fc4bedf341f2616"
+}
