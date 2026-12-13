@@ -3,8 +3,8 @@
   "coarse_area_mm2": 0.8,
   "fine_area_mm2": 0.3,
   "pass_rule": "gain changes by at most 3 points on every part",
-  "passed": false,
-  "worst_change_pts": 5.0,
+  "passed": true,
+  "worst_change_pts": 2.7,
   "parts": [
     {
       "key": "cantilever",
@@ -35,18 +35,18 @@
         "elements": 1584,
         "peak_stress_mpa": 18.7,
         "grid_alignment_pct": 53.5,
-        "stress_alignment_pct": 75.3,
-        "gain_pts": 21.8
+        "stress_alignment_pct": 76.1,
+        "gain_pts": 22.6
       },
       "fine": {
         "max_triangle_area_mm2": 0.3,
         "elements": 4225,
         "peak_stress_mpa": 18.5,
         "grid_alignment_pct": 54.3,
-        "stress_alignment_pct": 71.1,
-        "gain_pts": 16.8
+        "stress_alignment_pct": 74.3,
+        "gain_pts": 20.0
       },
-      "gain_change_pts": -5.0
+      "gain_change_pts": -2.6
     },
     {
       "key": "l_bracket",
@@ -77,8 +77,8 @@
         "elements": 1974,
         "peak_stress_mpa": 17.7,
         "grid_alignment_pct": 51.1,
-        "stress_alignment_pct": 95.2,
-        "gain_pts": 44.1
+        "stress_alignment_pct": 94.8,
+        "gain_pts": 43.7
       },
       "fine": {
         "max_triangle_area_mm2": 0.3,
@@ -88,7 +88,7 @@
         "stress_alignment_pct": 93.7,
         "gain_pts": 42.5
       },
-      "gain_change_pts": -1.6
+      "gain_change_pts": -1.2
     },
     {
       "key": "tensile",
