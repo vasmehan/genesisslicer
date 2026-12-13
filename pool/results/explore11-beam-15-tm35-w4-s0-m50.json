@@ -1,0 +1,39 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "explore11-beam-15-tm35-w4-s0-m50",
+    "batch": "explore11",
+    "part": "beam",
+    "infill_pct": 15,
+    "load_angle_deg": -35,
+    "walls": 4,
+    "grid_spacing_mm": 6.0,
+    "max_triangle_area_mm2": 0.5,
+    "engine": 2,
+    "shift": 0
+  },
+  "metrics": {
+    "elements": 2526,
+    "peak_stress_mpa": 14.4,
+    "grid_length_mm": 163.0,
+    "stress_length_mm": 179.7,
+    "length_diff_pct": 10.2,
+    "stress_line_spacing_mm": 4.26,
+    "grid_alignment_pct": 57.0,
+    "stress_alignment_pct": 77.3,
+    "gain_pts": 20.3
+  },
+  "contributor": "vasmehan",
+  "seconds": 24.9,
+  "code_version": "173f32cc",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-13T08:48:54Z",
+  "sha256": "9dcd40996e2c23822be76fad61c5064e8e6f114575ec4a23fb3f2e975435ddc6"
+}
