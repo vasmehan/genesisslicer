@@ -15,7 +15,7 @@ phase ends; the next step is real prints and breaking tests.
 import argparse, json, pathlib
 
 POOL = pathlib.Path(__file__).resolve().parent
-LOW = 300
+LOW = 1500
 
 PARTS = ["cantilever", "beam", "l_bracket", "hook", "tensile"]
 DENS = [10, 12, 15, 18, 20, 25, 30, 35, 40]
@@ -111,9 +111,26 @@ def sweep10():
             "jobs": jobs}
 
 
+def sweep11():
+    """All the other load directions: every 5 degrees from -85 to 85 not run yet, two stress-line layouts."""
+    angles = [a for a in range(-85, 90, 5) if abs(a) not in (0, 10, 15, 20, 30, 45, 60)]
+    jobs = []
+    for part in PARTS:
+        for pct in DENS:
+            for t in angles:
+                for s in (0, 50):
+                    jobs.append({"id": f"sweep11-{part}-{pct}-{_tag(t)}-s{s}", "batch": "sweep11", "part": part,
+                                 "infill_pct": pct, "load_angle_deg": t, "grid_spacing_mm": round(90 / pct, 2),
+                                 "max_triangle_area_mm2": 0.3, "engine": 2, "shift": s / 100})
+    return {"batch": "sweep11", "engine": 2,
+            "title": "Every load direction: does the gain hold all the way round, every 5 degrees?",
+            "notes": "Every part at nine densities, the load turned every 5 degrees from -85 to 85 (the angles not run before), two layouts of the stress lines. Simulation only.",
+            "jobs": jobs}
+
+
 # Batches already in pool/jobs.json come first; these are opened one by one after them.
-PLAN = [sweep6, sweep7, sweep8, sweep9, sweep10]
-PHASE = ["sweep2", "sweep3", "sweep4", "sweep5", "heavy1", "sweep6", "sweep7", "sweep8", "sweep9", "sweep10"]   # engine 2 batches of this phase
+PLAN = [sweep6, sweep7, sweep8, sweep9, sweep10, sweep11]
+PHASE = ["sweep2", "sweep3", "sweep4", "sweep5", "heavy1", "sweep6", "sweep7", "sweep8", "sweep9", "sweep10", "sweep11"]   # engine 2 batches of this phase
 
 
 def phase_total(d=None):
