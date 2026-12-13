@@ -85,7 +85,7 @@
       "lines_png": "l_bracket_lines.png",
       "grid_lines": 55,
       "stress_lines": 49,
-      "seconds": 1.2
+      "seconds": 1.3
     },
     {
       "key": "hook",
@@ -109,7 +109,7 @@
       "lines_png": "hook_lines.png",
       "grid_lines": 53,
       "stress_lines": 27,
-      "seconds": 2.1
+      "seconds": 2.2
     },
     {
       "key": "tensile",
