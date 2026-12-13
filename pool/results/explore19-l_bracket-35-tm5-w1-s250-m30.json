@@ -1,0 +1,39 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "explore19-l_bracket-35-tm5-w1-s250-m30",
+    "batch": "explore19",
+    "part": "l_bracket",
+    "infill_pct": 35,
+    "load_angle_deg": -5,
+    "walls": 1,
+    "grid_spacing_mm": 2.57,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 2,
+    "shift": 0.25
+  },
+  "metrics": {
+    "elements": 8243,
+    "peak_stress_mpa": 12.3,
+    "grid_length_mm": 931.8,
+    "stress_length_mm": 935.1,
+    "length_diff_pct": 0.4,
+    "stress_line_spacing_mm": 2.63,
+    "grid_alignment_pct": 55.3,
+    "stress_alignment_pct": 72.2,
+    "gain_pts": 16.9
+  },
+  "contributor": "vasmehan",
+  "seconds": 7.1,
+  "code_version": "df41ba7c",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-13T11:01:21Z",
+  "sha256": "053a4ca6e57cc9b5547b3cc42e0c45c3b7cda6593c38d34e4c7023338982a65c"
+}
