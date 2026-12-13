@@ -81,7 +81,7 @@ def submit(dry_run=False, quiet=False, quiet_ok=False, min_files=0):
     if who.returncode != 0 or not who.stdout.strip():
         return stop("You are not logged in to GitHub yet. Run 'gh auth login' once, then run this again.")
     login = who.stdout.strip()
-    run(["git", "fetch", "-q", f"https://github.com/{REPO}.git", "+main:refs/pool/upstream"])
+    run(["git", "fetch", "-q", "--no-prune", f"https://github.com/{REPO}.git", "+refs/heads/main:refs/pool/upstream"])   # --no-prune: with fetch.prune on, git deletes this ref on every other fetch
     base = run(["git", "rev-parse", "refs/pool/upstream"])
     on_main = set(run(["git", "ls-tree", "-r", "--name-only", base, "--", "pool/results", "pool/checks"]).splitlines())
     sent = _ledger(login)
