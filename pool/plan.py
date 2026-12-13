@@ -3,7 +3,7 @@
 Nobody has to write new jobs by hand: when fewer than LOW jobs are left open, the next
 batch of this plan is added to pool/jobs.json (GitHub Actions runs this after every merge).
 The plan is fixed and in order, so every computer agrees on the same jobs. After the fixed
-batches it never ends: explore batches keep covering every combination, coarse grid first.
+batches, explore batches cover every combination on a coarse grid, and then the simulation phase ends.
 
 The phase asks one question: do stress-line infills run more of their length along the load
 than a grid with the same plastic, across parts, densities, load directions, wall counts,
@@ -148,6 +148,9 @@ LEVELS = [
      "shift": [i / 8 for i in range(8)], "area": [0.2, 0.25, 0.3, 0.4, 0.5]},
 ]
 _AXES = ["part", "pct", "angle", "walls", "shift", "area"]
+# Only the coarse grid (level 0) is opened. Its 51,000+ results already settle the average gain to
+# about 0.04 points, so the fine grid (level 1, about 7.6 million jobs) would add no new answer.
+EXPLORE_LEVELS = 1
 
 
 def _level_size(lv):
@@ -236,7 +239,7 @@ def expand(d):
 def _next_explore(d, fixed):
     ex = d.get("explore") or []
     lv, start = (ex[-1]["level"], ex[-1]["end"]) if ex else (0, 0)
-    while lv < len(LEVELS):
+    while lv < EXPLORE_LEVELS:
         n = _level_size(lv)
         if start < n:
             end, got = start, 0
