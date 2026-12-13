@@ -13,8 +13,17 @@ TOLERANCE = {"grid_alignment_pct": 0.5, "stress_alignment_pct": 0.5, "gain_pts":
              "grid_length_mm": 2.0, "stress_length_mm": 25.0, "peak_stress_mpa": 0.3}
 
 
+_jobs_cache = {}
+
+
 def _jobs_file():
-    return json.loads((POOL / "jobs.json").read_text())
+    """pool/jobs.json with the explore batches of the endless plan worked out (see pool/plan.py)."""
+    p = POOL / "jobs.json"
+    stamp = p.stat().st_mtime_ns
+    if _jobs_cache.get("stamp") != stamp:
+        from plan import expand
+        _jobs_cache.update(stamp=stamp, d=expand(json.loads(p.read_text())))
+    return _jobs_cache["d"]
 
 
 _seen = {}
@@ -171,5 +180,5 @@ def compare(a, b):
     for k, tol in TOLERANCE.items():
         x, y = a.get(k), b.get(k)
         if x is None or y is None or abs(x - y) > tol:
-            bad.append(f"{k}: {x} vs {y} (allowed ±{tol})")
+            bad.append(f"{k}: {x} vs {y} (allowed Â±{tol})")
     return bad

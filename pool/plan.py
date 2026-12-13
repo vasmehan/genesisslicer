@@ -2,7 +2,8 @@
 
 Nobody has to write new jobs by hand: when fewer than LOW jobs are left open, the next
 batch of this plan is added to pool/jobs.json (GitHub Actions runs this after every merge).
-The plan is fixed and in order, so every computer agrees on the same jobs.
+The plan is fixed and in order, so every computer agrees on the same jobs. After the fixed
+batches it never ends: explore batches keep covering every combination, coarse grid first.
 
 The phase asks one question: do stress-line infills run more of their length along the load
 than a grid with the same plastic, across parts, densities, load directions, wall counts,
@@ -128,6 +129,126 @@ def sweep11():
             "jobs": jobs}
 
 
+# ---------------------------------------------------------------------------------------------
+# After the fixed batches: an endless plan, so runners never run out of work.
+#
+# Each explore batch is stored in pool/jobs.json only as {"batch", "level", "start", "end"} under
+# the key "explore"; its jobs are worked out from those numbers by explore_jobs(), the same on every
+# computer. Level 0 is a grid of 117,600 jobs over every part, 14 densities, every 5 degrees of load,
+# 1 to 4 walls, four stress-line layouts and three meshes, visited in a spread-out order so every
+# batch covers the whole space. Level 1 is a much finer grid (about 7.6 million jobs).
+# NEVER change LEVELS or the order below once explore batches exist: add a new level at the end.
+# Combinations a fixed batch already ran are skipped.
+
+EXPLORE_SIZE = 1000
+LEVELS = [
+    {"part": PARTS, "pct": [8, 10, 12, 15, 18, 20, 25, 30, 35, 40, 45, 50, 55, 60],
+     "angle": list(range(-85, 95, 5)), "walls": [1, 2, 3, 4], "shift": [0, 0.25, 0.5, 0.75], "area": [0.2, 0.3, 0.5]},
+    {"part": PARTS, "pct": list(range(8, 61)), "angle": list(range(-89, 91)), "walls": [1, 2, 3, 4],
+     "shift": [i / 8 for i in range(8)], "area": [0.2, 0.25, 0.3, 0.4, 0.5]},
+]
+_AXES = ["part", "pct", "angle", "walls", "shift", "area"]
+
+
+def _level_size(lv):
+    n = 1
+    for a in _AXES:
+        n *= len(LEVELS[lv][a])
+    return n
+
+
+def _stride(n):
+    """A step that visits every index of 0..n-1 once, in a spread-out order."""
+    from math import gcd
+    a = int(n * 0.6180339887) | 1
+    while gcd(a, n) != 1:
+        a += 2
+    return a
+
+
+def _point(lv, p):
+    """The p-th combination of level lv, in the spread-out order."""
+    L = LEVELS[lv]
+    i = (_stride(_level_size(lv)) * p + 7) % _level_size(lv)
+    out = {}
+    for a in reversed(_AXES):
+        i, r = divmod(i, len(L[a]))
+        out[a] = L[a][r]
+    return out
+
+
+def _key(part, pct, angle, walls, shift, area):
+    return (part, float(pct), float(angle), int(walls), round(float(shift), 4), round(float(area), 4))
+
+
+def _skip(lv, q, fixed):
+    if _key(*(q[a] for a in _AXES)) in fixed:
+        return True
+    for k in range(lv):                       # already on an earlier, coarser level
+        if all(q[a] in LEVELS[k][a] for a in _AXES):
+            return True
+    return False
+
+
+def fixed_keys(d):
+    """Combinations the fixed batches already ran (engine 2, no extra refinement)."""
+    out = set()
+    for b in d["batches"]:
+        for j in b["jobs"]:
+            if j.get("engine") == 2 and not j.get("refine"):
+                out.add(_key(j["part"], j["infill_pct"], j.get("load_angle_deg", 0), j.get("walls", 2),
+                             j.get("shift", 0.0), j["max_triangle_area_mm2"]))
+    return out
+
+
+def _job(name, q):
+    pct, t = q["pct"], q["angle"]
+    return {"id": f"{name}-{q['part']}-{pct}-{_tag(t)}-w{q['walls']}-s{round(q['shift'] * 1000)}-m{round(q['area'] * 100)}",
+            "batch": name, "part": q["part"], "infill_pct": pct, "load_angle_deg": t, "walls": q["walls"],
+            "grid_spacing_mm": round(90 / pct, 2), "max_triangle_area_mm2": q["area"], "engine": 2, "shift": q["shift"]}
+
+
+def explore_jobs(e, fixed):
+    """The jobs of one explore batch, from its stored level, start and end."""
+    return [_job(e["batch"], q) for q in (_point(e["level"], p) for p in range(e["start"], e["end"]))
+            if not _skip(e["level"], q, fixed)]
+
+
+def explore_batch(e, fixed):
+    return {"batch": e["batch"], "engine": 2,
+            "title": "Exploring: does the gain hold everywhere, across every part, density, load direction, wall count, layout and mesh?",
+            "notes": f"Level {e['level']} of the endless plan, combinations {e['start']} to {e['end'] - 1} in a spread-out order. Simulation only.",
+            "jobs": explore_jobs(e, fixed)}
+
+
+def expand(d):
+    """jobs.json as everyone reads it: the stored batches plus the explore batches worked out."""
+    if not d.get("explore"):
+        return d
+    fixed = fixed_keys(d)
+    d = dict(d, batches=list(d["batches"]), queue=list(d["queue"]))
+    for e in d["explore"]:
+        d["batches"].append(explore_batch(e, fixed))
+        d["queue"].append(e["batch"])
+    return d
+
+
+def _next_explore(d, fixed):
+    ex = d.get("explore") or []
+    lv, start = (ex[-1]["level"], ex[-1]["end"]) if ex else (0, 0)
+    while lv < len(LEVELS):
+        n = _level_size(lv)
+        if start < n:
+            end, got = start, 0
+            while end < n and got < EXPLORE_SIZE:
+                if not _skip(lv, _point(lv, end), fixed):
+                    got += 1
+                end += 1
+            return {"batch": f"explore{len(ex) + 1}", "level": lv, "start": start, "end": end}
+        lv, start = lv + 1, 0
+    return None
+
+
 # Batches already in pool/jobs.json come first; these are opened one by one after them.
 PLAN = [sweep6, sweep7, sweep8, sweep9, sweep10, sweep11]
 PHASE = ["sweep2", "sweep3", "sweep4", "sweep5", "heavy1", "sweep6", "sweep7", "sweep8", "sweep9", "sweep10", "sweep11"]   # engine 2 batches of this phase
@@ -139,24 +260,36 @@ def phase_total(d=None):
     return sum(have.get(k) or len(next(f for f in PLAN if f.__name__ == k)()["jobs"]) for k in PHASE)
 
 
-def extend(path=POOL / "jobs.json"):
-    d = json.loads(path.read_text())
-    have = {b["batch"] for b in d["batches"]}
+def extend(path=POOL / "jobs.json", most=5):
+    """Open batches until LOW jobs are open: the next fixed batch, then explore batches. Returns their names."""
     done = {f.stem for f in (POOL / "results").glob("*.json")}
     try:
         from pooljob import sent_job_ids
         done |= sent_job_ids()             # results already sent and waiting for the check
     except ImportError:
         pass
-    open_n = sum(1 for k in d["queue"] for b in d["batches"] if b["batch"] == k for j in b["jobs"] if j["id"] not in done)
-    nxt = next((f for f in PLAN if f.__name__ not in have), None)
-    if nxt is None or open_n >= LOW:
-        return None
-    b = nxt()
-    d["batches"].append(b)
-    d["queue"].append(b["batch"])
-    path.write_text(json.dumps(d, indent=2))
-    return b
+    opened = []
+    for _ in range(most):
+        d = json.loads(path.read_text())
+        full = expand(d)
+        open_n = sum(1 for k in full["queue"] for b in full["batches"] if b["batch"] == k for j in b["jobs"] if j["id"] not in done)
+        if open_n >= LOW:
+            break
+        have = {b["batch"] for b in d["batches"]}
+        nxt = next((f for f in PLAN if f.__name__ not in have), None)
+        if nxt is not None:
+            b = nxt()
+            d["batches"].append(b)
+            d["queue"].append(b["batch"])
+            opened.append(f"{b['batch']} with {len(b['jobs'])} jobs")
+        else:
+            e = _next_explore(d, fixed_keys(d))
+            if e is None:
+                break
+            d.setdefault("explore", []).append(e)
+            opened.append(f"{e['batch']} with {len(explore_jobs(e, fixed_keys(d)))} jobs")
+        path.write_text(json.dumps(d, indent=2))
+    return opened
 
 
 def main():
@@ -169,9 +302,12 @@ def main():
         print(f"Simulation phase: {phase_total(d)} jobs in all.")
         for f in PLAN:
             print(f"  {f.__name__}: {len(f()['jobs'])} jobs, {'open' if f.__name__ in have else 'waiting'}")
+        ex = d.get("explore") or []
+        print(f"After that, the endless plan: {len(ex)} explore batch(es) opened"
+              + (f", the last one {ex[-1]['batch']} (level {ex[-1]['level']}, up to {ex[-1]['end']} of {_level_size(ex[-1]['level'])})." if ex else "."))
         return
-    b = extend()
-    print(f"Opened batch {b['batch']} with {len(b['jobs'])} jobs." if b else "No new batch needed right now.")
+    opened = extend()
+    print("Opened " + "; ".join(opened) + "." if opened else "No new batch needed right now.")
 
 
 if __name__ == "__main__":
