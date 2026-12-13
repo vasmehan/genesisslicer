@@ -195,18 +195,30 @@ def _git_pull():
         if git("fetch", "-q", "origin", "main").returncode != 0:
             return "could not reach GitHub, will try again later"
         upstream = set(git("ls-tree", "-r", "--name-only", "FETCH_HEAD", "--", "pool/results", "pool/checks").stdout.split())
-        for line in git("status", "--porcelain", "--untracked-files=all", "--", "pool/results", "pool/checks").stdout.splitlines():
-            path = line[3:].strip()
-            if line.startswith("??") and path in upstream:
-                theirs = git("show", f"FETCH_HEAD:{path}").stdout
-                if (ROOT / path).read_text() == theirs:
-                    (ROOT / path).unlink()     # the same file is now in the project
-                else:                          # another computer's result for the same job got in first: keep ours aside
-                    dest = ROOT / "pool" / "aside" / path.split("/", 1)[1]
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    (ROOT / path).replace(dest)
-        r = git("merge", "--ff-only", "-q", "FETCH_HEAD")
-        return "fetched the latest jobs" if r.returncode == 0 else "could not update this folder automatically (run 'git pull' yourself later)"
+        # The workers keep saving results while this runs, so a result for a job that is already in the
+        # project can appear between clearing the way and the merge, and the merge then refuses. Clear and
+        # try again: otherwise the job list stays old and this computer redoes jobs that are already done.
+        for attempt in range(5):
+            for line in git("status", "--porcelain", "--untracked-files=all", "--", "pool/results", "pool/checks").stdout.splitlines():
+                path = line[3:].strip()
+                if line.startswith("??") and path in upstream:
+                    theirs = git("show", f"FETCH_HEAD:{path}").stdout
+                    try:
+                        same = (ROOT / path).read_text() == theirs
+                    except FileNotFoundError:  # gone already
+                        continue
+                    if same:
+                        (ROOT / path).unlink()     # the same file is now in the project
+                    else:                          # another computer's result for the same job got in first: keep ours aside
+                        dest = ROOT / "pool" / "aside" / path.split("/", 1)[1]
+                        dest.parent.mkdir(parents=True, exist_ok=True)
+                        (ROOT / path).replace(dest)
+            r = git("merge", "--ff-only", "-q", "FETCH_HEAD")
+            if r.returncode == 0:
+                return "fetched the latest jobs" + (f" (on try {attempt + 1})" if attempt else "")
+            time.sleep(1)
+        why = (r.stderr.strip().splitlines() or ["no reason given"])[0]
+        return f"could not update this folder automatically (run 'git pull' yourself later): {why}"
     except (OSError, subprocess.TimeoutExpired):
         return "could not run git"
 
