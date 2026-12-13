@@ -88660,6 +88660,12 @@
       "level": 0,
       "start": 6379,
       "end": 7439
+    },
+    {
+      "batch": "explore8",
+      "level": 0,
+      "start": 7439,
+      "end": 8511
     }
   ]
 }
