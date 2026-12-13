@@ -88894,6 +88894,12 @@
       "level": 0,
       "start": 48036,
       "end": 49110
+    },
+    {
+      "batch": "explore47",
+      "level": 0,
+      "start": 49110,
+      "end": 50167
     }
   ]
 }
