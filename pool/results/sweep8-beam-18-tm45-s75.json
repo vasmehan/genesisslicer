@@ -1,0 +1,38 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "sweep8-beam-18-tm45-s75",
+    "batch": "sweep8",
+    "part": "beam",
+    "infill_pct": 18,
+    "load_angle_deg": -45,
+    "grid_spacing_mm": 5.0,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 2,
+    "shift": 0.75
+  },
+  "metrics": {
+    "elements": 4225,
+    "peak_stress_mpa": 12.4,
+    "grid_length_mm": 256.3,
+    "stress_length_mm": 255.6,
+    "length_diff_pct": -0.3,
+    "stress_line_spacing_mm": 4.34,
+    "grid_alignment_pct": 54.0,
+    "stress_alignment_pct": 72.1,
+    "gain_pts": 18.1
+  },
+  "contributor": "vasmehan",
+  "seconds": 6.1,
+  "code_version": "6581101",
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-13T04:20:42Z",
+  "sha256": "f2a4039559f2e094a5f57764bd5fdf77a937c45a08cc675f4c4ab60b91f74e83"
+}
