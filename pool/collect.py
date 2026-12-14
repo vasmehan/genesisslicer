@@ -3,9 +3,9 @@
 Only files that are in the repository count, and they get there only through a
 pull request whose automatic check (pool/validate.py) passed.
 """
-import json, sys, pathlib
+import json, sys, pathlib, datetime
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from plan import phase_total, PHASE
+from plan import phase_total, PHASE, plan_size, in_plan
 from pooljob import POOL, ROOT, load_jobs, all_batches, all_jobs, queue, heavy_batches, needs_second_computer
 
 MASS_TOL = 2.5   # percent difference in total line length that still counts as "same plastic"
@@ -82,6 +82,12 @@ def main():
                       "ram_gb_max": max(j.get("ram_gb", 0) for j in b["jobs"])} for b in heavy_batches()], "checks": len(checks), "checks_matching": sum(c["matches"] for c in checks),
            "contributors": people,
            # results set aside on 12 Dec 2026 until a rerun confirms them (see pool/unverified/README.md)
+           # the whole simulation phase: fixed batches plus every explore batch still to come
+           "plan_total": plan_size(),
+           "plan_done": sum(1 for jid in done if in_plan(jid)),
+           "last_result_utc": max((d.get("finished_utc") or "" for d in done.values()), default=""),
+           "updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "recent_hours": recent_hours(done),
            "phase_total": phase_total(),
            "phase_done": sum(1 for jid in done if jid.split("-")[0] in PHASE),
            "unverified": len(list((POOL / "unverified" / "results").glob("*.json"))),
@@ -93,6 +99,18 @@ def main():
     write_gallery(done, jobs_by_id, names)
     print(f"Batch {cur['batch']}: {cur['done']} of {cur['total']} jobs done. All batches: {len(done)} results, "
           f"{len(checks)} checks, {len(people)} contributor(s)")
+
+
+def recent_hours(done, hours=48):
+    """Results counted by the UTC hour they finished, for the last 48 hours, so the page can
+    work out "the last 24 hours" itself between updates."""
+    since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=hours)).strftime("%Y-%m-%dT%H")
+    out = {}
+    for d in done.values():
+        h = (d.get("finished_utc") or "")[:13]
+        if h >= since:
+            out[h] = out.get(h, 0) + 1
+    return dict(sorted(out.items()))
 
 
 GALLERY_FIELDS = ["id", "batch", "part", "infill_pct", "load_angle_deg", "walls", "shift", "refine", "mesh_mm2",

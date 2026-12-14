@@ -275,9 +275,9 @@ def _pool(folder):
 <p class="sub">All simulations run on our own Ryzen 9 computer. Every result is run again automatically on GitHub before it counts.</p>
 <div class="thanks">
 <div><b>Batch {e(P['batch'])}:</b> {e(P['title'])}</div>
-<div>{P['done']} of {P['total']} jobs done · {P.get('checks', 0)} checks · {P['cpu_seconds']/60:.1f} CPU minutes in all · 0 AI tokens · $0{(' · ' + older_txt) if older_txt else ''}</div>
+<div>{P['done']} of {P['total']} jobs done · {P['cpu_seconds']/60:.1f} CPU minutes in all · 0 AI tokens · $0{(' · ' + older_txt) if older_txt else ''}</div>
 <div class="bar" style="height:12px;margin-top:12px;background:rgba(255,255,255,.35)"><i style="width:{max(pct, 1):.1f}%;background:#fff"></i></div>
-{f'<div style="margin-top:10px">🧭 <b>Simulation phase:</b> {P["phase_done"]} of {P["phase_total"]} jobs done. New batches open by themselves from a fixed plan when jobs run low. After that come real prints and breaking tests.</div>' if P.get("phase_total") else ''}
+{f'<div style="margin-top:10px">🧭 <b>Simulation phase:</b> {P.get("plan_done", P["phase_done"]):,} of {P.get("plan_total", P["phase_total"]):,} jobs done. New batches open by themselves from a fixed plan when jobs run low. After that come real prints and breaking tests.</div>' if P.get("phase_total") else ''}
 {f'<div style="margin-top:10px">🔁 <b>Starting over, honestly:</b> {P["unverified"]} earlier results are set aside because about 1 in 5 came out different on another computer. The jobs are open again with code that gives every computer the same numbers, and only results that a rerun confirms are shown.</div>' if P.get("unverified") else ''}
 {''.join(f'<div style="margin-top:10px">🧠 <b>Big-memory batch {e(h["batch"])}:</b> {h["done"]} of {h["total"]} done, jobs that need up to {h["ram_gb_max"]} GB of memory.' + (f' {h["waiting_for_second_computer"]} wait for a second run to confirm them.' if h["waiting_for_second_computer"] else '') + '</div>' for h in P.get("heavy", []))}</div>
 

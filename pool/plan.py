@@ -263,6 +263,22 @@ def phase_total(d=None):
     return sum(have.get(k) or len(next(f for f in PLAN if f.__name__ == k)()["jobs"]) for k in PHASE)
 
 
+def plan_size(d=None):
+    """Every job of the simulation phase: the fixed batches plus the whole coarse explore grid.
+    The site's progress bar counts against this number."""
+    d = d or json.loads((POOL / "jobs.json").read_text())
+    fixed = fixed_keys(d)
+    explore = sum(sum(1 for p in range(_level_size(lv)) if not _skip(lv, _point(lv, p), fixed))
+                  for lv in range(EXPLORE_LEVELS))
+    return phase_total(d) + explore
+
+
+def in_plan(job_id):
+    """True if a job id belongs to the simulation phase plan (fixed batches or explore batches)."""
+    b = job_id.split("-")[0]
+    return b in PHASE or b.startswith("explore")
+
+
 def extend(path=POOL / "jobs.json", most=5):
     """Open batches until LOW jobs are open: the next fixed batch, then explore batches. Returns their names."""
     done = {f.stem for f in (POOL / "results").glob("*.json")}

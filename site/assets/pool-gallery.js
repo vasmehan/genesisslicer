@@ -8,6 +8,7 @@
     ".gx-ring{position:relative;width:132px;height:132px;flex:none}.gx-ring svg{transform:rotate(-90deg)}" +
     ".gx-ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;line-height:1.05}" +
     ".gx-ring small{font-size:12px;font-weight:500;opacity:.75}" +
+    ".gx-when{margin:-6px 0 16px;font-size:13px;opacity:.7}" +
     ".gx-stats{display:flex;gap:10px;flex-wrap:wrap}.gx-stat{background:#111827;color:#e5e7eb;border-radius:12px;padding:10px 14px;min-width:110px}" +
     ".gx-stat b{display:block;font-size:22px;color:#fbc12e}.gx-stat span{font-size:12px;opacity:.75}" +
     ".gx-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}" +
@@ -49,13 +50,18 @@
     if (s < 129600) return Math.round(s / 3600) + " h ago";
     return Math.round(s / 86400) + " days ago";
   }
+  function last24(hours) {
+    var from = new Date(Date.now() - 24 * 3600 * 1000).toISOString().slice(0, 13), n = 0;
+    Object.keys(hours || {}).forEach(function (h) { if (h > from) n += hours[h]; });
+    return n;
+  }
   function hue(g) { return g >= 35 ? "#f4f12f" : g >= 25 ? "#fbc12e" : g >= 15 ? "#e8655e" : g >= 5 ? "#9c2a9a" : "#3b2a98"; }
 
   function init(box) {
     var src = box.dataset.pool || "pool.json", thumbs = box.dataset.thumbs || "thumbs/",
         nCards = +(box.dataset.cards || 12), shown = 120, seenKey = "gs-gallery-seen", first = true, last = null;
     box.className += " gx";
-    box.innerHTML = '<div class="gx-top"><div class="gx-ring"></div><div class="gx-stats"></div></div>' +
+    box.innerHTML = '<div class="gx-top"><div class="gx-ring"></div><div class="gx-stats"></div></div><p class="gx-when"></p>' +
       '<div class="gx-cards"></div><p class="gx-legend">Each card: the usual grid and the stress lines, same amount of plastic. Line color: how hard that spot is loaded, low <i></i> high. Simulation only.</p>' +
       '<div class="gx-mosaic"></div><button class="btn ghost gx-more" type="button" hidden>Show more</button>';
     var more = box.querySelector(".gx-more");
@@ -64,21 +70,23 @@
 
     function draw(P, fresh) {
       if (!P || !P.gallery) return;
-      var G = P.gallery, names = P.gallery_names || [], total = P.phase_total || G.length, done = P.phase_done != null ? P.phase_done : G.length;
+      var G = P.gallery, names = P.gallery_names || [],
+          total = P.plan_total || P.phase_total || G.length, done = P.plan_done != null ? P.plan_done : (P.phase_done != null ? P.phase_done : G.length);
       var seen = localStorage.getItem(seenKey) || "", newest = (G[0] || [])[3] || "";
       var frac = Math.min(1, done / Math.max(total, 1)), R = 56, C = 2 * Math.PI * R;
       box.querySelector(".gx-ring").innerHTML =
         '<svg width="132" height="132"><circle cx="66" cy="66" r="' + R + '" fill="none" stroke="rgba(127,127,127,.2)" stroke-width="12"/>' +
         '<circle cx="66" cy="66" r="' + R + '" fill="none" stroke="url(#gxg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (C * frac).toFixed(1) + " " + C.toFixed(1) + '"/>' +
         '<defs><linearGradient id="gxg"><stop offset="0" stop-color="#9c2a9a"/><stop offset="1" stop-color="#fbc12e"/></linearGradient></defs></svg>' +
-        "<b>" + done.toLocaleString() + "<small>of " + total.toLocaleString() + " jobs</small></b>";
+        "<b>" + done.toLocaleString() + "<small>of " + total.toLocaleString() + "</small></b>";
       var gains = G.map(function (g) { return g[1]; }).filter(function (g) { return g != null; });
       var avg = gains.length ? gains.reduce(function (a, b) { return a + b; }, 0) / gains.length : 0;
       var best = gains.length ? Math.max.apply(null, gains) : 0;
       box.querySelector(".gx-stats").innerHTML =
         '<div class="gx-stat"><b>' + (avg >= 0 ? "+" : "") + avg.toFixed(1) + "</b><span>points on average</span></div>" +
         '<div class="gx-stat"><b>+' + best.toFixed(1) + "</b><span>best single result</span></div>" +
-        '<div class="gx-stat"><b>' + (P.checks || 0) + "</b><span>second-computer checks</span></div>";
+        '<div class="gx-stat"><b>' + last24(P.recent_hours).toLocaleString() + "</b><span>done in the last 24 hours</span></div>";
+      when(P);
       var bigNew = false;
       box.querySelector(".gx-cards").innerHTML = G.slice(0, nCards).map(function (g) {
         var isNew = seen && g[3] > seen;
@@ -101,12 +109,20 @@
       if (bigNew && !calm && typeof window.gsConfetti === "function") setTimeout(window.gsConfetti, 500);
     }
 
+    function when(P) {
+      var t = P && (P.last_result_utc || ((P.gallery || [])[0] || [])[3]);
+      var total = P.plan_total || P.phase_total, done = P.plan_done != null ? P.plan_done : P.phase_done;
+      box.querySelector(".gx-when").textContent =
+        (total ? Math.floor(1000 * Math.min(done, total) / total) / 10 + "% of the planned simulations are done. " : "") +
+        (t ? "Newest result " + ago(t) + ". " : "") + "This updates by itself every few minutes.";
+    }
+
     function load() {
       fetch(src + (src.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.json(); })
         .then(function (P) {
           var changed = !last || (P.gallery[0] || [])[3] !== (last.gallery[0] || [])[3] || P.gallery.length !== last.gallery.length;
-          if (changed) draw(P, !first);
+          if (changed) draw(P, !first); else when(P);
           last = P; first = false;
         })
         .catch(function () {});
