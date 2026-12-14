@@ -1,0 +1,39 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "explore74-cantilever-55-tp30-w3-s500-m30",
+    "batch": "explore74",
+    "part": "cantilever",
+    "infill_pct": 55,
+    "load_angle_deg": 30,
+    "walls": 3,
+    "grid_spacing_mm": 1.64,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 2,
+    "shift": 0.5
+  },
+  "metrics": {
+    "elements": 8465,
+    "peak_stress_mpa": 14.7,
+    "grid_length_mm": 1630.7,
+    "stress_length_mm": 1660.8,
+    "length_diff_pct": 1.8,
+    "stress_line_spacing_mm": 1.7,
+    "grid_alignment_pct": 51.4,
+    "stress_alignment_pct": 65.1,
+    "gain_pts": 13.7
+  },
+  "contributor": "vasmehan",
+  "seconds": 7.6,
+  "code_version": "aeb22bdf0",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-14T05:38:45Z",
+  "sha256": "95790b0cc1d6ff463d65ea87e861536e95646821e555e38ec2aefd6e0948496f"
+}
