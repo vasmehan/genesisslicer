@@ -34,11 +34,11 @@ window.GENESIS = {
   // Equipment and filament include Washoe County, Nevada sales tax (8.265%).
   // The detailed estimate is in the project plan (Financial plan).
   estimate: {
-    note: "Estimates in US dollars at US prices, December 2026, rounded to thousands, with Washoe County, Nevada sales tax on equipment and filament. The detailed estimate is in the project plan. The QIDI Q3D is already paid; how the later phases are paid for is still open. They will be corrected after the first prints.",
+    note: "Estimates in US dollars at US prices, December 2026, rounded to thousands, with Washoe County, Nevada sales tax on equipment, filament and printing. The detailed estimate is in the project plan. The QIDI Q3D Combo is already paid; how the later phases are paid for is still open. They will be corrected after the first prints.",
     ownFunds: "$799, paid from our own funds",
-    firstGoal: "About $1,000 to $2,000",
-    toGate2: "About $2,000",
-    projectTotal: "About $8,000 to $9,000",
+    firstGoal: "About $40 to $240",
+    toGate2: "About $2,000 to $3,000",
+    projectTotal: "About $8,000 to $10,000",
     server: "About $280 a month",
     work: "No AI token or salary costs: the team writes the code, runs the research and builds the testing rig itself. If we need more computing than our own computer gives, a Hetzner AX102 server (16 cores, 128 GB RAM) can be rented month by month for about $280, plus about $140 once; it is not in the totals."
   },
@@ -46,19 +46,20 @@ window.GENESIS = {
   // Cost per funding phase, rounded to thousands. Funding phase 1, the
   // simulations, costs nothing and has no row. Columns: phase, items, total.
   budget: [
-    { phase: "2 · First printer, paid", items: "QIDI Q3D, $799, bought December 14, 2026 from our own funds; arrives about mid-March 2027", total: "$799, paid" },
-    { phase: "3 · Measuring tools and filament", items: "Scale, micrometer, calipers, humidity meter, a filament dryer if needed, and 10 kg of PLA", total: "Under $1,000" },
-    { phase: "4 · Testing rig", items: "Self-built testing rig and 10 kg of PLA, to check that repeat prints break at about the same force", total: "About $1,000" },
-    { phase: "5 · Second printer", items: "QIDI Plus5 Combo with filament dryer ($849), or a second Q3D", total: "About $1,000" },
-    { phase: "6 · First 5 testers", items: "Spools and shipping for the first 5 testers", total: "About $1,000" },
-    { phase: "7 · Next 5 testers", items: "Spools and shipping for 5 more testers, to check that the gain holds on other printers", total: "About $1,000" },
-    { phase: "8 · Learning from prints, part 1", items: "Camera, accelerometer, filament and shipping for testers", total: "About $1,000" },
-    { phase: "9 · Learning from prints, part 2", items: "Optional thermal camera, filament and shipping for testers", total: "About $1,000" },
-    { phase: "10 · Learning from prints, part 3", items: "Filament and shipping for testers, to check that predicted strength matches what is measured", total: "About $1,000" },
-    { phase: "11 · New directions, part 1", items: "Hosting, filament and shipping for testers", total: "About $1,000" },
-    { phase: "12 · New directions, part 2", items: "Hosting, filament and shipping for testers", total: "About $1,000" }
+    { phase: "2 · Printing service", items: "About 75 first test parts printed at Layers Layers 3D in Fernley, Nevada ($0.05 to $0.12 per gram of PLA) until our printer arrives", total: "About $40 to $240" },
+    { phase: "3 · Our printer, paid", items: "QIDI Q3D Combo, $799, bought December 14, 2026 from our own funds; arrives about mid-March 2027", total: "$799, paid" },
+    { phase: "4 · Measuring tools and filament", items: "Scale, micrometer, calipers, humidity meter and 10 kg of PLA", total: "Under $1,000" },
+    { phase: "5 · Testing rig", items: "Self-built testing rig and 10 kg of PLA, to check that repeat prints break at about the same force", total: "About $1,000" },
+    { phase: "6 · Second printer", items: "QIDI Plus5 Combo ($849), or a second Q3D", total: "About $1,000" },
+    { phase: "7 · First 5 testers", items: "Spools and shipping for the first 5 testers", total: "About $1,000" },
+    { phase: "8 · Next 5 testers", items: "Spools and shipping for 5 more testers, to check that the gain holds on other printers", total: "About $1,000" },
+    { phase: "9 · Learning from prints, part 1", items: "Camera, accelerometer, filament and shipping for testers", total: "About $1,000" },
+    { phase: "10 · Learning from prints, part 2", items: "Optional thermal camera, filament and shipping for testers", total: "About $1,000" },
+    { phase: "11 · Learning from prints, part 3", items: "Filament and shipping for testers, to check that predicted strength matches what is measured", total: "About $1,000" },
+    { phase: "12 · New directions, part 1", items: "Hosting, filament and shipping for testers", total: "About $1,000" },
+    { phase: "13 · New directions, part 2", items: "Hosting, filament and shipping for testers", total: "About $1,000" }
   ],
-  budgetTotal: { phase: "All paid phases", items: "Eleven funding phases, each started only when the one before it is done; the Q3D is already paid", total: "About $8,000 to $9,000" },
+  budgetTotal: { phase: "All paid phases", items: "Twelve funding phases, each started only when the one before it is done; the Q3D is already paid", total: "About $8,000 to $10,000" },
 
   // People. Replace the [placeholders] with real names and details.
   team: [
@@ -138,23 +139,23 @@ window.GENESIS = {
     { when: "Before day 1", title: "Plan, budget and site drafted", cost: "$0", status: "done" },
     { when: "Day 1", title: "Public repository goes live with the plan as its first dated commit; this site gets its progress page", cost: "$0", status: "now" },
     { when: "Week 1", title: "The five benchmark parts sliced in OrcaSlicer and PrusaSlicer; predicted mass and print time posted", cost: "$0", status: "next" },
-    { when: "December 14", title: "QIDI Q3D printer bought; it arrives about mid-March 2027", cost: "$799, paid", status: "done" },
-    { when: "Until mid-March", title: "Simulations keep running; scale and measuring tools bought; first benchmark parts printed nearby if we find someone with a printer", cost: "Under $1,000", status: "next" },
-    { when: "From mid-March", title: "First prints on the Q3D, timed, with photos, as the first rows of the public results table; testing rig built, or a university lab arranged; first breaking-force numbers", cost: "About $1,000", status: "next" }
+    { when: "December 14", title: "QIDI Q3D Combo printer bought; it arrives about mid-March 2027", cost: "$799, paid", status: "done" },
+    { when: "Until mid-March", title: "Simulations keep running; the first benchmark parts are printed at a print service in Fernley, Nevada", cost: "About $40 to $240", status: "next" },
+    { when: "From mid-March", title: "Our own printing starts on the Q3D, timed, with photos; measuring tools bought; testing rig built, or a university lab arranged; first breaking-force numbers", cost: "About $1,000", status: "next" }
   ],
 
   // Public spending ledger. Add one line per expense, newest first.
   // e.g. { date: "2027-01-05", item: "Digital scale 0.01 g", amount: 32, category: "Equipment" }
   ledger: [
-    { date: "2026-12-14", item: "QIDI Q3D printer", amount: 799, category: "Equipment" }
+    { date: "2026-12-14", item: "QIDI Q3D Combo printer", amount: 799, category: "Equipment" }
   ],
 
   // Newest first. Add a new entry at the top for each update.
   updates: [
     {
       date: "2026-12-14",
-      title: "First printer bought: a QIDI Q3D",
-      text: "We bought a QIDI Q3D for $799 from our own funds. It arrives about mid-March 2027, so it is now the first printer, and the plan was reordered around it: measuring tools and filament come next, then the testing rig, and a second printer later. Until it arrives, simulations keep running on our own computer, and we are looking for someone nearby who can print the first test parts. The whole plan now comes to about $8,000 to $9,000; how the later phases are paid for is still open."
+      title: "Our first printer bought: a QIDI Q3D Combo",
+      text: "We bought a QIDI Q3D Combo for $799 from our own funds. It arrives about mid-March 2027, and the plan was reordered around it. Until it arrives, simulations keep running on our own computer, and a print service in Fernley, Nevada prints the first test parts, for about $40 to $240. Once the Q3D is here, the measuring tools and the testing rig come next, and a second printer later. The whole plan now comes to about $8,000 to $10,000; how the later phases are paid for is still open."
     },
     {
       date: "2026-12-13",
