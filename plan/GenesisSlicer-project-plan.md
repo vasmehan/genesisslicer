@@ -91,15 +91,15 @@ Every printed and measured variant goes into the results database, from which th
 
 ## Project phases
 
-The project runs in six phases, and it moves to the next phase only when the previous gate is met by measurement.
+The project runs in six phases, and it moves to the next phase only when the previous phase passes its measured check.
 
-&#91;embedded content: project phases · 6 phases, 5 gates\]
+&#91;embedded content: project phases · 6 phases, 5 measured checks\]
 
-Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result can be trusted. A rough estimate for one person with AI agents is about 6 to 9 months to Gate 2, but it depends most on how fast physical tests go, so the estimate gets corrected after Phase 0. Our own printer, a QIDI Q3D Combo, arrives about mid-March 2027. Until then a print service in Fernley, Nevada prints the first test parts, and the full physical tests start once the Q3D is here.
+Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result can be trusted. A rough estimate for one person with AI agents is about 6 to 9 months until Phase 2 passes its check, but it depends most on how fast physical tests go, so the estimate gets corrected after Phase 0. Our own printer, a QIDI Q3D Combo, arrives about mid-March 2027. Until then a print service in Fernley, Nevada prints the first test parts, and the full physical tests start once the Q3D is here.
 
 ## Team
 
-- **Wes, founder (US):** owns the project and makes the decision at each gate.
+- **Wes, founder (US):** owns the project and makes the decision at the end of each phase.
 - **Vasilije Mehandzic, project lead (CEO)\*:** runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. The role is unpaid for now.
 - **AI agents:** write code and test variants in simulation, as described under Where AI agents work.
 
@@ -126,18 +126,18 @@ All figures are estimates in US dollars, at US prices in December 2026. Equipmen
 | 2 · Printing service | About 75 first test parts printed in Fernley until the Q3D arrives | 0 | 40–240 | 0 | 40–240 |
 | 3 · Our printer, paid | QIDI Q3D Combo, bought December 14, 2026 from our own funds; arrives about mid-March 2027 | 799 | 0 | 0 | 799 |
 | 4 · Measuring tools and filament | Scale and measuring tools, 10 kg PLA | 70–130 | 270 | 0 | 340–400 |
-| 5 · Testing rig | Rig parts, 10 kg PLA; Gate 0 | 780–890 | 270 | 0 | 1,050–1,160 |
+| 5 · Testing rig | Rig parts, 10 kg PLA; Phase 0 check | 780–890 | 270 | 0 | 1,050–1,160 |
 | 6 · Second printer | QIDI Plus5 Combo, or a second Q3D; research Phase 3 | 920 | 0 | 0 | 920 |
 | 7 · First 5 testers | Spools and shipping | 0 | 480 | 100–150 | 580–630 |
-| 8 · Next 5 testers | Spools and shipping; Gate 3 | 0 | 480 | 100–150 | 580–630 |
+| 8 · Next 5 testers | Spools and shipping; Phase 3 check | 0 | 480 | 100–150 | 580–630 |
 | 9 · Learning from prints, part 1 | Camera, accelerometer, filament; research Phase 4 | 50–140 | 500 | 130–200 | 680–840 |
 | 10 · Learning from prints, part 2 | Optional thermal camera, filament | 0–430 | 500 | 130–200 | 630–1,130 |
-| 11 · Learning from prints, part 3 | Filament and shipping; Gate 4 | 0 | 500 | 130–200 | 630–700 |
+| 11 · Learning from prints, part 3 | Filament and shipping; Phase 4 check | 0 | 500 | 130–200 | 630–700 |
 | 12 · New directions, part 1 | Hosting, filament; research Phase 5 | 0–50 | 680 | 200–300 | 880–1,030 |
 | 13 · New directions, part 2 | Hosting, filament | 0–50 | 680 | 200–300 | 880–1,030 |
 | **All paid phases** | | **2,620–3,410** | **4,400–4,600** | **990–1,500** | **8,010–9,510** |
 
-The research phases (0 to 5, under Project phases) run alongside the funding phases. Besides funding phase 1, two research steps need no money and so have no funding phase of their own: the slicer core (Phase 1, Gate 1), whose code is written while we wait for the Q3D, and load-aware infill with about 640 test parts (Phase 2, Gate 2), tested on the Q3D after funding phase 5 and printed from the 20 kg already bought.
+The research phases (0 to 5, under Project phases) run alongside the funding phases. Besides funding phase 1, two research steps need no money and so have no funding phase of their own: the slicer core (Phase 1), whose code is written while we wait for the Q3D, and load-aware infill with about 640 test parts (Phase 2), tested on the Q3D after funding phase 5 and printed from the 20 kg already bought.
 
 Equipment by funding phase:
 
@@ -157,9 +157,9 @@ Money is spent only once the previous step works:
 2. **Funding phase 2, until the Q3D arrives, about $40 to $240:** a print service in Fernley prints the first benchmark parts from our files, so print settings and part masses can be compared before our own printer arrives.
 3. **Funding phase 3, $799, paid:** the QIDI Q3D Combo, ordered December 14, 2026 and arriving about mid-March 2027; from then the benchmark parts are printed on it, and print time is compared.
 4. **Funding phase 4, under $1,000:** a scale and the other measuring tools, and 10 kg of PLA.
-5. **Funding phase 5, about $1,000:** the parts for the self-built rig and 10 kg of PLA; then breaking force is measured and Gate 0 is checked.
+5. **Funding phase 5, about $1,000:** the parts for the self-built rig and 10 kg of PLA; then breaking force is measured and the Phase 0 check is done.
 
-After that the slicer core is finished at no cost, and Gate 2 is tested on the Q3D with filament already bought. The second printer comes in funding phase 6, for research Phase 3, and testers from funding phase 7, when there is a result worth checking on other printers, so the call for testers can start after Gate 2. How the phases after the Q3D are paid for is still open; we'll decide as we go.
+After that the slicer core is finished at no cost, and the Phase 2 check is done on the Q3D with filament already bought. The second printer comes in funding phase 6, for research Phase 3, and testers from funding phase 7, when there is a result worth checking on other printers, so the call for testers can start once Phase 2 passes. How the phases after the Q3D are paid for is still open; we'll decide as we go.
 
 ## Protecting the idea
 
@@ -171,7 +171,7 @@ Publishing this plan protects the idea against other people's patents, but not a
 - **What is already public:** stress-line infill itself was published in 2021, so on its own it most likely can't be patented. Only new, specific techniques that the project develops could be.
 - **A patent to check:** IBM's US 12623410, granted in May 2026, covers changing infill at stress points in regions that an ML model predicts people will hold. GenesisSlicer doesn't use that step, but a patent attorney should review it before launch.
 
-\* A possibility, not a promise. A filing needs a patent attorney and money that isn't in this budget, and a patent can conflict with an open license. The decision comes after Gate 2, once it's clear whether the project has produced anything new.
+\* A possibility, not a promise. A filing needs a patent attorney and money that isn't in this budget, and a patent can conflict with an open license. The decision comes after Phase 2, once it's clear whether the project has produced anything new.
 
 ## Open by default
 
@@ -179,7 +179,7 @@ Once Phase 0 works, the whole project runs in public through the site, so anyone
 
 - **Every result public:** the code, every test print with its G-code hash, force-displacement curve and fracture photo go to the public results table on the site, failed results included.
 - **Every dollar public:** every expense is listed on the site with its date, what it bought and what it cost.
-- **What Claude runs:** AI agents write the code, run the simulations, update the site after every round, draft gate reports, and keep the public log.
+- **What Claude runs:** AI agents write the code, run the simulations, update the site after every round, draft a report after each check, and keep the public log.
 - **What stays with people:** money, contracts, accounts, legal and patent decisions, and confirming physical test results stay with Wes and the project lead. Claude can't hold funds or sign anything.
 
 ### The first 30 days, in public
@@ -234,13 +234,13 @@ Agents work as a research team in simulation, while people and physical prints d
 | Simulation judge | Slices all variants, scores them with the FEA model and ranks them | Deciding which 2 or 3 variants get printed |
 | Code reviewer | Writes tests and checks that the validator lets through only allowed paths | Approving every change to the validator |
 | Results analyst | Reads force-displacement curves and fracture photos, compares prediction with measurement, proposes the next round | Setting up, testing and confirming results |
-| Report writer | Makes a table and a short conclusion after each round | The decision at each phase gate |
+| Report writer | Makes a table and a short conclusion after each round | The decision at the end of each phase |
 
 Two rules for agents: none may declare an improvement without a physical measurement, and none changes the validator without human review.
 
 ## Main risks
 
-The biggest risk isn't technical but scope: a project chasing five directions at once proves none of them. That's why each phase has one goal and one gate.
+The biggest risk isn't technical but scope: a project chasing five directions at once proves none of them. That's why each phase has one goal and one measured check.
 
 | Risk | Why it matters | Mitigation |
 | --- | --- | --- |
