@@ -105,7 +105,8 @@ def main():
            "mass_tolerance_pct": MASS_TOL, "leaderboard": leaderboard, "feed": feed,
            "gallery_names": names, "gallery": gallery,
            "jobs": cur["jobs"], "batches": batches}
-    (ROOT / "results" / "pool.json").write_text(json.dumps(out, indent=2))
+    # compact: with indents the file passed GitHub's 100 MB limit for one file on 14 Dec 2026 (about 62 MB without)
+    (ROOT / "results" / "pool.json").write_text(json.dumps(out, separators=(",", ":")))
     write_gallery(done, jobs_by_id, names)
     write_stats(done, jobs_by_id)
     print(f"Batch {cur['batch']}: {cur['done']} of {cur['total']} jobs done. All batches: {len(done)} results, "
