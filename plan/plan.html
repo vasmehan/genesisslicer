@@ -285,7 +285,7 @@ figcaption{font-size:13px;color:var(--ink-3);margin-top:10px}
 </section><section class="chapter" aria-labelledby="project-phases"><header class="ch-head"><span class="ch-num">06</span><h2 id="project-phases">Project phases</h2></header>
 <p>The project runs in six phases, and it moves to the next phase only when the previous gate is met by measurement.</p>
 <figure class="fig"><svg class="diagram" viewBox="0 0 760 636" role="img" aria-label="Every phase has a gate: no measured gain, no next phase" font-size="13"><defs><marker id="road-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--line-strong)"/></marker></defs><text x="24" y="34" font-size="15" font-weight="600" style="fill:var(--ink)">Every phase has a gate: no measured gain, no next phase</text><path d="M247 132V156" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#road-arrow)"/><path d="M247 228V252" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#road-arrow)"/><path d="M247 324V348" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#road-arrow)"/><path d="M247 420V444" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#road-arrow)"/><path d="M247 516V540" style="fill:none;stroke:var(--line-strong);stroke-width:1.25" marker-end="url(#road-arrow)"/><rect x="24" y="60" width="446" height="72" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="40" y="84" font-weight="600" style="fill:var(--ink)">Phase 0 · Measurement loop</text><text x="40" y="100" font-size="11.5" style="fill:var(--ink-2)">testing rig, 5 benchmark parts, Orca and Prusa baselines</text><text x="40" y="116" font-size="11.5" style="fill:var(--ink-2)">automated pipeline from G-code to results table</text><line x1="470" y1="80" x2="502" y2="80" style="stroke:var(--line-strong);stroke-width:1.25"/><polygon points="502,80 512,70 522,80 512,90" style="fill:var(--line-strong)"/><text x="532" y="84" font-weight="600" style="fill:var(--ink)">Gate 0</text><text x="532" y="100" font-size="11.5" style="fill:var(--ink-2)">same G-code: breaking-force</text><text x="532" y="116" font-size="11.5" style="fill:var(--ink-2)">spread under 10%</text><rect x="24" y="156" width="446" height="72" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="40" y="180" font-weight="600" style="fill:var(--ink)">Phase 1 · Slicer core</text><text x="40" y="196" font-size="11.5" style="fill:var(--ink-2)">layers, perimeters, standard infill, validator, G-code</text><text x="40" y="212" font-size="11.5" style="fill:var(--ink-2)">Rust core with no AGPL code, Python research layer</text><line x1="470" y1="176" x2="502" y2="176" style="stroke:var(--line-strong);stroke-width:1.25"/><polygon points="502,176 512,166 522,176 512,186" style="fill:var(--line-strong)"/><text x="532" y="180" font-weight="600" style="fill:var(--ink)">Gate 1</text><text x="532" y="196" font-size="11.5" style="fill:var(--ink-2)">within ±10% of Orca on force,</text><text x="532" y="212" font-size="11.5" style="fill:var(--ink-2)">mass and time</text><rect x="24" y="252" width="446" height="72" rx="8" style="fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:2"/><text x="40" y="276" font-weight="600" style="fill:var(--ink)">Phase 2 · Load-aware infill (first goal)</text><text x="40" y="292" font-size="11.5" style="fill:var(--ink)">FEA stress field; infill paths and density follow the stress</text><text x="40" y="308" font-size="11.5" style="fill:var(--ink)">agents test variants in parallel in simulation</text><line x1="470" y1="272" x2="502" y2="272" style="stroke:var(--line-strong);stroke-width:1.25"/><polygon points="502,272 512,262 522,272 512,282" style="fill:var(--line-strong)"/><text x="532" y="276" font-weight="600" style="fill:var(--ink)">Gate 2</text><text x="532" y="292" font-size="11.5" style="fill:var(--ink-2)">+20% force at equal mass,</text><text x="532" y="308" font-size="11.5" style="fill:var(--ink-2)">at most +15% print time</text><rect x="24" y="348" width="446" height="72" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="40" y="372" font-weight="600" style="fill:var(--ink)">Phase 3 · Expansion</text><text x="40" y="388" font-size="11.5" style="fill:var(--ink-2)">part orientation, stress-aware perimeters</text><text x="40" y="404" font-size="11.5" style="fill:var(--ink-2)">a second printer, PETG next to PLA</text><line x1="470" y1="368" x2="502" y2="368" style="stroke:var(--line-strong);stroke-width:1.25"/><polygon points="502,368 512,358 522,368 512,378" style="fill:var(--line-strong)"/><text x="532" y="372" font-weight="600" style="fill:var(--ink)">Gate 3</text><text x="532" y="388" font-size="11.5" style="fill:var(--ink-2)">the gain holds on 2 printers</text><text x="532" y="404" font-size="11.5" style="fill:var(--ink-2)">and 2 materials</text><rect x="24" y="444" width="446" height="72" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="40" y="468" font-weight="600" style="fill:var(--ink)">Phase 4 · Learning from prints</text><text x="40" y="484" font-size="11.5" style="fill:var(--ink-2)">camera, accelerometer, results database for every print</text><text x="40" y="500" font-size="11.5" style="fill:var(--ink-2)">the learning engine calibrates per printer and filament</text><line x1="470" y1="464" x2="502" y2="464" style="stroke:var(--line-strong);stroke-width:1.25"/><polygon points="502,464 512,454 522,464 512,474" style="fill:var(--line-strong)"/><text x="532" y="468" font-weight="600" style="fill:var(--ink)">Gate 4</text><text x="532" y="484" font-size="11.5" style="fill:var(--ink-2)">predicted breaking force</text><text x="532" y="500" font-size="11.5" style="fill:var(--ink-2)">within ±10% of measured</text><rect x="24" y="540" width="446" height="72" rx="8" style="fill:none;stroke:var(--line-strong);stroke-width:1.25"/><text x="40" y="564" font-weight="600" style="fill:var(--ink)">Phase 5 · New directions</text><text x="40" y="580" font-size="11.5" style="fill:var(--ink-2)">continuous toolpaths, slightly curved layers</text><text x="40" y="596" font-size="11.5" style="fill:var(--ink-2)">a user interface, opening the project to others</text></svg><figcaption>Project phases: six phases, five gates</figcaption></figure>
-<p>Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result can be trusted. A rough estimate for one person with AI agents is about 6 to 9 months to Gate 2, but it depends most on how fast physical tests go, so the estimate gets corrected after Phase 0.</p>
+<p>Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result can be trusted. A rough estimate for one person with AI agents is about 6 to 9 months to Gate 2, but it depends most on how fast physical tests go, so the estimate gets corrected after Phase 0. The first printer, a QIDI Q3D, arrives about mid-March 2027, so physical tests start then, or earlier if someone nearby can print the first parts for us.</p>
 </section><section class="chapter" aria-labelledby="team"><header class="ch-head"><span class="ch-num">07</span><h2 id="team">Team</h2></header>
 <ul>
 <li><strong>Wes, founder (US):</strong> owns the project and makes the decision at each gate.</li>
@@ -295,13 +295,14 @@ figcaption{font-size:13px;color:var(--ink-3);margin-top:10px}
 <p>* The project lead may change.</p>
 <p>For now nobody is paid from the budget: the team writes the code, runs the research and builds the testing rig itself, so the money goes only to equipment, filament and shipping. If a paid lead joins later, for example an expert in mechanical engineering, that becomes a new line in the budget. A contract with someone in another country has tax and legal effects on both sides, so check them before signing. A lead in Serbia may also make it easier to use a testing rig at a local university.</p>
 </section><section class="chapter" aria-labelledby="financial-plan"><header class="ch-head"><span class="ch-num">08</span><h2 id="financial-plan">Financial plan</h2></header>
-<p>The project is paid for in small funding phases. Each starts only once the one before it is done, and rounded to thousands each paid phase comes to about $1,000; the whole plan comes to about $8,000 to $10,000. Funding phase 1, the simulations, costs nothing, because they run on our own Ryzen 9 computer. Funding phase 2 is the first printer and 10 kg of PLA, funding phase 3 the testing rig, and the rest follow in order. Gate 2, the first real test of the thesis, is reached after funding phase 4, at about $3,000 to $4,000. The table below keeps the detailed estimate.</p>
+<p>The project is paid for in small funding phases. Each starts only once the one before it is done, and rounded to thousands most paid phases come to about $1,000; the whole plan comes to about $8,000 to $9,000. Funding phase 1, the simulations, costs nothing, because they run on our own Ryzen 9 computer. Funding phase 2, the first printer, is already paid: we bought a QIDI Q3D for $799 from our own funds on December 14, 2026, and it arrives about mid-March 2027. Funding phase 3 is the measuring tools and filament, funding phase 4 the testing rig, and Gate 2, the first real test of the thesis, is reached after that, at about $2,000 in all. How the phases after the Q3D are paid for is still open. The table below keeps the detailed estimate.</p>
 <p>All figures are estimates in US dollars, at US prices in December 2026. Equipment and filament include Nevada sales tax for Washoe County, 8.265%; shipping doesn't, and amounts are rounded to $10. The budget has no AI token or salary costs: the team does the work itself. The low end assumes a cheaper frame for the testing rig and no optional equipment.</p>
 <p><strong>Assumptions:</strong></p>
 <ul>
-<li><strong>Filament:</strong> PLA Rapido costs $24.99 per kg, about $27 with tax, and we count the same price for PETG, which comes in from Phase 3. One benchmark part is 10 to 25 g, plus about 30% for calibration and failed prints; Phase 2 is about 640 parts. The 20 kg bought in funding phases 2 and 3 also cover research Phases 1 and 2.</li>
+<li><strong>Filament:</strong> PLA Rapido costs $24.99 per kg, about $27 with tax, and we count the same price for PETG, which comes in from Phase 3. One benchmark part is 10 to 25 g, plus about 30% for calibration and failed prints; Phase 2 is about 640 parts. The 20 kg bought in funding phases 3 and 4 also cover research Phases 1 and 2.</li>
 <li><strong>Testers, from Phase 3:</strong> each round, a tester gets 2 spools (one for the tests, one as a thank-you), about $54 with tax, plus shipping of the spools and prepaid return shipping for the parts, about $20 to $30. That is about $75 to $85 per tester per round in the US; shipping to other countries costs more.</li>
-<li><strong>Equipment:</strong> the two QIDI printers at their listed prices and the testing rig from its parts list; the rest is approximate and should be checked before buying.</li>
+<li><strong>Equipment:</strong> the Q3D at the price we paid, the second printer at its listed price and the testing rig from its parts list; the rest is approximate and should be checked before buying.</li>
+<li><strong>Until the Q3D arrives:</strong> we keep running simulations and look for someone nearby with a printer who can print the first benchmark parts. That printing would use the filament from funding phase 3, so it adds no line to the budget.</li>
 <li><strong>Server, optional:</strong> if we need more computing than our own computer gives, a Hetzner AX102 server (16-core Ryzen 9 7950X3D, 128 GB RAM, 2 × 1.92 TB NVMe) can be rented for €259 a month plus €129 once, about $280 a month and $140 once at the ECB rate of December 11, 2026 (1 EUR = 1.0820 USD). It is rented month by month, only when needed, and is not in the totals.</li>
 </ul>
 <table>
@@ -317,113 +318,123 @@ figcaption{font-size:13px;color:var(--ink-3);margin-top:10px}
 </thead>
 <tbody>
 <tr class="odd">
-<td>2 · First printer</td>
-<td>QIDI Plus5 Combo, 10 kg PLA</td>
-<td>920</td>
-<td>270</td>
+<td>2 · First printer, paid</td>
+<td>QIDI Q3D, bought December 14, 2026 from our own funds; arrives about mid-March 2027</td>
+<td>799</td>
 <td>0</td>
-<td>1,190</td>
+<td>0</td>
+<td>799</td>
 </tr>
 <tr class="even">
-<td>3 · Testing rig and measuring tools</td>
-<td>Rig parts, scale and measuring tools, 10 kg PLA; Gate 0</td>
-<td>850–1,020</td>
+<td>3 · Measuring tools and filament</td>
+<td>Scale and measuring tools, a filament dryer if needed, 10 kg PLA</td>
+<td>70–240</td>
 <td>270</td>
 <td>0</td>
-<td>1,120–1,290</td>
+<td>340–510</td>
 </tr>
 <tr class="odd">
-<td>4 · Second printer</td>
-<td>QIDI Q3D Combo, or a second Plus5</td>
-<td>1,080</td>
+<td>4 · Testing rig</td>
+<td>Rig parts, 10 kg PLA; Gate 0</td>
+<td>780–890</td>
+<td>270</td>
 <td>0</td>
-<td>0</td>
-<td>1,080</td>
+<td>1,050–1,160</td>
 </tr>
 <tr class="even">
-<td>5 · First 5 testers</td>
-<td>Spools and shipping; research Phase 3</td>
+<td>5 · Second printer</td>
+<td>QIDI Plus5 Combo, or a second Q3D; research Phase 3</td>
+<td>920</td>
+<td>0</td>
+<td>0</td>
+<td>920</td>
+</tr>
+<tr class="odd">
+<td>6 · First 5 testers</td>
+<td>Spools and shipping</td>
 <td>0</td>
 <td>480</td>
 <td>100–150</td>
 <td>580–630</td>
 </tr>
-<tr class="odd">
-<td>6 · Next 5 testers</td>
+<tr class="even">
+<td>7 · Next 5 testers</td>
 <td>Spools and shipping; Gate 3</td>
 <td>0</td>
 <td>480</td>
 <td>100–150</td>
 <td>580–630</td>
 </tr>
-<tr class="even">
-<td>7 · Learning from prints, part 1</td>
+<tr class="odd">
+<td>8 · Learning from prints, part 1</td>
 <td>Camera, accelerometer, filament; research Phase 4</td>
 <td>50–140</td>
 <td>500</td>
 <td>130–200</td>
 <td>680–840</td>
 </tr>
-<tr class="odd">
-<td>8 · Learning from prints, part 2</td>
+<tr class="even">
+<td>9 · Learning from prints, part 2</td>
 <td>Optional thermal camera, filament</td>
 <td>0–430</td>
 <td>500</td>
 <td>130–200</td>
 <td>630–1,130</td>
 </tr>
-<tr class="even">
-<td>9 · Learning from prints, part 3</td>
+<tr class="odd">
+<td>10 · Learning from prints, part 3</td>
 <td>Filament and shipping; Gate 4</td>
 <td>0</td>
 <td>500</td>
 <td>130–200</td>
 <td>630–700</td>
 </tr>
-<tr class="odd">
-<td>10 · New directions, part 1</td>
+<tr class="even">
+<td>11 · New directions, part 1</td>
 <td>Hosting, filament; research Phase 5</td>
 <td>0–50</td>
 <td>680</td>
 <td>200–300</td>
 <td>880–1,030</td>
 </tr>
-<tr class="even">
-<td>11 · New directions, part 2</td>
+<tr class="odd">
+<td>12 · New directions, part 2</td>
 <td>Hosting, filament</td>
 <td>0–50</td>
 <td>680</td>
 <td>200–300</td>
 <td>880–1,030</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>All paid phases</strong></td>
 <td></td>
-<td><strong>2,900–3,690</strong></td>
+<td><strong>2,620–3,520</strong></td>
 <td><strong>4,360</strong></td>
 <td><strong>990–1,500</strong></td>
-<td><strong>8,250–9,550</strong></td>
+<td><strong>7,970–9,380</strong></td>
 </tr>
 </tbody>
 </table>
 <p>The research phases (0 to 5, under Project phases) run alongside the funding phases. Besides funding phase 1, two research steps need no money and so have no funding phase of their own: the slicer core (Phase 1, Gate 1), built after funding phase 3, and load-aware infill with about 640 test parts (Phase 2, Gate 2), built after funding phase 4 and printed from the 20 kg already bought.</p>
 <p>Equipment by funding phase:</p>
 <ul>
-<li><strong>Funding phase 2:</strong> the QIDI Plus5 Combo printer, 849, whose QIDI Box dries filament, so no separate dryer is needed; 920 with tax.</li>
-<li><strong>Funding phase 3:</strong> a testing rig built from parts, modeled on the open MT-02 rig from TU Wien (up to 3.5 kN), 724–822 depending on the frame; a scale (0.01 g), micrometer, calipers and humidity meter, 60–120. With tax: 850–1,020.</li>
-<li><strong>Funding phase 4:</strong> the QIDI Q3D Combo as the second printer, 999, bought once it is available; 1,080 with tax. A second Plus5 (920 with tax) can take its place.</li>
-<li><strong>Funding phase 7:</strong> a camera, 30–100, and an accelerometer, 10–30; about 50–140 with tax.</li>
-<li><strong>Funding phase 8:</strong> a thermal camera, 0–400 (optional); 0–430 with tax.</li>
-<li><strong>Funding phases 10 and 11:</strong> hosting for the site and results, 0–50 each.</li>
+<li><strong>Funding phase 2:</strong> the QIDI Q3D, 799, paid December 14, 2026 from our own funds, arriving about mid-March 2027. It is a CoreXY printer with a 260 × 260 × 260 mm build volume, a 0.4 mm nozzle and a heated chamber up to 70 °C.</li>
+<li><strong>Funding phase 3:</strong> a scale (0.01 g), micrometer, calipers and humidity meter, 60–120, and a filament dryer, 0–100, if the Q3D came without a QIDI Box. With tax: 70–240. These can be bought before the Q3D arrives, so parts printed elsewhere can be weighed and measured.</li>
+<li><strong>Funding phase 4:</strong> a testing rig built from parts, modeled on the open MT-02 rig from TU Wien (up to 3.5 kN), 724–822 depending on the frame; 780–890 with tax.</li>
+<li><strong>Funding phase 5:</strong> the QIDI Plus5 Combo as the second printer, 849, whose QIDI Box dries filament; 920 with tax. A second Q3D can take its place.</li>
+<li><strong>Funding phase 8:</strong> a camera, 30–100, and an accelerometer, 10–30; about 50–140 with tax.</li>
+<li><strong>Funding phase 9:</strong> a thermal camera, 0–400 (optional); 0–430 with tax.</li>
+<li><strong>Funding phases 11 and 12:</strong> hosting for the site and results, 0–50 each.</li>
 </ul>
 <h3 id="how-to-start-slowly">How to start slowly</h3>
 <p>Money is spent only once the previous step works:</p>
 <ol type="1">
-<li><strong>Funding phase 1, now, $0:</strong> simulations run on our own Ryzen 9 computer, and we set up the repository, automatic slicing with OrcaSlicer and PrusaSlicer, and the results database, with no equipment to buy.</li>
-<li><strong>Funding phase 2, about $1,000:</strong> the QIDI Plus5 Combo and 10 kg of PLA Rapido; the benchmark parts get printed, and print time is compared.</li>
-<li><strong>Funding phase 3, about $1,000:</strong> the parts for the self-built rig, a scale and the other measuring tools, and 10 kg of PLA; then mass and breaking force are measured and Gate 0 is checked.</li>
+<li><strong>Funding phase 1, now until the Q3D arrives, $0:</strong> simulations run on our own Ryzen 9 computer, and we set up the repository, automatic slicing with OrcaSlicer and PrusaSlicer, and the results database. We also look for someone nearby with a printer who can print the first benchmark parts.</li>
+<li><strong>Funding phase 2, $799, paid:</strong> the QIDI Q3D, ordered December 14, 2026 and arriving about mid-March 2027; the benchmark parts get printed on it, and print time is compared.</li>
+<li><strong>Funding phase 3, under $1,000:</strong> a scale and the other measuring tools, and 10 kg of PLA, best bought before the Q3D arrives, so the first prints can be weighed right away.</li>
+<li><strong>Funding phase 4, about $1,000:</strong> the parts for the self-built rig and 10 kg of PLA; then breaking force is measured and Gate 0 is checked.</li>
 </ol>
-<p>After that the slicer core is built at no cost, funding phase 4 adds the second printer (about $1,000), and Gate 2 is tested with filament already bought. Testers come in only from funding phase 5, when there is a result worth checking on other printers, so the call for testers can start after Gate 2.</p>
+<p>After that the slicer core is finished at no cost, and Gate 2 is tested on the Q3D with filament already bought. The second printer comes in funding phase 5, for research Phase 3, and testers from funding phase 6, when there is a result worth checking on other printers, so the call for testers can start after Gate 2. How the phases after the Q3D are paid for is still open; we'll decide as we go.</p>
 </section><section class="chapter" aria-labelledby="protecting-the-idea"><header class="ch-head"><span class="ch-num">09</span><h2 id="protecting-the-idea">Protecting the idea</h2></header>
 <p>Publishing this plan protects the idea against other people's patents, but not against copying.</p>
 <ul>
@@ -524,7 +535,7 @@ figcaption{font-size:13px;color:var(--ink-3);margin-top:10px}
 <td>1</td>
 </tr>
 <tr class="even">
-<td>A second unit of the same printer</td>
+<td>A second printer (a Plus5 Combo or a second Q3D)</td>
 <td>Checks that the result isn't tied to one machine, and doubles print capacity</td>
 <td>3</td>
 </tr>
@@ -539,7 +550,7 @@ figcaption{font-size:13px;color:var(--ink-3);margin-top:10px}
 <td>1</td>
 </tr>
 <tr class="odd">
-<td>Filament drying (the QIDI Box in the Plus5 Combo) and a humidity meter</td>
+<td>Filament drying (a dryer or a QIDI Box) and a humidity meter</td>
 <td>The same conditions for all prints</td>
 <td>1</td>
 </tr>
