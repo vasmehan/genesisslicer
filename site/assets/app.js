@@ -8,8 +8,8 @@
     "planned": "Planned",
     "next": "Up next",
     "in-progress": "In progress",
-    "passed": "Gate passed",
-    "failed": "Gate not met"
+    "passed": "Check passed",
+    "failed": "Check not met"
   };
 
   function el(tag, cls, text) {
@@ -94,7 +94,7 @@
 
       if (p.gate) {
         var gate = el("p", "phase__gate");
-        gate.appendChild(el("strong", null, "Gate " + p.id + ": "));
+        gate.appendChild(el("strong", null, "Passes when: "));
         gate.appendChild(document.createTextNode(p.gate));
         body.appendChild(gate);
       }

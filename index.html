@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GenesisSlicer · an AI-native slicer that prints stronger parts</title>
-  <meta name="claude:search" content="A project website for GenesisSlicer, an open research effort to build a 3D printing slicer that lays infill along stress lines. Visitors see a phase-by-phase progress tracker with measurement gates, an architecture diagram, the testing method, a tester program and a cost breakdown. Similar to an open-source research project landing page.">
+  <meta name="claude:search" content="A project website for GenesisSlicer, an open research effort to build a 3D printing slicer that lays infill along stress lines. Visitors see a phase-by-phase progress tracker with measured checks, an architecture diagram, the testing method, a tester program and a cost breakdown. Similar to an open-source research project landing page.">
   <meta name="author" content="Vasilije Mehandzic">
   <meta name="description" content="GenesisSlicer is an open research project to build a 3D printing slicer that lays infill along the stress lines in a part. Follow the progress, phase by phase.">
   <link rel="canonical" href="https://genesisslicer.com/">
@@ -135,7 +135,7 @@
           </p>
           <ul class="hero__facts">
             <li><strong>6</strong> phases</li>
-            <li><strong>5</strong> measured gates</li>
+            <li><strong>5</strong> measured checks</li>
             <li><strong>100%</strong> public budget</li>
           </ul>
         </div>
@@ -406,11 +406,11 @@ time on a laptop                10.7 s</pre>
       <div class="wrap">
         <h2 id="progress-title" class="section__title">Progress, phase by phase</h2>
         <p class="section__lede">
-          Six phases. Each one ends with a gate that has to be met by physical measurement before the next phase starts.
+          Six phases. Each one ends with a check that has to pass on printed and measured parts before the next phase starts.
         </p>
         <div class="pulse">
           <div class="pulse__item"><span class="pulse__k">Current phase</span><span class="pulse__v" id="current-phase">Phase 0 · Measurement loop</span> <span class="badge" id="current-status" data-status="next">Up next</span></div>
-          <div class="pulse__item"><span class="pulse__k">Gates passed</span><span class="pulse__v" id="gates-passed">0 of 5</span></div>
+          <div class="pulse__item"><span class="pulse__k">Checks passed</span><span class="pulse__v" id="gates-passed">0 of 5</span></div>
           <div class="pulse__item"><span class="pulse__k">Spent so far</span><span class="pulse__v" id="spent-total">$0</span></div>
           <div class="pulse__item"><span class="pulse__k">Last update</span><span class="pulse__v" id="last-updated">December 12, 2026</span></div>
         </div>
@@ -509,7 +509,7 @@ time on a laptop                10.7 s</pre>
               <div><dt>Running simulations</dt><dd class="good">$0, our own computer</dd></div>
               <div><dt>Funding phase 2, the QIDI Q3D printer, arriving about mid-March 2027</dt><dd id="est-own">$799, paid from our own funds</dd></div>
               <div><dt>Funding phases 3 and 4, measuring tools, the testing rig and 20 kg of PLA</dt><dd id="est-goal">About $1,000 to $2,000</dd></div>
-              <div><dt>Funding phases 2 to 4, to Gate 2, the first real proof</dt><dd id="est-gate2">About $2,000</dd></div>
+              <div><dt>Funding phases 2 to 4, up to the first real proof that the idea works</dt><dd id="est-gate2">About $2,000</dd></div>
               <div class="est__total"><dt>All eleven paid funding phases</dt><dd id="est-total">About $8,000 to $9,000</dd></div>
               <div><dt>Optional: a rented server for heavier simulations</dt><dd id="est-server">About $280 a month</dd></div>
             </dl>
@@ -518,7 +518,7 @@ time on a laptop                10.7 s</pre>
           </div>
         </div>
 
-        <p class="footnote">Amounts are rounded to thousands; equipment and filament include Washoe County, Nevada sales tax (8.265%). Each funding phase starts only when the one before it is done. Funding phase 1, the simulations, costs nothing, and so do the slicer core (Gate 1) and the first load-aware infill tests (Gate 2), which use filament already bought. How the phases after the Q3D are paid for is still open.</p>
+        <p class="footnote">Amounts are rounded to thousands; equipment and filament include Washoe County, Nevada sales tax (8.265%). Each funding phase starts only when the one before it is done. Funding phase 1, the simulations, costs nothing, and so do the slicer core and the first tests of the new infill, which use filament already bought. How the phases after the Q3D are paid for is still open.</p>
 
         <div class="table-wrap">
           <table class="table table--budget stack">
@@ -535,7 +535,7 @@ time on a laptop                10.7 s</pre>
         <h2 id="risks-title" class="section__title">What could go wrong</h2>
         <p class="section__lede">
           The biggest risk is not technical. It is scope: a project chasing five directions at once proves none of them.
-          That is why each phase has one goal and one gate.
+          That is why each phase has one goal and one measured check.
         </p>
         <div class="table-wrap">
           <table class="table">
@@ -570,7 +570,7 @@ time on a laptop                10.7 s</pre>
         <div class="ip">
           <p><strong>Our own patent is possible, not promised.</strong> New, specific techniques the project develops might be patentable.
           In the US an inventor has one year after their own public disclosure to file; Europe has no such grace period. A filing would need a patent attorney
-          and money that isn't in this budget, and it can conflict with an open license. The decision comes after Gate 2, once it's clear whether anything new has been produced.</p>
+          and money that isn't in this budget, and it can conflict with an open license. The decision comes after the first real test of the idea, once it's clear whether anything new has been produced.</p>
           <p><strong>What is already public.</strong> Infill that follows stress lines was published in 2021
           (<a href="https://par.nsf.gov/servlets/purl/10281574" target="_blank" rel="noopener">Sales, Kwok and Chen</a>), so on its own it most likely can't be patented.
           Publishing this plan with a date also makes it prior art, so no one else can patent what it describes.</p>
@@ -606,8 +606,8 @@ time on a laptop                10.7 s</pre>
     </div>
   </footer>
 
-  <script src="site/assets/data.js"></script>
-  <script src="site/assets/app.js"></script>
+  <script src="site/assets/data.js?v=20261214"></script>
+  <script src="site/assets/app.js?v=20261214"></script>
   <script src="site/assets/pool-gallery.js" defer></script>
   <script src="site/assets/stats.js" defer></script>
 </body>

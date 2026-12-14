@@ -9,8 +9,8 @@
      "planned"      not started yet
      "next"         the phase that starts next
      "in-progress"  being worked on now
-     "passed"       its gate was met by measurement
-     "failed"       its gate was not met (say what happened in "note")
+     "passed"       its check was met by measurement
+     "failed"       its check was not met (say what happened in "note")
 
    Anything written in [square brackets] is a placeholder for you to fill in.
    ========================================================================== */
@@ -48,13 +48,13 @@ window.GENESIS = {
   budget: [
     { phase: "2 · First printer, paid", items: "QIDI Q3D, $799, bought December 14, 2026 from our own funds; arrives about mid-March 2027", total: "$799, paid" },
     { phase: "3 · Measuring tools and filament", items: "Scale, micrometer, calipers, humidity meter, a filament dryer if needed, and 10 kg of PLA", total: "Under $1,000" },
-    { phase: "4 · Testing rig", items: "Self-built testing rig and 10 kg of PLA; Gate 0", total: "About $1,000" },
+    { phase: "4 · Testing rig", items: "Self-built testing rig and 10 kg of PLA, to check that repeat prints break at about the same force", total: "About $1,000" },
     { phase: "5 · Second printer", items: "QIDI Plus5 Combo with filament dryer ($849), or a second Q3D", total: "About $1,000" },
     { phase: "6 · First 5 testers", items: "Spools and shipping for the first 5 testers", total: "About $1,000" },
-    { phase: "7 · Next 5 testers", items: "Spools and shipping for 5 more testers; Gate 3", total: "About $1,000" },
+    { phase: "7 · Next 5 testers", items: "Spools and shipping for 5 more testers, to check that the gain holds on other printers", total: "About $1,000" },
     { phase: "8 · Learning from prints, part 1", items: "Camera, accelerometer, filament and shipping for testers", total: "About $1,000" },
     { phase: "9 · Learning from prints, part 2", items: "Optional thermal camera, filament and shipping for testers", total: "About $1,000" },
-    { phase: "10 · Learning from prints, part 3", items: "Filament and shipping for testers; Gate 4", total: "About $1,000" },
+    { phase: "10 · Learning from prints, part 3", items: "Filament and shipping for testers, to check that predicted strength matches what is measured", total: "About $1,000" },
     { phase: "11 · New directions, part 1", items: "Hosting, filament and shipping for testers", total: "About $1,000" },
     { phase: "12 · New directions, part 2", items: "Hosting, filament and shipping for testers", total: "About $1,000" }
   ],
@@ -174,17 +174,17 @@ window.GENESIS = {
     {
       date: "2026-12-12",
       title: "Author and project lead named",
-      text: "Vasilije Mehandzic is the author and, for now, the project lead. The lead may change later; the role's budget stays at $5,000, paid per gate."
+      text: "Vasilije Mehandzic is the author and, for now, the project lead. The lead may change later; the role's budget stays at $5,000, paid per finished phase."
     },
     {
       date: "2026-12-12",
       title: "Budget and project lead defined",
-      text: "Costs estimated per phase. An expert lead from Serbia is budgeted at $5,000, paid $1,000 at each of Gates 0 to 4."
+      text: "Costs estimated per phase. An expert lead from Serbia is budgeted at $5,000, paid $1,000 after each of Phases 0 to 4."
     },
     {
       date: "2026-12-12",
       title: "Project plan written",
-      text: "One measurable goal, six phases, and a measurement gate before each next step."
+      text: "One measurable goal, six phases, and a measured check before each next step."
     }
   ]
 };
