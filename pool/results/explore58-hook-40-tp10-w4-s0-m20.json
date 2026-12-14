@@ -1,0 +1,39 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "explore58-hook-40-tp10-w4-s0-m20",
+    "batch": "explore58",
+    "part": "hook",
+    "infill_pct": 40,
+    "load_angle_deg": 10,
+    "walls": 4,
+    "grid_spacing_mm": 2.25,
+    "max_triangle_area_mm2": 0.2,
+    "engine": 2,
+    "shift": 0
+  },
+  "metrics": {
+    "elements": 7218,
+    "peak_stress_mpa": 13.2,
+    "grid_length_mm": 431.1,
+    "stress_length_mm": 424.5,
+    "length_diff_pct": -1.5,
+    "stress_line_spacing_mm": 2.0,
+    "grid_alignment_pct": 52.5,
+    "stress_alignment_pct": 72.7,
+    "gain_pts": 20.3
+  },
+  "contributor": "vasmehan",
+  "seconds": 6.6,
+  "code_version": "e4a586276",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-14T00:43:23Z",
+  "sha256": "c8f30a42d9d815890eb05a9e25bf67363710c17a0af2e058e7949fd561a175c2"
+}
