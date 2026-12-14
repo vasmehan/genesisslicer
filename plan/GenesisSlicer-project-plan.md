@@ -99,13 +99,10 @@ Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result
 
 ## Team
 
-- **Wes, founder (US):** owns the project and makes the decision at the end of each phase.
-- **Vasilije Mehandzic, project lead (CEO)\*:** runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. The role is unpaid for now.
+- **Wes, founder (US):** owns the project, runs the research (test rounds, the testing rig and, later, the community testers) and makes the decision at the end of each phase.
 - **AI agents:** write code and test variants in simulation, as described under Where AI agents work.
 
-\* The project lead may change.
-
-For now nobody is paid from the budget: the team writes the code, runs the research and builds the testing rig itself, so the money goes only to equipment, filament and shipping. If a paid lead joins later, for example an expert in mechanical engineering, that becomes a new line in the budget. A contract with someone in another country has tax and legal effects on both sides, so check them before signing. A lead in Serbia may also make it easier to use a testing rig at a local university.
+Nobody is paid from the budget: the founder and the AI agents do the work and build the testing rig, so the money goes only to equipment, filament and shipping.
 
 ## Financial plan
 
@@ -178,7 +175,7 @@ Once Phase 0 works, the whole project runs in public through the site, so anyone
 - **Every result public:** the code, every test print with its G-code hash, force-displacement curve and fracture photo go to the public results table on the site, failed results included.
 - **Every dollar public:** every expense is listed on the site with its date, what it bought and what it cost.
 - **What Claude runs:** AI agents write the code, run the simulations, update the site after every round, draft a report after each check, and keep the public log.
-- **What stays with people:** money, contracts, accounts, legal and patent decisions, and confirming physical test results stay with Wes and the project lead. Claude can't hold funds or sign anything.
+- **What stays with people:** money, contracts, accounts, legal and patent decisions, and confirming physical test results stay with Wes. Claude can't hold funds or sign anything.
 
 ### The first 30 days, in public
 
@@ -250,7 +247,6 @@ The biggest risk isn't technical but scope: a project chasing five directions at
 | Physical prints are slow | One round of tests takes days | Filtering in simulation, a second printer, an automated pipeline |
 | AI generates unsafe G-code | Collisions, overheating, printer damage | A deterministic validator and a simulation before every print |
 | AGPL license | Copied code forces its license on the whole project | A core without AGPL code; other slicers only for comparison |
-| A change of lead | A new lead may be hard to find, and a paid contract across countries has tax and legal effects | The role is unpaid for now; any pay becomes a new budget line, and the contract is checked before signing |
 | Existing patents | IBM's US 12623410 covers related stress-based infill changes | Patent attorney review before launch; no ML step that predicts where people hold a part |
 
 ## Sources

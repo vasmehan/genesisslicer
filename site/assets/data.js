@@ -63,7 +63,6 @@ window.GENESIS = {
   // People. Replace the [placeholders] with real names and details.
   team: [
     { role: "Author and founder", name: "Vasilije Mehandzic", text: "Wrote the plan and runs the project. [One or two sentences on your background.]" },
-    { role: "Project lead (CEO)", name: "Vasilije Mehandzic*", text: "Runs the day-to-day research: test rounds, the testing rig, contact with a university lab and, later, the community testers. The role is unpaid for now; the budget goes only to equipment, filament and shipping.", note: "* For now. The project lead may change, for example to an expert in mechanical engineering or 3D printing." },
     { role: "AI agents", name: "Research team in simulation", text: "Write the code and test infill variants in simulation. No agent may claim an improvement without a physical measurement." }
   ],
 
@@ -177,16 +176,6 @@ window.GENESIS = {
       date: "2026-12-12",
       title: "First simulation round published",
       text: "Five test parts, their stress fields, and stress-line infill compared with a normal grid at the same amount of plastic. In the model, about 21 points more of the infill runs along the load on average. Simulation only, nothing printed yet; see Results in the menu. The project now lives on GitHub, with code and every result in the open."
-    },
-    {
-      date: "2026-12-12",
-      title: "Author and project lead named",
-      text: "Vasilije Mehandzic is the author and, for now, the project lead. The lead may change later; the role's budget stays at $5,000, paid per finished phase."
-    },
-    {
-      date: "2026-12-12",
-      title: "Budget and project lead defined",
-      text: "Costs estimated per phase. An expert lead from Serbia is budgeted at $5,000, paid $1,000 after each of Phases 0 to 4."
     },
     {
       date: "2026-12-12",

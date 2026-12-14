@@ -81,4 +81,4 @@ It takes about a minute and rewrites `parts/` and `results/`.
 
 Not chosen yet. Until a license is added, the code and documents are published for reading and review.
 
-Project lead: Vasilije Mehandzic.
+Author and founder: Vasilije Mehandzic.
