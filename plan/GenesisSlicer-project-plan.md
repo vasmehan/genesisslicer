@@ -95,7 +95,7 @@ The project runs in six phases, and it moves to the next phase only when the pre
 
 &#91;embedded content: project phases · 6 phases, 5 measured checks\]
 
-Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result can be trusted. A rough estimate for one person with AI agents is about 6 to 9 months until Phase 2 passes its check, but it depends most on how fast physical tests go, so the estimate gets corrected after Phase 0. Our own printer, a QIDI Q3D Combo, arrives about mid-March 2027. Until then a print service in Fernley, Nevada prints the first test parts, and the full physical tests start once the Q3D is here.
+Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result can be trusted. A rough estimate for one person with AI agents is about 6 to 9 months until Phase 2 passes its check, but it depends most on how fast physical tests go, so the estimate gets corrected after Phase 0. Our first printer, a QIDI Q2, arrives December 23 to 28, 2026, so physical tests start in late December. The second printer, a QIDI Q3D Combo, is expected in May 2027.
 
 ## Team
 
@@ -109,57 +109,55 @@ For now nobody is paid from the budget: the team writes the code, runs the resea
 
 ## Financial plan
 
-The project is paid for in small funding phases. Each starts only once the one before it is done, and rounded to thousands most paid phases come to about $1,000; the whole plan comes to about $8,000 to $10,000. Funding phase 1, the simulations, costs nothing, because they run on our own Ryzen 9 computer. Until our own printer arrives, funding phase 2 pays a print service in Fernley, Nevada to print the first test parts. Funding phase 3, the printer, is already paid: we bought a QIDI Q3D Combo for $799 from our own funds on December 14, 2026, and it arrives about mid-March 2027. From then the work starts in earnest: funding phase 4 is the measuring tools and filament, funding phase 5 the testing rig, and the first real test of the idea comes after that, at about $2,000 to $3,000 in all. How the phases after the Q3D are paid for is still open. The table below keeps the detailed estimate.
+The project is paid for in small funding phases. Each starts only once the one before it is done, and rounded to thousands most paid phases come to about $1,000; the whole plan comes to about $8,000 to $9,000. Funding phase 1, the simulations, costs nothing, because they run on our own Ryzen 9 computer. Funding phases 2 and 3, the two printers, are already paid from our own funds: on December 14, 2026 we bought a QIDI Q2 for $486.08, which arrives December 23 to 28, 2026, and a QIDI Q3D Combo for $799, which is expected in May 2027. Printing starts on the Q2 in late December. Funding phase 4 is the measuring tools and filament, funding phase 5 the testing rig, and the first real test of the idea comes after that, at about $3,000 in all, of which $1,285 is already paid. How the phases after the two printers are paid for is still open. The table below keeps the detailed estimate.
 
-All figures are estimates in US dollars, at US prices in December 2026. Equipment, filament and printing include Nevada sales tax for Washoe County, 8.265%; shipping doesn't, and amounts are rounded to $10. The budget has no AI token or salary costs: the team does the work itself. The low end assumes a cheaper frame for the testing rig and no optional equipment.
+All figures are estimates in US dollars, at US prices in December 2026. Equipment and filament include Nevada sales tax for Washoe County, 8.265%; shipping doesn't, and amounts are rounded to $10. The budget has no AI token or salary costs: the team does the work itself. The low end assumes a cheaper frame for the testing rig and no optional equipment.
 
 **Assumptions:**
 
-- **Printing before the Q3D arrives:** Layers Layers 3D in Fernley lists PLA at $0.05 to $0.12 per gram, with a $10 minimum order and local pickup. We count 75 parts: the five benchmark parts, 5 copies each, sliced three ways (OrcaSlicer, PrusaSlicer and our first stress-line infill). At 10 to 25 g per part that is 0.75 to 1.9 kg, about $40 to $240 with tax. The service has to print from our files and settings for the comparison to be fair; that still has to be checked with them.
 - **Filament:** PLA Rapido costs $24.99 per kg, about $27 with tax, and we count the same price for PETG, which comes in from Phase 3. One benchmark part is 10 to 25 g, plus about 30% for calibration and failed prints; Phase 2 is about 640 parts. The 20 kg bought in funding phases 4 and 5 also cover research Phases 1 and 2.
 - **Testers, from Phase 3:** each round, a tester gets 2 spools (one for the tests, one as a thank-you), about $54 with tax, plus shipping of the spools and prepaid return shipping for the parts, about $20 to $30. That is about $75 to $85 per tester per round in the US; shipping to other countries costs more.
-- **Equipment:** the Q3D Combo at the price we paid, the second printer at its listed price and the testing rig from its parts list; the rest is approximate and should be checked before buying.
+- **Equipment:** the Q2 and the Q3D Combo at the prices we paid and the testing rig from its parts list; the rest is approximate and should be checked before buying.
 - **Server, optional:** if we need more computing than our own computer gives, a Hetzner AX102 server (16-core Ryzen 9 7950X3D, 128 GB RAM, 2 × 1.92 TB NVMe) can be rented for €259 a month plus €129 once, about $280 a month and $140 once at the ECB rate of December 11, 2026 (1 EUR = 1.0820 USD). It is rented month by month, only when needed, and is not in the totals.
 
-| Funding phase | What it pays for | Equipment | Filament and printing | Shipping | Total |
+| Funding phase | What it pays for | Equipment | Filament | Shipping | Total |
 | --- | --- | --- | --- | --- | --- |
-| 2 · Printing service | About 75 first test parts printed in Fernley until the Q3D arrives | 0 | 40–240 | 0 | 40–240 |
-| 3 · Our printer, paid | QIDI Q3D Combo, bought December 14, 2026 from our own funds; arrives about mid-March 2027 | 799 | 0 | 0 | 799 |
+| 2 · First printer, paid | QIDI Q2, bought December 14, 2026 from our own funds; arrives December 23 to 28, 2026 | 486 | 0 | 0 | 486 |
+| 3 · Second printer, paid | QIDI Q3D Combo, bought December 14, 2026 from our own funds; expected in May 2027; research Phase 3 | 799 | 0 | 0 | 799 |
 | 4 · Measuring tools and filament | Scale and measuring tools, 10 kg PLA | 70–130 | 270 | 0 | 340–400 |
 | 5 · Testing rig | Rig parts, 10 kg PLA; Phase 0 check | 780–890 | 270 | 0 | 1,050–1,160 |
-| 6 · Second printer | QIDI Plus5 Combo, or a second Q3D; research Phase 3 | 920 | 0 | 0 | 920 |
-| 7 · First 5 testers | Spools and shipping | 0 | 480 | 100–150 | 580–630 |
-| 8 · Next 5 testers | Spools and shipping; Phase 3 check | 0 | 480 | 100–150 | 580–630 |
-| 9 · Learning from prints, part 1 | Camera, accelerometer, filament; research Phase 4 | 50–140 | 500 | 130–200 | 680–840 |
-| 10 · Learning from prints, part 2 | Optional thermal camera, filament | 0–430 | 500 | 130–200 | 630–1,130 |
-| 11 · Learning from prints, part 3 | Filament and shipping; Phase 4 check | 0 | 500 | 130–200 | 630–700 |
-| 12 · New directions, part 1 | Hosting, filament; research Phase 5 | 0–50 | 680 | 200–300 | 880–1,030 |
-| 13 · New directions, part 2 | Hosting, filament | 0–50 | 680 | 200–300 | 880–1,030 |
-| **All paid phases** | | **2,620–3,410** | **4,400–4,600** | **990–1,500** | **8,010–9,510** |
+| 6 · First 5 testers | Spools and shipping | 0 | 480 | 100–150 | 580–630 |
+| 7 · Next 5 testers | Spools and shipping; Phase 3 check | 0 | 480 | 100–150 | 580–630 |
+| 8 · Learning from prints, part 1 | Camera, accelerometer, filament; research Phase 4 | 50–140 | 500 | 130–200 | 680–840 |
+| 9 · Learning from prints, part 2 | Optional thermal camera, filament | 0–430 | 500 | 130–200 | 630–1,130 |
+| 10 · Learning from prints, part 3 | Filament and shipping; Phase 4 check | 0 | 500 | 130–200 | 630–700 |
+| 11 · New directions, part 1 | Hosting, filament; research Phase 5 | 0–50 | 680 | 200–300 | 880–1,030 |
+| 12 · New directions, part 2 | Hosting, filament | 0–50 | 680 | 200–300 | 880–1,030 |
+| **All paid phases** | | **2,190–2,980** | **4,360** | **990–1,500** | **7,540–8,840** |
 
-The research phases (0 to 5, under Project phases) run alongside the funding phases. Besides funding phase 1, two research steps need no money and so have no funding phase of their own: the slicer core (Phase 1), whose code is written while we wait for the Q3D, and load-aware infill with about 640 test parts (Phase 2), tested on the Q3D after funding phase 5 and printed from the 20 kg already bought.
+The research phases (0 to 5, under Project phases) run alongside the funding phases. Besides funding phase 1, two research steps need no money and so have no funding phase of their own: the slicer core (Phase 1), whose code is written alongside the first prints, and load-aware infill with about 640 test parts (Phase 2), tested on the Q2 after funding phase 5 and printed from the 20 kg already bought.
 
 Equipment by funding phase:
 
-- **Funding phase 3:** the QIDI Q3D Combo, 799, paid December 14, 2026 from our own funds, arriving about mid-March 2027. It is a CoreXY printer with a 260 × 260 × 260 mm build volume, a 0.4 mm nozzle and a heated chamber up to 70 °C, and its QIDI Box dries filament, so no separate dryer is needed.
+- **Funding phase 2:** the QIDI Q2, 486.08, paid December 14, 2026 from our own funds, arriving December 23 to 28, 2026. It has a 270 × 270 × 256 mm build volume, a heated chamber up to 65 °C and a nozzle up to 370 °C, runs Klipper-based firmware and works with OrcaSlicer and PrusaSlicer. It has no filament dryer, so until the Q3D Combo arrives, spools are kept sealed with desiccant.
+- **Funding phase 3:** the QIDI Q3D Combo, 799, paid December 14, 2026 from our own funds, expected in May 2027, as the second printer. It is a CoreXY printer with a 260 × 260 × 260 mm build volume, a 0.4 mm nozzle and a heated chamber up to 70 °C, and its QIDI Box dries filament, so no separate dryer is needed.
 - **Funding phase 4:** a scale (0.01 g), micrometer, calipers and humidity meter, 60–120; 70–130 with tax.
 - **Funding phase 5:** a testing rig built from parts, modeled on the open MT-02 rig from TU Wien (up to 3.5 kN), 724–822 depending on the frame; 780–890 with tax.
-- **Funding phase 6:** the QIDI Plus5 Combo as the second printer, 849; 920 with tax. A second Q3D can take its place.
-- **Funding phase 9:** a camera, 30–100, and an accelerometer, 10–30; about 50–140 with tax.
-- **Funding phase 10:** a thermal camera, 0–400 (optional); 0–430 with tax.
-- **Funding phases 12 and 13:** hosting for the site and results, 0–50 each.
+- **Funding phase 8:** a camera, 30–100, and an accelerometer, 10–30; about 50–140 with tax.
+- **Funding phase 9:** a thermal camera, 0–400 (optional); 0–430 with tax.
+- **Funding phases 11 and 12:** hosting for the site and results, 0–50 each.
 
 ### How to start slowly
 
 Money is spent only once the previous step works:
 
-1. **Funding phase 1, now until the Q3D arrives, $0:** simulations run on our own Ryzen 9 computer, and we set up the repository, automatic slicing with OrcaSlicer and PrusaSlicer, and the results database.
-2. **Funding phase 2, until the Q3D arrives, about $40 to $240:** a print service in Fernley prints the first benchmark parts from our files, so print settings and part masses can be compared before our own printer arrives.
-3. **Funding phase 3, $799, paid:** the QIDI Q3D Combo, ordered December 14, 2026 and arriving about mid-March 2027; from then the benchmark parts are printed on it, and print time is compared.
+1. **Funding phase 1, from now on, $0:** simulations run on our own Ryzen 9 computer, and we set up the repository, automatic slicing with OrcaSlicer and PrusaSlicer, and the results database.
+2. **Funding phase 2, $486.08, paid:** the QIDI Q2, ordered December 14, 2026 and arriving December 23 to 28, 2026; from then the benchmark parts are printed on it, weighed and timed.
+3. **Funding phase 3, $799, paid:** the QIDI Q3D Combo, ordered December 14, 2026 and expected in May 2027, as the second printer.
 4. **Funding phase 4, under $1,000:** a scale and the other measuring tools, and 10 kg of PLA.
 5. **Funding phase 5, about $1,000:** the parts for the self-built rig and 10 kg of PLA; then breaking force is measured and the Phase 0 check is done.
 
-After that the slicer core is finished at no cost, and the Phase 2 check is done on the Q3D with filament already bought. The second printer comes in funding phase 6, for research Phase 3, and testers from funding phase 7, when there is a result worth checking on other printers, so the call for testers can start once Phase 2 passes. How the phases after the Q3D are paid for is still open; we'll decide as we go.
+After that the slicer core is finished at no cost, and the Phase 2 check is done on the Q2 with filament already bought. The Q3D Combo, as the second printer, serves research Phase 3, and testers come from funding phase 6, when there is a result worth checking on other printers, so the call for testers can start once Phase 2 passes. How the phases after the two printers are paid for is still open; we'll decide as we go.
 
 ## Protecting the idea
 
@@ -188,8 +186,8 @@ These are the targets for the first month:
 
 1. **Day 1:** the public repository goes live with this plan as its first dated commit, and the site gets a progress page.
 2. **Week 1:** the five benchmark parts are sliced in OrcaSlicer and PrusaSlicer, and the predicted mass and print time are posted.
-3. **Week 2:** the first parts, printed at a print service in Fernley until our own printer arrives, weighed and photographed as the first rows of the public results table.
-4. **From mid-March 2027:** the QIDI Q3D Combo arrives, a testing rig is built or a university lab arranged, and the first breaking-force numbers are posted.
+3. **Late December 2026:** the QIDI Q2 arrives, and the first parts are printed on it, weighed and photographed as the first rows of the public results table.
+4. **After that:** a testing rig is built or a university lab arranged, and the first breaking-force numbers are posted. The QIDI Q3D Combo follows in May 2027 as the second printer.
 
 ## Tech stack
 
@@ -213,11 +211,11 @@ For the first goal, one open printer and a testing rig are enough; the camera an
 
 | Equipment | Purpose | From phase |
 | --- | --- | --- |
-| 3-axis printer with Klipper firmware, 0.4 mm nozzle | All test prints; open firmware gives access to data | 1 |
-| A second printer (a Plus5 Combo or a second Q3D) | Checks that the result isn't tied to one machine, and doubles print capacity | 3 |
+| 3-axis printer with Klipper firmware, 0.4 mm nozzle (the QIDI Q2) | All test prints; open firmware gives access to data | 1 |
+| A second printer (the QIDI Q3D Combo, paid, expected in May 2027) | Checks that the result isn't tied to one machine, and doubles print capacity | 3 |
 | Testing rig with a load cell up to about 5 kN and displacement measurement | Breaking force and stiffness; can be built, or a university lab can be used | 1 |
 | Scale (0.01 g), micrometer, digital calipers | Mass and dimensions | 1 |
-| Filament drying (the QIDI Box in the Q3D Combo) and a humidity meter | The same conditions for all prints | 1 |
+| Filament drying (the QIDI Box in the Q3D Combo from May 2027; sealed spools with desiccant until then) and a humidity meter | The same conditions for all prints | 1 |
 | Camera above the bed | A shot of every layer for learning print quality | 4 |
 | Accelerometer on the toolhead | Vibration; Klipper already supports it for tuning | 4 |
 | Thermal camera | Cooling and layer temperature, for the physical model | 4, optional |
