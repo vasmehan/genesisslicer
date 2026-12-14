@@ -82,6 +82,42 @@
       </div>
     </section>
 
+    <!-- ============ 8% RERUN ============ -->
+    <section class="section section--alt" id="redo8" aria-labelledby="redo8-title">
+      <div class="wrap">
+        <p class="eyebrow">A fix, and a rerun</p>
+        <h2 id="redo8-title" class="section__title">Why the 8% results are being computed again</h2>
+        <p class="section__lede">
+          At the lowest density the two infills often did not get the same amount of plastic, so many 8% results could not be compared fairly.
+          We fixed how the plastic is matched, and every 8% run goes into the queue again.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>What 8% means</h3>
+            <p>Infill density is how much of the inside of a part is plastic. At 8%, only 8% is; the rest is air. The lines are sparse, about 11 mm apart, so a part holds only a handful of them.</p>
+          </div>
+          <div class="card">
+            <h3>Why both infills need the same plastic</h3>
+            <p>The question is whether lines along the stress beat a grid. If the stress lines used more plastic, they could win just by being more. So every run gives both infills the same total line length, which is the same plastic, and only runs within 2.5% count toward the averages.</p>
+          </div>
+          <div class="card">
+            <h3>Why it failed at 8%</h3>
+            <p>The program matched the plastic by changing the spacing between the stress lines. At 8% the lines are so far apart that one line more or less changes the total by more than 2%, so often no spacing fits. For the hook only 672 of 1,397 runs matched. The rest were left out of the averages, and running the same code again would only give the same numbers.</p>
+          </div>
+          <div class="card">
+            <h3>What changed</h3>
+            <p>A new version of the calculation (engine 3) searches the spacing the same way. When no spacing comes close, it takes the one with a little more line than the grid and cuts the extra off the lines laid last, which fill the least loaded spots. Now both infills use the same plastic every time, and each result says how much was cut.</p>
+            <p style="margin-top:10px">Results at every other density stay exactly as they were: the old calculation is unchanged, and 60 of them picked at random and run again came out identical.</p>
+          </div>
+        </div>
+        <p class="footnote" style="margin-top:16px">
+          <strong>What happens now:</strong> all 8,640 runs at 8% are queued again with engine 3. They start only after every other job of the plan is done,
+          and GitHub runs each one a second time before it counts, as with every result. Each new result replaces the old 8% result it names:
+          the old one stays in the gallery and in the files, but no longer counts in the averages. The progress ring above includes these runs.
+        </p>
+      </div>
+    </section>
+
     <!-- ============ THE IDEA ============ -->
     <section class="section" id="idea" aria-labelledby="idea-title">
       <div class="wrap hero__grid">

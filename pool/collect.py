@@ -5,7 +5,7 @@ pull request whose automatic check (pool/validate.py) passed.
 """
 import json, sys, pathlib, datetime
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from plan import phase_total, PHASE, plan_size, in_plan
+from plan import phase_total, PHASE, plan_size, in_plan, replaced_ids
 from pooljob import POOL, ROOT, load_jobs, all_batches, all_jobs, queue, heavy_batches, needs_second_computer
 
 MASS_TOL = 2.5   # percent difference in total line length that still counts as "same plastic"
@@ -34,6 +34,11 @@ def main():
 
     # A result too big for GitHub's check computers counts only once someone else's check matches it.
     jobs_by_id = all_jobs()
+    # An 8% result made with engine 2 is replaced once its redo8 result (engine 3) is in:
+    # it stays in the files and the gallery, but no longer counts in averages and statistics.
+    for old, new in replaced_ids(jobs_by_id).items():
+        if old in done and new in done:
+            done[old]["superseded_by"] = new
     for jid, d in done.items():
         if needs_second_computer(jobs_by_id.get(jid, {})):
             d["confirmed"] = any(c["matches"] for c in d.get("checked_by", []))
@@ -85,11 +90,13 @@ def main():
            # the whole simulation phase: fixed batches plus every explore batch still to come
            "plan_total": plan_size(),
            "plan_done": sum(1 for jid in done if in_plan(jid)),
+           # 8% results made with engine 2 that a redo8 result (engine 3) has replaced
+           "superseded": sum(1 for d in done.values() if d.get("superseded_by")),
            "last_result_utc": max((d.get("finished_utc") or "" for d in done.values()), default=""),
            "updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "recent_hours": recent_hours(done),
            # averages count only results where both infills use the same plastic (as on the stats section)
-           "avg_gain_same_plastic": round(sum(sp) / len(sp), 2) if (sp := [d["gain_pts"] for d in done.values() if d.get("mass_matched") and d.get("gain_pts") is not None]) else None,
+           "avg_gain_same_plastic": round(sum(sp) / len(sp), 2) if (sp := [d["gain_pts"] for d in done.values() if d.get("mass_matched") and d.get("gain_pts") is not None and not d.get("superseded_by")]) else None,
            "best_gain_same_plastic": max(sp) if sp else None,
            "phase_total": phase_total(),
            "phase_done": sum(1 for jid in done if jid.split("-")[0] in PHASE),
@@ -124,7 +131,7 @@ def write_stats(done, jobs_by_id):
     import statistics
     rows = []
     for jid, d in done.items():
-        if not in_plan(jid) or d.get("gain_pts") is None:
+        if not in_plan(jid) or d.get("gain_pts") is None or d.get("superseded_by"):
             continue
         j = jobs_by_id.get(jid, {})
         rows.append({"part": j.get("part", jid.split("-")[1]), "pct": j.get("infill_pct"),

@@ -142,6 +142,8 @@ def run_job(job):
         "stress_alignment_pct": round(a["stress_alignment"] * 100, 1),
         "gain_pts": round((a["stress_alignment"] - a["grid_alignment"]) * 100, 1),
     }
+    if a.get("trimmed") is not None:      # engine 3: stress line length taken off to match the grid
+        metrics["trimmed_mm"] = a["trimmed"]
     return metrics, round(time.time() - t0, 1)
 
 
@@ -177,6 +179,8 @@ def announce(kind, text, job_id=""):
 def compare(a, b):
     """Return a list of metrics that differ more than the tolerance."""
     bad = []
+    if ("trimmed_mm" in a) != ("trimmed_mm" in b):    # engine 3 results carry it; older code does not
+        bad.append(f"trimmed_mm: {a.get('trimmed_mm')} vs {b.get('trimmed_mm')} (made with older code?)")
     for k, tol in TOLERANCE.items():
         x, y = a.get(k), b.get(k)
         if x is None or y is None or abs(x - y) > tol:

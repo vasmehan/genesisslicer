@@ -32,7 +32,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function what(id) {
     var p = id.split("-"), out = [(NAMES[p[1]] || p[1]) + ", " + p[2] + "% infill"],
-        ex = /^explore/.test(p[0]);   // explore ids give the layout in thousandths (s250) and the mesh in hundredths (m30)
+        ex = /^(explore|redo)/.test(p[0]);   // explore ids give the layout in thousandths (s250) and the mesh in hundredths (m30)
     p.slice(3).forEach(function (t) {
       var m;
       if ((m = /^t(p|m)(\d+)$/.exec(t))) out.push("load " + (m[1] === "p" ? "+" : "−") + m[2] + "°");

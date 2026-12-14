@@ -18,7 +18,7 @@ from genesis.parts import all_parts
 from genesis.mesh import triangulate, extrude_stl
 from genesis.fea import simulate, PLA
 from genesis.infill import (StressField, infill_region, grid_infill, matched_stress_lines,
-                            total_length, load_alignment)
+                            matched_stress_lines_exact, total_length, load_alignment)
 
 GRID_SPACING = 3.0     # mm between lines of one family, about 25-30% infill with a 0.45 mm line
 LINE_W = 0.45
@@ -140,6 +140,7 @@ def analyze(part, max_area=0.8, spacing=GRID_SPACING, load_angle=0, walls=2, ref
     """Stress field, both infills and the comparison numbers for one part.
 
     engine 2 rounds the stress field so every computer gets the same stress lines (see StressField);
+    engine 3 also trims the stress lines to exactly the grid's length (see matched_stress_lines_exact);
     shift moves the first stress line sideways by that part of the spacing, for another valid layout."""
     part = tilt_load(part, load_angle)
     v, tri = triangulate(part.profile, max_area, key=part.key)
@@ -149,8 +150,13 @@ def analyze(part, max_area=0.8, spacing=GRID_SPACING, load_angle=0, walls=2, ref
     reg = infill_region(part.profile, walls, LINE_W)
     grid = grid_infill(reg, spacing)
     Lg = total_length(grid)
-    d, lines, Ls = matched_stress_lines(field, reg, Lg, spacing, shift=shift)
+    trimmed = None
+    if engine >= 3:
+        d, lines, Ls, trimmed = matched_stress_lines_exact(field, reg, Lg, spacing, shift=shift)
+    else:
+        d, lines, Ls = matched_stress_lines(field, reg, Lg, spacing, shift=shift)
     return {
+        "trimmed": trimmed,
         "sim": sim, "field": field, "grid": grid, "lines": lines, "d": d, "Lg": Lg, "Ls": Ls,
         "elements": len(tri),
         "grid_alignment": load_alignment(field, grid),

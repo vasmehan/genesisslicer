@@ -156,8 +156,9 @@ def _trace(field, region_prep_xy, seed, family, d_test, h, hashes, line_id, max_
     return np.array(line)
 
 
-def stress_line_infill(field, region, d_sep, families=(1, 2), h=0.3, min_len=3.0, shift=0.0):
-    """shift (0 to 1): move the first line sideways by that part of the spacing, for another, equally valid layout."""
+def stress_line_infill(field, region, d_sep, families=(1, 2), h=0.3, min_len=3.0, shift=0.0, by_family=False):
+    """shift (0 to 1): move the first line sideways by that part of the spacing, for another, equally valid layout.
+    by_family=True returns one list per family, each in the order the lines were laid."""
     prep_xy = lambda x, y: bool(shapely.contains_xy(region, x, y))
     lines = []
     for fam in families:
@@ -196,8 +197,8 @@ def stress_line_infill(field, region, d_sep, families=(1, 2), h=0.3, min_len=3.0
                 nrm = np.array([-d[1], d[0]])
                 queue.append(ln[i] + nrm * d_sep)
                 queue.append(ln[i] - nrm * d_sep)
-        lines += [LineString(l) for l in fam_lines]
-    return lines
+        lines.append([LineString(l) for l in fam_lines])
+    return lines if by_family else [l for fam in lines for l in fam]
 
 
 def _sample_region(region, step):
@@ -282,3 +283,106 @@ def matched_stress_lines(field, region, target_length, d0, tol=0.02, iters=8, sh
                 return r
         best = min(tried.values(), key=err)
     return best
+
+
+# ---------------------------------------------------------------------------------------------
+# Engine 3: exact same plastic.
+#
+# Engine 2 (matched_stress_lines above) only changes the spacing between the stress lines. At low
+# densities the lines are so far apart (about 11 mm at 8%) that one line more or less changes the
+# total length by more than the 2% allowed, so often no spacing matches. Engine 3 takes the
+# closest spacing that gives at least as much line as the grid, then takes the extra length off
+# the lines that were laid last (they fill the least loaded spots), so both infills use the same
+# plastic. Engine 2 is left exactly as it was, so every engine 2 result stays valid.
+
+def _cut(line, keep, stable):
+    """The first `keep` mm of a line."""
+    from shapely.ops import substring
+    part = substring(line, 0.0, keep)
+    if stable:
+        part = LineString(np.round(np.asarray(part.coords), 6))
+    return part
+
+
+def trim_to_length(families, target_length, stable=False, min_piece=0.5):
+    """Take the extra length off the last laid lines of each family, in proportion to each family's
+    length, so the total comes to target_length. Returns (lines, trimmed_mm)."""
+    lens = [sum(l.length for l in fam) for fam in families]
+    total = sum(lens)
+    extra = total - target_length
+    if extra <= 0 or total <= 0:
+        return [l for fam in families for l in fam], 0.0
+    out = []
+    for fam, flen in zip(families, lens):
+        left = extra * flen / total
+        keep = list(fam)
+        while keep and left > 0:
+            last = keep[-1]
+            if last.length <= left + min_piece:
+                left -= last.length
+                keep.pop()
+            else:
+                keep[-1] = _cut(last, last.length - left, stable)
+                left = 0.0
+        out += keep
+    return out, round(total - total_length(out), 1)
+
+
+def matched_stress_lines_exact(field, region, target_length, d0, shift=0.0, tol=0.02, iters=8, scan=24, fine=8):
+    """Engine 3: the same plastic as the grid, every time.
+
+    The spacing search is the same as engine 2's. If a spacing comes within tol of the grid's
+    length, the closest one is used; if it is a little longer than the grid, the extra is trimmed.
+    If none comes within tol, the spacing with the least extra length (above the grid's) is used
+    and the extra is trimmed off the lines laid last.
+    Returns (spacing, lines, length, trimmed_mm)."""
+    tried = {}
+
+    def run(d):
+        d = round(float(d), 3)
+        if d not in tried:
+            fams = stress_line_infill(field, region, d, min_len=max(3.0, 2.0 * d), shift=shift, by_family=True)
+            tried[d] = (d, fams, sum(l.length for fam in fams for l in fam))
+        return tried[d]
+
+    def err(r):
+        return abs(r[2] - target_length) / target_length
+
+    def done(r):
+        lines, trimmed = trim_to_length(r[1], target_length, stable=field.stable)
+        return r[0], lines, total_length(lines), trimmed
+
+    def closest():
+        return min(tried.values(), key=lambda r: (err(r), -r[0]))
+
+    d = d0
+    for _ in range(iters):                # the same steps as engine 2
+        r = run(d)
+        if err(r) <= tol:
+            break
+        ratio = r[2] / target_length if r[2] > 0 else 0.5
+        d = min(max(d * ratio ** 0.8, d0 * 0.4), d0 * 2.5)
+        if round(d, 3) in tried:
+            break
+    if err(closest()) > tol:              # no spacing close enough: look for the least extra length
+        over = [r for r in tried.values() if r[2] >= target_length]
+        if not over:                      # nothing long enough yet: make the lines denser step by step
+            d = min(tried)
+            for _ in range(scan):
+                d = round(d * 0.95, 3)
+                if d < d0 * 0.2:
+                    break
+                if run(d)[2] >= target_length:
+                    break
+            over = [r for r in tried.values() if r[2] >= target_length]
+        if not over:                      # cannot reach the grid's length at all; report the longest
+            best = max(tried.values(), key=lambda r: r[2])
+            return best[0], [l for fam in best[1] for l in fam], best[2], 0.0
+        lo = min(over, key=lambda r: (r[2], -r[0]))[0]
+        under = [r[0] for r in tried.values() if r[2] < target_length and r[0] > lo]
+        hi = min(under) if under else lo * 1.15
+        for k in range(1, fine + 1):      # between the nearest spacings, for a closer or shorter one
+            run(lo + (hi - lo) * k / (fine + 1))
+        if err(closest()) > tol:
+            return done(min((r for r in tried.values() if r[2] >= target_length), key=lambda r: (r[2], -r[0])))
+    return done(closest())

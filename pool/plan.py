@@ -252,6 +252,45 @@ def _next_explore(d, fixed):
     return None
 
 
+# ---------------------------------------------------------------------------------------------
+# After the whole plan: the 8% cases again, with engine 3.
+#
+# At 8% infill the stress lines are about 11 mm apart, so one line more or less changes their
+# total length by more than the 2% allowed, and engine 2 often could not give the stress lines
+# the same plastic as the grid (the hook matched in only about half the cases). Engine 3 takes
+# the extra length off the lines laid last, so both infills use the same plastic (see
+# genesis/infill.py, matched_stress_lines_exact). Every 8% job of the coarse grid runs again as a
+# redo8 job, which names the result it replaces; the old result then no longer counts in the
+# statistics. The batch opens only when every other job of the plan is done, so it runs last.
+
+REDO_PCT = 8
+
+
+def redo_size():
+    """How many redo8 jobs there will be: every point of the coarse grid at 8%."""
+    return sum(1 for p in range(_level_size(0)) if _point(0, p)["pct"] == REDO_PCT)
+
+
+def redo8(full):
+    """The redo8 batch, from the explore batches as everyone works them out (full = expand(jobs.json))."""
+    jobs = []
+    for b in full["batches"]:
+        if not b["batch"].startswith("explore"):
+            continue
+        for j in b["jobs"]:
+            if j["infill_pct"] == REDO_PCT:
+                jobs.append({**j, "id": "redo8-" + j["id"].split("-", 1)[1], "batch": "redo8", "engine": 3, "replaces": j["id"]})
+    return {"batch": "redo8", "engine": 3,
+            "title": "8% again: the same plastic in both infills, every time",
+            "notes": "Every 8% job of the coarse grid again with engine 3, which trims the stress lines to exactly the grid's length. Each result replaces the earlier 8% result it names. Simulation only.",
+            "jobs": jobs}
+
+
+def replaced_ids(jobs_by_id):
+    """{old job id: redo job id} for every redo job."""
+    return {j["replaces"]: jid for jid, j in jobs_by_id.items() if j.get("replaces")}
+
+
 # Batches already in pool/jobs.json come first; these are opened one by one after them.
 PLAN = [sweep6, sweep7, sweep8, sweep9, sweep10, sweep11]
 PHASE = ["sweep2", "sweep3", "sweep4", "sweep5", "heavy1", "sweep6", "sweep7", "sweep8", "sweep9", "sweep10", "sweep11"]   # engine 2 batches of this phase
@@ -270,13 +309,13 @@ def plan_size(d=None):
     fixed = fixed_keys(d)
     explore = sum(sum(1 for p in range(_level_size(lv)) if not _skip(lv, _point(lv, p), fixed))
                   for lv in range(EXPLORE_LEVELS))
-    return phase_total(d) + explore
+    return phase_total(d) + explore + redo_size()
 
 
 def in_plan(job_id):
-    """True if a job id belongs to the simulation phase plan (fixed batches or explore batches)."""
+    """True if a job id belongs to the simulation phase plan (fixed batches, explore batches, the 8% redo)."""
     b = job_id.split("-")[0]
-    return b in PHASE or b.startswith("explore")
+    return b in PHASE or b.startswith("explore") or b == "redo8"
 
 
 def extend(path=POOL / "jobs.json", most=5):
@@ -304,6 +343,14 @@ def extend(path=POOL / "jobs.json", most=5):
         else:
             e = _next_explore(d, fixed_keys(d))
             if e is None:
+                # the whole plan is open; the 8% redo opens once every job of it is done
+                if "redo8" in have or open_n:
+                    break
+                b = redo8(full)
+                d["batches"].append(b)
+                d["queue"].append(b["batch"])
+                opened.append(f"{b['batch']} with {len(b['jobs'])} jobs")
+                path.write_text(json.dumps(d, indent=2))
                 break
             d.setdefault("explore", []).append(e)
             opened.append(f"{e['batch']} with {len(explore_jobs(e, fixed_keys(d)))} jobs")
@@ -324,6 +371,7 @@ def main():
         ex = d.get("explore") or []
         print(f"After that, the endless plan: {len(ex)} explore batch(es) opened"
               + (f", the last one {ex[-1]['batch']} (level {ex[-1]['level']}, up to {ex[-1]['end']} of {_level_size(ex[-1]['level'])})." if ex else "."))
+        print(f"Last, the 8% redo with engine 3: {redo_size()} jobs, {'open' if 'redo8' in have else 'waiting for the rest of the plan'}.")
         return
     opened = extend()
     print("Opened " + "; ".join(opened) + "." if opened else "No new batch needed right now.")

@@ -38,6 +38,10 @@ When every open job is taken, the runner switches by itself to **checks**: it ru
 
 On 12 December 2026 we found that about 1 in 5 results came out more than 0.5 points different on another computer, by up to 25 points. The stress lines are traced step by step and react to tiny rounding differences between computers (Windows and Linux, different maths libraries), so two computers could draw different, equally valid lines. Engine 2 rounds the stress field and the line points to fixed steps far below anything that matters physically, so every computer draws the same lines. The 855 results made before that are kept in [pool/unverified/](unverified/) and don't count; their jobs were opened again with engine 2. Batches sweep5, sweep6 and sweep7 also move the first stress line sideways, to measure how much the result depends on the layout.
 
+## Engine 3: the same plastic at 8%
+
+On 14 December 2026 we found that at 8% infill the stress lines often did not get the same plastic as the grid (within 2%): the lines are about 11 mm apart, so one line more or less changes their total length by more than that, and no spacing fits (the hook matched in 672 of 1,397 runs). Engine 3 ([genesis/infill.py](../genesis/infill.py), `matched_stress_lines_exact`) searches the spacing as before; when nothing comes within 2%, it takes the spacing with the least extra line and cuts the extra off the lines laid last, and it records the cut length as `trimmed_mm`. Engine 2 is unchanged, so every engine 2 result stays valid. When every other job of the plan is done, plan.py opens the batch redo8: all 8,640 jobs of the coarse grid at 8% again, with engine 3. Each names the explore result it `replaces`; once the new result is in, the old one stays in the files but no longer counts in the averages and statistics.
+
 ## If something goes wrong
 
 - **"Could not find a version that satisfies the requirement triangle"**: the main `requirements.txt` was used with an older copy of the code. Use `pool/requirements.txt`. The pool doesn't need `triangle`: the meshes of the test parts come ready-made in `genesis/meshes/`, so every computer uses exactly the same mesh.
