@@ -58,7 +58,7 @@
         (lowN ? "<li>At 8% infill the two infills often cannot be matched to the same plastic: " + fmt(lowS) + " of " + fmt(lowN) +
           " runs could be" + (worst ? ", and for the " + esc((NAMES[worst.part] || worst.part).toLowerCase()) + " only " + fmt(worst.same) + " of " + fmt(worst.n) : "") +
           ". The others are left out of the averages, so the high gains at the lowest densities rest on fewer results. " +
-          '<a href="#redo8">These runs are being computed again with a fix ↓</a></li>' : "") +
+          '<a href="#redo8">These runs, and those at 10% and 12%, are being computed again with a fix ↓</a></li>' : "") +
         "<li>The number is a geometric sign from a 2D model: how much of each infill runs along the load. It is not breaking strength. Nothing has been printed or broken yet.</li>" +
         "<li>The right-hand number on each row is how many results count toward that average (and how many ran in all, where some could not be matched).</li>" +
       "</ul></div>";

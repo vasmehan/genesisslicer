@@ -264,11 +264,27 @@ def _next_explore(d, fixed):
 # statistics. The batch opens only when every other job of the plan is done, so it runs last.
 
 REDO_PCT = 8
+# Later the same for 10% and 12%, where fewer runs missed (about 1 in 10 and 1 in 20). Those two also
+# take the runs of the fixed batches at that density; each combination runs once and replaces every
+# earlier result with the same settings. They open in this order, each after everything before is done.
+REDO_MORE = [10, 12]
 
 
-def redo_size():
-    """How many redo8 jobs there will be: every point of the coarse grid at 8%."""
-    return sum(1 for p in range(_level_size(0)) if _point(0, p)["pct"] == REDO_PCT)
+def _redo_keys(d, pct):
+    """The combinations a redo batch at pct covers: the fixed batches at pct, then the coarse grid at pct."""
+    keys = sorted(k for k in fixed_keys(d) if k[1] == pct) if pct != REDO_PCT else []
+    fixed = fixed_keys(d)
+    grid = [_key(*(q[a] for a in _AXES)) for q in (_point(0, p) for p in range(_level_size(0)))
+            if q["pct"] == pct and not _skip(0, q, fixed)]
+    return keys + grid
+
+
+def redo_size(d=None):
+    """How many redo jobs there will be: every point of the coarse grid at 8%, and at 10% and 12%
+    also the combinations the fixed batches ran."""
+    d = d or json.loads((POOL / "jobs.json").read_text())
+    n8 = sum(1 for p in range(_level_size(0)) if _point(0, p)["pct"] == REDO_PCT)
+    return n8 + sum(len(_redo_keys(d, pct)) for pct in REDO_MORE)
 
 
 def redo8(full):
@@ -286,9 +302,46 @@ def redo8(full):
             "jobs": jobs}
 
 
+def redo_more(full, pct):
+    """redo10 or redo12: every engine 2 combination at pct (fixed and explore batches) once more with engine 3."""
+    name = f"redo{pct}"
+    olds = {}
+    for b in full["batches"]:
+        if b["batch"] in PHASE or b["batch"].startswith("explore"):
+            for j in b["jobs"]:
+                if j["infill_pct"] == pct and j.get("engine") == 2 and not j.get("refine"):
+                    k = _key(j["part"], j["infill_pct"], j.get("load_angle_deg", 0), j.get("walls", 2),
+                             j.get("shift", 0.0), j["max_triangle_area_mm2"])
+                    olds.setdefault(k, []).append(j["id"])
+    jobs = []
+    for k in sorted(olds):
+        q = dict(zip(_AXES, (k[0], pct, int(k[2]), k[3], k[4], k[5])))
+        jobs.append({**_job(name, q), "engine": 3, "replaces": sorted(olds[k])})
+    return {"batch": name, "engine": 3,
+            "title": f"{pct}% again: the same plastic in both infills, every time",
+            "notes": f"Every {pct}% combination of the plan again with engine 3, which trims the stress lines to exactly the grid's length. Each result replaces the earlier {pct}% results with the same settings. Simulation only.",
+            "jobs": jobs}
+
+
+REDO_ORDER = ["redo8"] + [f"redo{p}" for p in REDO_MORE]
+
+
+def next_redo(full, have):
+    """The next redo batch that is not open yet, or None."""
+    for name in REDO_ORDER:
+        if name not in have:
+            return redo8(full) if name == "redo8" else redo_more(full, int(name[4:]))
+    return None
+
+
 def replaced_ids(jobs_by_id):
     """{old job id: redo job id} for every redo job."""
-    return {j["replaces"]: jid for jid, j in jobs_by_id.items() if j.get("replaces")}
+    out = {}
+    for jid, j in jobs_by_id.items():
+        r = j.get("replaces")
+        for old in ([r] if isinstance(r, str) else r or []):
+            out[old] = jid
+    return out
 
 
 # Batches already in pool/jobs.json come first; these are opened one by one after them.
@@ -309,13 +362,13 @@ def plan_size(d=None):
     fixed = fixed_keys(d)
     explore = sum(sum(1 for p in range(_level_size(lv)) if not _skip(lv, _point(lv, p), fixed))
                   for lv in range(EXPLORE_LEVELS))
-    return phase_total(d) + explore + redo_size()
+    return phase_total(d) + explore + redo_size(d)
 
 
 def in_plan(job_id):
-    """True if a job id belongs to the simulation phase plan (fixed batches, explore batches, the 8% redo)."""
+    """True if a job id belongs to the simulation phase plan (fixed batches, explore batches, the redo batches)."""
     b = job_id.split("-")[0]
-    return b in PHASE or b.startswith("explore") or b == "redo8"
+    return b in PHASE or b.startswith("explore") or b in REDO_ORDER
 
 
 def extend(path=POOL / "jobs.json", most=5):
@@ -343,10 +396,10 @@ def extend(path=POOL / "jobs.json", most=5):
         else:
             e = _next_explore(d, fixed_keys(d))
             if e is None:
-                # the whole plan is open; the 8% redo opens once every job of it is done
-                if "redo8" in have or open_n:
+                # the whole plan is open; the redo batches open one by one, each once every job before it is done
+                b = None if open_n else next_redo(full, have)
+                if b is None:
                     break
-                b = redo8(full)
                 d["batches"].append(b)
                 d["queue"].append(b["batch"])
                 opened.append(f"{b['batch']} with {len(b['jobs'])} jobs")
@@ -371,7 +424,7 @@ def main():
         ex = d.get("explore") or []
         print(f"After that, the endless plan: {len(ex)} explore batch(es) opened"
               + (f", the last one {ex[-1]['batch']} (level {ex[-1]['level']}, up to {ex[-1]['end']} of {_level_size(ex[-1]['level'])})." if ex else "."))
-        print(f"Last, the 8% redo with engine 3: {redo_size()} jobs, {'open' if 'redo8' in have else 'waiting for the rest of the plan'}.")
+        print(f"Last, the redo with engine 3 (8%, then 10%, then 12%): {redo_size(d)} jobs; open: {', '.join(n for n in REDO_ORDER if n in have) or 'none yet'}.")
         return
     opened = extend()
     print("Opened " + "; ".join(opened) + "." if opened else "No new batch needed right now.")
