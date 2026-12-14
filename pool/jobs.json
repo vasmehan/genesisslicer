@@ -89080,6 +89080,12 @@
       "level": 0,
       "start": 81102,
       "end": 82175
+    },
+    {
+      "batch": "explore78",
+      "level": 0,
+      "start": 82175,
+      "end": 83241
     }
   ]
 }
