@@ -8,6 +8,7 @@ picture comes from the same calculation that was checked. Pictures go to results
   python scripts/thumbs.py --limit 20
   python scripts/thumbs.py --job sweep2-hook-20-t0     draw one (to look at it)
 """
+import zlib
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -133,6 +134,8 @@ def main():
     ap.add_argument("--limit", type=int, default=200)
     ap.add_argument("--job")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 1)
+    ap.add_argument("--shard", default="0/1", help="K/N: draw only results whose id falls in share K of N, "
+                    "so several computers can draw at once without doing the same pictures")
     args = ap.parse_args()
     from pooljob import all_jobs
     OUT.mkdir(parents=True, exist_ok=True)
@@ -140,11 +143,12 @@ def main():
     if args.job:
         todo = [jobs[args.job]]
     else:
+        k, n = (int(x) for x in args.shard.split("/"))
         recs = []
         for f in (ROOT / "pool" / "results").glob("*.json"):
             r = json.loads(f.read_text())
             j = jobs.get(r["job"]["id"])
-            if j and j.get("ram_gb", 0) <= 1 and not _current(OUT / f"{j['id']}.svg"):
+            if j and j.get("ram_gb", 0) <= 1 and zlib.crc32(j["id"].encode()) % n == k and not _current(OUT / f"{j['id']}.svg"):
                 recs.append((r.get("finished_utc") or "", j))
         recs.sort(key=lambda x: x[0], reverse=True)
         todo = [j for _, j in recs[:args.limit]]

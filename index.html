@@ -67,6 +67,21 @@
       </div>
     </section>
 
+    <!-- ============ ALL RESULTS SO FAR ============ -->
+    <section class="section" id="stats" aria-labelledby="stats-title">
+      <div class="wrap">
+        <p class="eyebrow">Statistics</p>
+        <h2 id="stats-title" class="section__title">All results so far</h2>
+        <p class="section__lede">
+          Every finished simulation of the plan, summed up: how much more of the stress-line infill runs along the load
+          than a grid with the same plastic, overall and split by part, density, load direction, walls, mesh and layout.
+          This updates by itself as new results arrive.
+        </p>
+        <div data-stats="results/stats.json" hidden></div>
+        <noscript><p class="footnote">Turn on JavaScript to see the statistics, or open <a href="results/stats.json">the numbers as a file</a>.</p></noscript>
+      </div>
+    </section>
+
     <!-- ============ THE IDEA ============ -->
     <section class="section" id="idea" aria-labelledby="idea-title">
       <div class="wrap hero__grid">
@@ -557,5 +572,6 @@ time on a laptop                10.7 s</pre>
   <script src="site/assets/data.js"></script>
   <script src="site/assets/app.js"></script>
   <script src="site/assets/pool-gallery.js" defer></script>
+  <script src="site/assets/stats.js" defer></script>
 </body>
 </html>

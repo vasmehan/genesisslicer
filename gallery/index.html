@@ -220,10 +220,10 @@
         var k = F.sort === "low" ? 1 : -1;
         list.sort(function (a, b) { return k * ((a.gain_pts || 0) - (b.gain_pts || 0)) || (a.id < b.id ? -1 : 1); });
       }
-      var g = list.map(function (r) { return r.gain_pts; }).filter(function (x) { return x != null; });
+      var g = list.filter(function (r) { return r.same_plastic; }).map(function (r) { return r.gain_pts; }).filter(function (x) { return x != null; });
       var avg = g.length ? g.reduce(function (a, b) { return a + b; }, 0) / g.length : 0;
       $("count").textContent = list.length.toLocaleString() + (list.length === rows.length ? " results" : " of " + rows.length.toLocaleString() + " results") +
-        (g.length ? " · average " + sign(avg) + " points" : "");
+        (g.length ? " · average " + sign(avg) + " points (same plastic only)" : "");
       $("grid").innerHTML = list.length ? "" : '<p class="gl-empty">No result matches these filters yet. More arrive as the simulations run.</p>';
       shown = 0; more();
       writeUrl();
@@ -308,7 +308,7 @@
       opts($("f-infill"), uniq("infill_pct"), function (v) { return v + "%"; }, "All");
       opts($("f-angle"), uniq("load_angle_deg"), deg, "All");
       opts($("f-walls"), uniq("walls"), function (v) { return v + (v === 1 ? " wall" : " walls"); }, "All");
-      var g = rows.map(function (r) { return r.gain_pts; }).filter(function (x) { return x != null; });
+      var g = rows.filter(function (r) { return r.same_plastic; }).map(function (r) { return r.gain_pts; }).filter(function (x) { return x != null; });
       var avg = g.length ? g.reduce(function (a, b) { return a + b; }, 0) / g.length : 0;
       $("stats").innerHTML =
         '<div class="gl-stat"><b>' + rows.length.toLocaleString() + "</b><span>accepted results</span></div>" +

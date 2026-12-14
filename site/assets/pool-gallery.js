@@ -31,14 +31,16 @@
   var NAMES = { cantilever: "Cantilever", beam: "Beam", l_bracket: "L-bracket", hook: "Hook", tensile: "Tensile bar" };
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function what(id) {
-    var p = id.split("-"), out = [(NAMES[p[1]] || p[1]) + ", " + p[2] + "% infill"];
+    var p = id.split("-"), out = [(NAMES[p[1]] || p[1]) + ", " + p[2] + "% infill"],
+        ex = /^explore/.test(p[0]);   // explore ids give the layout in thousandths (s250) and the mesh in hundredths (m30)
     p.slice(3).forEach(function (t) {
       var m;
       if ((m = /^t(p|m)(\d+)$/.exec(t))) out.push("load " + (m[1] === "p" ? "+" : "−") + m[2] + "°");
       else if ((m = /^w(\d)$/.exec(t))) out.push(m[1] + " wall" + (m[1] === "1" ? "" : "s"));
+      else if (ex && (m = /^m(\d+)$/.exec(t))) out.push("mesh " + (+m[1] / 100) + " mm²");
       else if ((m = /^m0(\d+)$/.exec(t))) out.push("mesh 0." + m[1]);
       else if ((m = /^r(\d)$/.exec(t))) out.push("big mesh ×" + Math.pow(4, +m[1]));
-      else if ((m = /^s(\d+)$/.exec(t))) out.push("layout " + m[1] + "%");
+      else if ((m = /^s(\d+)$/.exec(t))) out.push("layout " + (ex ? Math.round(+m[1] / 10) : m[1]) + "%");
     });
     return out.join(" · ");
   }
@@ -82,10 +84,11 @@
       var gains = G.map(function (g) { return g[1]; }).filter(function (g) { return g != null; });
       var avg = gains.length ? gains.reduce(function (a, b) { return a + b; }, 0) / gains.length : 0;
       var best = gains.length ? Math.max.apply(null, gains) : 0;
+      if (P.avg_gain_same_plastic != null) { avg = P.avg_gain_same_plastic; best = P.best_gain_same_plastic; }   // same plastic only
       box.querySelector(".gx-stats").innerHTML =
         '<div class="gx-stat"><b>' + (avg >= 0 ? "+" : "") + avg.toFixed(1) + "</b><span>points on average</span></div>" +
         '<div class="gx-stat"><b>+' + best.toFixed(1) + "</b><span>best single result</span></div>" +
-        '<div class="gx-stat"><b>' + last24(P.recent_hours).toLocaleString() + "</b><span>done in the last 24 hours</span></div>";
+        '<div class="gx-stat"><b>' + (P.recent_hours ? last24(P.recent_hours).toLocaleString() : "–") + "</b><span>done in the last 24 hours</span></div>";
       when(P);
       var bigNew = false;
       box.querySelector(".gx-cards").innerHTML = G.slice(0, nCards).map(function (g) {

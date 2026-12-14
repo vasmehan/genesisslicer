@@ -1,0 +1,68 @@
+name: Draw result pictures
+
+# The results arrive faster than the results-page update can draw their pictures (it draws 400 a run).
+# This workflow draws the missing ones in several jobs at once, newest first, every hour, and commits
+# them in one go. The next results-page update marks them as having a picture.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thumbs
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Draw this share of the missing pictures
+        run: |
+          # about 3 to 4 s each on the 4 cores of a GitHub computer: 600 take about 35 minutes
+          python scripts/thumbs.py --shard ${{ matrix.shard }}/8 --limit 600 | tail -3
+          git status --porcelain --untracked-files=all results/thumbs | awk '{print $2}' > drawn.txt
+          echo "Drew $(wc -l < drawn.txt) picture(s)."
+          tar -czf pictures.tgz -T drawn.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pictures-${{ matrix.shard }}
+          path: pictures.tgz
+          retention-days: 1
+
+  commit:
+    needs: draw
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pictures-*
+          path: drawn
+      - name: Commit the new pictures
+        run: |
+          for f in drawn/*/pictures.tgz; do tar -xzf "$f"; done
+          rm -rf drawn
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/thumbs
+          git diff --cached --quiet && echo "No new pictures." && exit 0
+          git commit -q -m "Draw $(git diff --cached --name-only | wc -l) result pictures (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do git push && exit 0; git pull --rebase -X theirs origin main || exit 1; sleep 5; done
+          git push

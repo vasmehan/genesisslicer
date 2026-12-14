@@ -88,6 +88,9 @@ def main():
            "last_result_utc": max((d.get("finished_utc") or "" for d in done.values()), default=""),
            "updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "recent_hours": recent_hours(done),
+           # averages count only results where both infills use the same plastic (as on the stats section)
+           "avg_gain_same_plastic": round(sum(sp) / len(sp), 2) if (sp := [d["gain_pts"] for d in done.values() if d.get("mass_matched") and d.get("gain_pts") is not None]) else None,
+           "best_gain_same_plastic": max(sp) if sp else None,
            "phase_total": phase_total(),
            "phase_done": sum(1 for jid in done if jid.split("-")[0] in PHASE),
            "unverified": len(list((POOL / "unverified" / "results").glob("*.json"))),
@@ -97,6 +100,7 @@ def main():
            "jobs": cur["jobs"], "batches": batches}
     (ROOT / "results" / "pool.json").write_text(json.dumps(out, indent=2))
     write_gallery(done, jobs_by_id, names)
+    write_stats(done, jobs_by_id)
     print(f"Batch {cur['batch']}: {cur['done']} of {cur['total']} jobs done. All batches: {len(done)} results, "
           f"{len(checks)} checks, {len(people)} contributor(s)")
 
@@ -111,6 +115,63 @@ def recent_hours(done, hours=48):
         if h >= since:
             out[h] = out.get(h, 0) + 1
     return dict(sorted(out.items()))
+
+
+def write_stats(done, jobs_by_id):
+    """results/stats.json: every accepted result of the simulation plan summed up, a few kilobytes,
+    for the "All results so far" section of genesisslicer.com. Averages count only results where both
+    infills use the same plastic (within MASS_TOL); the others are counted but left out of the gains."""
+    import statistics
+    rows = []
+    for jid, d in done.items():
+        if not in_plan(jid) or d.get("gain_pts") is None:
+            continue
+        j = jobs_by_id.get(jid, {})
+        rows.append({"part": j.get("part", jid.split("-")[1]), "pct": j.get("infill_pct"),
+                     "angle": abs(j.get("load_angle_deg", 0) or 0), "walls": j.get("walls", 2),
+                     "mesh": j.get("max_triangle_area_mm2"), "shift": j.get("shift", 0.0),
+                     "same": bool(d.get("mass_matched")), "gain": d["gain_pts"],
+                     "pic": (ROOT / "results" / "thumbs" / f"{jid}.svg").exists()})
+
+    def summary(rs):
+        g = sorted(r["gain"] for r in rs if r["same"])
+        q = (lambda p: g[min(len(g) - 1, int(p * len(g)))]) if g else (lambda p: None)
+        return {"n": len(rs), "same": len(g), "avg": round(statistics.fmean(g), 1) if g else None,
+                "low": q(0.25), "mid": q(0.5), "high": q(0.75),
+                "min": g[0] if g else None, "max": g[-1] if g else None,
+                "below_zero": sum(1 for x in g if x < 0)}
+
+    def by(key, bucket=lambda v: v):
+        groups = {}
+        for r in rows:
+            groups.setdefault(bucket(r[key]), []).append(r)
+        return [{"key": k, **summary(v)} for k, v in sorted(groups.items(), key=lambda kv: (kv[0] is None, kv[0]))]
+
+    hist = {}
+    for r in rows:
+        if r["same"]:
+            b = int(r["gain"] // 5 * 5)
+            hist[b] = hist.get(b, 0) + 1
+    out = {"format": "genesis-stats/1",
+           "updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "mass_tolerance_pct": MASS_TOL,
+           "all": {**summary(rows), "pictures": sum(r["pic"] for r in rows)},
+           "by_part": by("part"), "by_density": by("pct"),
+           "by_angle": by("angle", lambda a: min(90, int(a // 15 * 15))),
+           "by_walls": by("walls"), "by_mesh": by("mesh"), "by_layout": by("shift"),
+           # same-plastic share for each part at each density, for the note on low densities
+           "same_by_part_density": [{"part": p, "pct": k, "n": len(v), "same": sum(r["same"] for r in v)}
+                                    for (p, k), v in sorted(_group(rows, lambda r: (r["part"], r["pct"])).items())],
+           "gain_histogram": [{"from": b, "to": b + 5, "n": hist[b]} for b in sorted(hist)]}
+    (ROOT / "results" / "stats.json").write_text(json.dumps(out, separators=(",", ":")))
+    return out
+
+
+def _group(rows, key):
+    out = {}
+    for r in rows:
+        out.setdefault(key(r), []).append(r)
+    return out
 
 
 GALLERY_FIELDS = ["id", "batch", "part", "infill_pct", "load_angle_deg", "walls", "shift", "refine", "mesh_mm2",
