@@ -37,7 +37,7 @@
       "lines_png": "cantilever_lines.png",
       "grid_lines": 45,
       "stress_lines": 40,
-      "seconds": 3.7
+      "seconds": 2.0
     },
     {
       "key": "beam",
@@ -50,18 +50,18 @@
       "peak_stress_mpa": 18.7,
       "max_displacement_mm": 0.388,
       "grid_length_mm": 428,
-      "stress_length_mm": 422,
-      "length_diff_pct": -1.3,
-      "stress_line_spacing_mm": 2.86,
+      "stress_length_mm": 435,
+      "length_diff_pct": 1.6,
+      "stress_line_spacing_mm": 2.81,
       "grid_alignment_pct": 53.5,
-      "stress_alignment_pct": 76.1,
+      "stress_alignment_pct": 75.3,
       "stl": "../parts/beam.stl",
       "stress_png": "beam_stress.png",
       "grid_png": "beam_grid.png",
       "lines_png": "beam_lines.png",
       "grid_lines": 40,
-      "stress_lines": 34,
-      "seconds": 1.4
+      "stress_lines": 36,
+      "seconds": 1.2
     },
     {
       "key": "l_bracket",
@@ -74,8 +74,8 @@
       "peak_stress_mpa": 13.5,
       "max_displacement_mm": 0.479,
       "grid_length_mm": 730,
-      "stress_length_mm": 736,
-      "length_diff_pct": 0.8,
+      "stress_length_mm": 735,
+      "length_diff_pct": 0.6,
       "stress_line_spacing_mm": 3.0,
       "grid_alignment_pct": 56.0,
       "stress_alignment_pct": 71.9,
@@ -85,7 +85,7 @@
       "lines_png": "l_bracket_lines.png",
       "grid_lines": 55,
       "stress_lines": 49,
-      "seconds": 1.7
+      "seconds": 1.0
     },
     {
       "key": "hook",
@@ -98,18 +98,18 @@
       "peak_stress_mpa": 17.7,
       "max_displacement_mm": 3.282,
       "grid_length_mm": 464,
-      "stress_length_mm": 478,
-      "length_diff_pct": 3.0,
-      "stress_line_spacing_mm": 2.51,
+      "stress_length_mm": 469,
+      "length_diff_pct": 1.2,
+      "stress_line_spacing_mm": 2.6,
       "grid_alignment_pct": 51.1,
-      "stress_alignment_pct": 94.8,
+      "stress_alignment_pct": 95.2,
       "stl": "../parts/hook.stl",
       "stress_png": "hook_stress.png",
       "grid_png": "hook_grid.png",
       "lines_png": "hook_lines.png",
       "grid_lines": 53,
-      "stress_lines": 29,
-      "seconds": 18.5
+      "stress_lines": 27,
+      "seconds": 1.8
     },
     {
       "key": "tensile",
@@ -133,7 +133,7 @@
       "lines_png": "tensile_lines.png",
       "grid_lines": 88,
       "stress_lines": 64,
-      "seconds": 3.7
+      "seconds": 2.1
     }
   ]
 }
