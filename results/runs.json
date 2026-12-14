@@ -1,5 +1,29 @@
 [
   {
+    "when": "2026-12-14 12:54 UTC",
+    "what": "Test: mesh refinement check (2.7x finer mesh)",
+    "where": "GitHub Actions (free for public repositories)",
+    "by": "GitHub Actions",
+    "commit": "72af216",
+    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49290631401",
+    "seconds": 16.6,
+    "ai_tokens": 0,
+    "cost_usd": 0.0,
+    "result": "Did not pass: the gain moved by at most 5.0 points on a finer mesh"
+  },
+  {
+    "when": "2026-12-14 12:53 UTC",
+    "what": "Round 1 simulation: five parts, grid vs stress-line infill",
+    "where": "GitHub Actions (free for public repositories)",
+    "by": "GitHub Actions",
+    "commit": "72af216",
+    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49290631401",
+    "seconds": 8.0,
+    "ai_tokens": 0,
+    "cost_usd": 0.0,
+    "result": "+20.9 points along the load on average, same plastic within 1.6%"
+  },
+  {
     "when": "2026-12-14 12:35 UTC",
     "what": "Test: mesh refinement check (2.7x finer mesh)",
     "where": "GitHub Actions (free for public repositories)",
@@ -2374,17 +2398,5 @@
     "ai_tokens": 0,
     "cost_usd": null,
     "result": "Did not pass: the gain moved by at most 5.0 points on a finer mesh"
-  },
-  {
-    "when": "2026-12-12 19:27 UTC",
-    "what": "Round 1 simulation: five parts, grid vs stress-line infill",
-    "where": "project test run (Claude research session)",
-    "by": "project test run (Claude research session)",
-    "commit": "891803f",
-    "run_url": null,
-    "seconds": 15.0,
-    "ai_tokens": 0,
-    "cost_usd": null,
-    "result": "+20.9 points along the load on average, same plastic within 1.6%"
   }
 ]
