@@ -1,0 +1,43 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "redo12-beam-12-tm60-w3-s750-m20",
+    "batch": "redo12",
+    "part": "beam",
+    "infill_pct": 12,
+    "load_angle_deg": -60,
+    "walls": 3,
+    "grid_spacing_mm": 7.5,
+    "max_triangle_area_mm2": 0.2,
+    "engine": 3,
+    "shift": 0.75,
+    "replaces": [
+      "explore80-beam-12-tm60-w3-s750-m20"
+    ]
+  },
+  "metrics": {
+    "elements": 6309,
+    "peak_stress_mpa": 9.5,
+    "grid_length_mm": 151.6,
+    "stress_length_mm": 151.2,
+    "length_diff_pct": -0.3,
+    "stress_line_spacing_mm": 5.15,
+    "grid_alignment_pct": 54.9,
+    "stress_alignment_pct": 81.3,
+    "gain_pts": 26.3,
+    "trimmed_mm": 0.0
+  },
+  "contributor": "vasmehan",
+  "seconds": 17.5,
+  "code_version": "7823f2fb1",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-15T16:19:28Z",
+  "sha256": "26f394eb3e2baf492bcb1c3ea7095e753063a671110d8359c901f9d81fdb0bcd"
+}
