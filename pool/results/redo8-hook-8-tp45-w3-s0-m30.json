@@ -1,0 +1,41 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "redo8-hook-8-tp45-w3-s0-m30",
+    "batch": "redo8",
+    "part": "hook",
+    "infill_pct": 8,
+    "load_angle_deg": 45,
+    "walls": 3,
+    "grid_spacing_mm": 11.25,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 3,
+    "shift": 0,
+    "replaces": "explore106-hook-8-tp45-w3-s0-m30"
+  },
+  "metrics": {
+    "elements": 4888,
+    "peak_stress_mpa": 33.1,
+    "grid_length_mm": 94.2,
+    "stress_length_mm": 94.2,
+    "length_diff_pct": 0.0,
+    "stress_line_spacing_mm": 8.8,
+    "grid_alignment_pct": 49.2,
+    "stress_alignment_pct": 91.0,
+    "gain_pts": 41.8,
+    "trimmed_mm": 9.9
+  },
+  "contributor": "vasmehan",
+  "seconds": 14.8,
+  "code_version": "15dbcf155",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-15T10:04:34Z",
+  "sha256": "3c0e2da79a95a01d03c885ef6817a091d757f98542bb0cf7a7a8c17919133452"
+}
