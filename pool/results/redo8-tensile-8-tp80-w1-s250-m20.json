@@ -1,0 +1,41 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "redo8-tensile-8-tp80-w1-s250-m20",
+    "batch": "redo8",
+    "part": "tensile",
+    "infill_pct": 8,
+    "load_angle_deg": 80,
+    "walls": 1,
+    "grid_spacing_mm": 11.25,
+    "max_triangle_area_mm2": 0.2,
+    "engine": 3,
+    "shift": 0.25,
+    "replaces": "explore113-tensile-8-tp80-w1-s250-m20"
+  },
+  "metrics": {
+    "elements": 27557,
+    "peak_stress_mpa": 792.5,
+    "grid_length_mm": 396.0,
+    "stress_length_mm": 389.4,
+    "length_diff_pct": -1.7,
+    "stress_line_spacing_mm": 9.6,
+    "grid_alignment_pct": 50.0,
+    "stress_alignment_pct": 87.4,
+    "gain_pts": 37.4,
+    "trimmed_mm": 0.0
+  },
+  "contributor": "vasmehan",
+  "seconds": 6.4,
+  "code_version": "fe4672063",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-15T11:29:02Z",
+  "sha256": "4fa4c33ac3c998a70bb723d35437e36b77e1d0f82b77cd4b3e336091deb4da84"
+}
