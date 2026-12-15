@@ -1,6 +1,30 @@
 [
   {
-    "when": "2026-12-15 15:28 UTC",
+    "when": "2026-12-15 15:48 UTC",
+    "what": "Test: mesh refinement check (2.7x finer mesh)",
+    "where": "GitHub Actions (free for public repositories)",
+    "by": "GitHub Actions",
+    "commit": "3aca064",
+    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49577006401",
+    "seconds": 23.5,
+    "ai_tokens": 0,
+    "cost_usd": 0.0,
+    "result": "Did not pass: the gain moved by at most 5.0 points on a finer mesh"
+  },
+  {
+    "when": "2026-12-15 15:47 UTC",
+    "what": "Round 1 simulation: five parts, grid vs stress-line infill",
+    "where": "GitHub Actions (free for public repositories)",
+    "by": "GitHub Actions",
+    "commit": "3aca064",
+    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49577006401",
+    "seconds": 11.2,
+    "ai_tokens": 0,
+    "cost_usd": 0.0,
+    "result": "+20.9 points along the load on average, same plastic within 1.6%"
+  },
+  {
+    "when": "2026-12-15 15:06 UTC",
     "what": "Test: mesh refinement check (2.7x finer mesh)",
     "where": "GitHub Actions (free for public repositories)",
     "by": "GitHub Actions",
@@ -2371,30 +2395,6 @@
     "commit": "c18c384",
     "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49099550662",
     "seconds": 9.6,
-    "ai_tokens": 0,
-    "cost_usd": 0.0,
-    "result": "+20.9 points along the load on average, same plastic within 1.6%"
-  },
-  {
-    "when": "2026-12-13 10:18 UTC",
-    "what": "Test: mesh refinement check (2.7x finer mesh)",
-    "where": "GitHub Actions (free for public repositories)",
-    "by": "GitHub Actions",
-    "commit": "04ce913",
-    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49096225189",
-    "seconds": 19.7,
-    "ai_tokens": 0,
-    "cost_usd": 0.0,
-    "result": "Did not pass: the gain moved by at most 5.0 points on a finer mesh"
-  },
-  {
-    "when": "2026-12-13 10:18 UTC",
-    "what": "Round 1 simulation: five parts, grid vs stress-line infill",
-    "where": "GitHub Actions (free for public repositories)",
-    "by": "GitHub Actions",
-    "commit": "04ce913",
-    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49096225189",
-    "seconds": 9.5,
     "ai_tokens": 0,
     "cost_usd": 0.0,
     "result": "+20.9 points along the load on average, same plastic within 1.6%"
