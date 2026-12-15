@@ -1,0 +1,43 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "redo12-hook-12-tm80-w4-s500-m30",
+    "batch": "redo12",
+    "part": "hook",
+    "infill_pct": 12,
+    "load_angle_deg": -80,
+    "walls": 4,
+    "grid_spacing_mm": 7.5,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 3,
+    "shift": 0.5,
+    "replaces": [
+      "explore52-hook-12-tm80-w4-s500-m30"
+    ]
+  },
+  "metrics": {
+    "elements": 4888,
+    "peak_stress_mpa": 63.3,
+    "grid_length_mm": 131.4,
+    "stress_length_mm": 129.6,
+    "length_diff_pct": -1.4,
+    "stress_line_spacing_mm": 5.85,
+    "grid_alignment_pct": 50.0,
+    "stress_alignment_pct": 88.6,
+    "gain_pts": 38.6,
+    "trimmed_mm": 0.0
+  },
+  "contributor": "vasmehan",
+  "seconds": 4.1,
+  "code_version": "b85798ab1",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-15T17:48:12Z",
+  "sha256": "1570c9abd79649181c2ca0b1bf9fbd5af5c44e6ea2b5da417fce91ae3b05050c"
+}
