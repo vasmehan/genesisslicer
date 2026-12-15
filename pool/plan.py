@@ -17,6 +17,11 @@ import argparse, json, pathlib
 
 POOL = pathlib.Path(__file__).resolve().parent
 LOW = 1500
+# A redo batch opens once at most this many jobs before it are still open. Those last ones are
+# mostly results the check left out because they came out different on GitHub; the computer that
+# made them keeps its own copy and never runs them again, so waiting for them would stop the pool.
+# They stay open for any other computer.
+STRAGGLERS = 300
 
 PARTS = ["cantilever", "beam", "l_bracket", "hook", "tensile"]
 DENS = [10, 12, 15, 18, 20, 25, 30, 35, 40]
@@ -261,12 +266,14 @@ def _next_explore(d, fixed):
 # the extra length off the lines laid last, so both infills use the same plastic (see
 # genesis/infill.py, matched_stress_lines_exact). Every 8% job of the coarse grid runs again as a
 # redo8 job, which names the result it replaces; the old result then no longer counts in the
-# statistics. The batch opens only when every other job of the plan is done, so it runs last.
+# statistics. The batch opens only when the rest of the plan is done (all but at most STRAGGLERS
+# open jobs), so it runs last.
 
 REDO_PCT = 8
 # Later the same for 10% and 12%, where fewer runs missed (about 1 in 10 and 1 in 20). Those two also
 # take the runs of the fixed batches at that density; each combination runs once and replaces every
-# earlier result with the same settings. They open in this order, each after everything before is done.
+# earlier result with the same settings. They open in this order, each after everything before is done
+# (all but at most STRAGGLERS open jobs).
 REDO_MORE = [10, 12]
 
 
@@ -397,7 +404,8 @@ def extend(path=POOL / "jobs.json", most=5):
             e = _next_explore(d, fixed_keys(d))
             if e is None:
                 # the whole plan is open; the redo batches open one by one, each once every job before it is done
-                b = None if open_n else next_redo(full, have)
+                # but at most STRAGGLERS (results that came out different and wait for another computer)
+                b = None if open_n > STRAGGLERS else next_redo(full, have)
                 if b is None:
                     break
                 d["batches"].append(b)
