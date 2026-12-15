@@ -84,6 +84,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Raise the alarm when pool pull requests wait for a person
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python pool/alarm.py --issue || true
       - name: Update the results page, and check batches that arrived meanwhile
         env:
           GH_TOKEN: ${{ github.token }}

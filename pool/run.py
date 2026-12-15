@@ -185,6 +185,35 @@ def _refresh_sent():
 RECYCLE = 100   # after this many jobs per worker, the worker processes are replaced: memory they keep does not pile up
 
 
+ALARMED = set()   # pull requests already announced as waiting for a person
+
+
+def _alarm():
+    """Say loudly, and on Windows pop up a message, when pool pull requests wait for a person (pool/alarm.py).
+    Each one is announced once; nothing is said while the list only shrinks."""
+    global ALARMED
+    try:
+        from alarm import stuck
+        items = stuck()
+    except Exception:                     # no gh, no network: the GitHub issue still raises the alarm
+        return
+    now = {n for n, _, _ in items}
+    if now - ALARMED:
+        print("!" * 72)
+        print(f"!! {len(items)} pool pull request(s) wait for a person; their jobs stay out of the queue until then:")
+        for n, url, why in items:
+            print(f"!!   {url}  {why}")
+        print("!" * 72)
+        if os.name == "nt":
+            text = (f"GenesisSlicer pool: {len(items)} pull request(s) wait for a person. "
+                    + " ".join(f"#{n}" for n in sorted(now)) + f" - https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'vasmehan/genesisslicer')}/pulls")
+            try:
+                subprocess.Popen(["msg", "*", "/TIME:86400", text])
+            except OSError:
+                pass
+    ALARMED = now
+
+
 def _git_pull():
     """Fetch new batches. Result files that are already in the project (yours, merged) are not in the way."""
     if not (ROOT / ".git").exists():
@@ -329,7 +358,7 @@ def main():
     if args.forever:                      # start from the newest job list, whatever state the folder is in
         print("git pull:", _git_pull())
     last_pull = time.time()
-    _refresh_sent()
+    _refresh_sent(); _alarm()
     said_checks = said_idle = said_wait = False
 
     sender = {"thread": None, "again": False, "min": 0}
@@ -399,7 +428,7 @@ def main():
     try:
         while True:
             if args.forever and time.time() - last_pull > 1800:
-                print("git pull:", _git_pull()); _refresh_sent()
+                print("git pull:", _git_pull()); _refresh_sent(); _alarm()
                 last_pull = time.time()
             if pool is not None and fresh["since"] >= RECYCLE * workers and not running:
                 pool.shutdown(wait=True)          # replace the worker processes, so memory they keep is given back
@@ -468,14 +497,14 @@ def main():
                 if not said_idle:                # first look for new jobs right away
                     said_idle = True
                     print("Nothing left in this folder's job list. Fetching the latest jobs ...")
-                    print("git pull:", _git_pull()); _refresh_sent()
+                    print("git pull:", _git_pull()); _refresh_sent(); _alarm()
                     last_pull = time.time()
                     continue
                 if not said_wait:
                     print("Nothing to run right now. Waiting for new jobs (checking every 10 minutes). Press Ctrl+C to stop.")
                     said_wait = True
                 time.sleep(600)
-                print("git pull:", _git_pull()); _refresh_sent()
+                print("git pull:", _git_pull()); _refresh_sent(); _alarm()
                 last_pull = time.time()
                 continue
     except KeyboardInterrupt:
