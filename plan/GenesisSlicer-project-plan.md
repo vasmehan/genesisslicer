@@ -99,7 +99,7 @@ Phase 2 is the first real test of the thesis; Phases 0 and 1 exist so its result
 
 ## Team
 
-- **Wes, founder (US):** owns the project, runs the research (test rounds, the testing rig and, later, the community testers) and makes the decision at the end of each phase.
+- **Vasilije Mehandzic, founder (US):** owns the project, runs the research (test rounds, the testing rig and, later, the community testers) and makes the decision at the end of each phase.
 - **AI agents:** write code and test variants in simulation, as described under Where AI agents work.
 
 Nobody is paid from the budget: the founder and the AI agents do the work and build the testing rig, so the money goes only to equipment, filament and shipping.
@@ -175,7 +175,7 @@ Once Phase 0 works, the whole project runs in public through the site, so anyone
 - **Every result public:** the code, every test print with its G-code hash, force-displacement curve and fracture photo go to the public results table on the site, failed results included.
 - **Every dollar public:** every expense is listed on the site with its date, what it bought and what it cost.
 - **What Claude runs:** AI agents write the code, run the simulations, update the site after every round, draft a report after each check, and keep the public log.
-- **What stays with people:** money, contracts, accounts, legal and patent decisions, and confirming physical test results stay with Wes. Claude can't hold funds or sign anything.
+- **What stays with people:** money, contracts, accounts, legal and patent decisions, and confirming physical test results stay with Vasilije Mehandzic. Claude can't hold funds or sign anything.
 
 ### The first 30 days, in public
 
