@@ -1,0 +1,43 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "redo12-l_bracket-12-tm70-w4-s750-m20",
+    "batch": "redo12",
+    "part": "l_bracket",
+    "infill_pct": 12,
+    "load_angle_deg": -70,
+    "walls": 4,
+    "grid_spacing_mm": 7.5,
+    "max_triangle_area_mm2": 0.2,
+    "engine": 3,
+    "shift": 0.75,
+    "replaces": [
+      "explore48-l_bracket-12-tm70-w4-s750-m20"
+    ]
+  },
+  "metrics": {
+    "elements": 11556,
+    "peak_stress_mpa": 7.4,
+    "grid_length_mm": 230.3,
+    "stress_length_mm": 230.3,
+    "length_diff_pct": -0.0,
+    "stress_line_spacing_mm": 6.13,
+    "grid_alignment_pct": 52.3,
+    "stress_alignment_pct": 76.3,
+    "gain_pts": 23.9,
+    "trimmed_mm": 2.5
+  },
+  "contributor": "vasmehan",
+  "seconds": 21.5,
+  "code_version": "a6cdf90e8",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-15T16:58:48Z",
+  "sha256": "fd845e6a3f6d048550b555ae719f4aac5fd23a21c6b95746c90c819693a2442c"
+}
