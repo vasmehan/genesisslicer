@@ -1,6 +1,30 @@
 [
   {
-    "when": "2026-12-15 13:05 UTC",
+    "when": "2026-12-15 13:20 UTC",
+    "what": "Test: mesh refinement check (2.7x finer mesh)",
+    "where": "GitHub Actions (free for public repositories)",
+    "by": "GitHub Actions",
+    "commit": "eefcc47",
+    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49548317452",
+    "seconds": 43.8,
+    "ai_tokens": 0,
+    "cost_usd": 0.0,
+    "result": "Passed: the gain moved by at most 2.7 points on a finer mesh"
+  },
+  {
+    "when": "2026-12-15 13:20 UTC",
+    "what": "Round 1 simulation: five parts, grid vs stress-line infill",
+    "where": "GitHub Actions (free for public repositories)",
+    "by": "GitHub Actions",
+    "commit": "eefcc47",
+    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49548317452",
+    "seconds": 29.1,
+    "ai_tokens": 0,
+    "cost_usd": 0.0,
+    "result": "+21.0 points along the load on average, same plastic within 3.0%"
+  },
+  {
+    "when": "2026-12-15 12:41 UTC",
     "what": "Test: mesh refinement check (2.7x finer mesh)",
     "where": "GitHub Actions (free for public repositories)",
     "by": "GitHub Actions",
@@ -2370,30 +2394,6 @@
     "by": "GitHub Actions",
     "commit": "173f32c",
     "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49088430174",
-    "seconds": 9.5,
-    "ai_tokens": 0,
-    "cost_usd": 0.0,
-    "result": "+20.9 points along the load on average, same plastic within 1.6%"
-  },
-  {
-    "when": "2026-12-13 08:28 UTC",
-    "what": "Test: mesh refinement check (2.7x finer mesh)",
-    "where": "GitHub Actions (free for public repositories)",
-    "by": "GitHub Actions",
-    "commit": "00dc578",
-    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49086553364",
-    "seconds": 19.7,
-    "ai_tokens": 0,
-    "cost_usd": 0.0,
-    "result": "Did not pass: the gain moved by at most 5.0 points on a finer mesh"
-  },
-  {
-    "when": "2026-12-13 08:28 UTC",
-    "what": "Round 1 simulation: five parts, grid vs stress-line infill",
-    "where": "GitHub Actions (free for public repositories)",
-    "by": "GitHub Actions",
-    "commit": "00dc578",
-    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49086553364",
     "seconds": 9.5,
     "ai_tokens": 0,
     "cost_usd": 0.0,
