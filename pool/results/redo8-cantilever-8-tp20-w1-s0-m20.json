@@ -1,0 +1,41 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "redo8-cantilever-8-tp20-w1-s0-m20",
+    "batch": "redo8",
+    "part": "cantilever",
+    "infill_pct": 8,
+    "load_angle_deg": 20,
+    "walls": 1,
+    "grid_spacing_mm": 11.25,
+    "max_triangle_area_mm2": 0.2,
+    "engine": 3,
+    "shift": 0,
+    "replaces": "explore18-cantilever-8-tp20-w1-s0-m20"
+  },
+  "metrics": {
+    "elements": 12637,
+    "peak_stress_mpa": 15.7,
+    "grid_length_mm": 268.8,
+    "stress_length_mm": 268.8,
+    "length_diff_pct": 0.0,
+    "stress_line_spacing_mm": 9.56,
+    "grid_alignment_pct": 51.2,
+    "stress_alignment_pct": 78.8,
+    "gain_pts": 27.6,
+    "trimmed_mm": 2.1
+  },
+  "contributor": "vasmehan",
+  "seconds": 8.2,
+  "code_version": "2a37347fb",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-15T10:54:11Z",
+  "sha256": "3291e75f14c9d8349c64ee75296950e2ae745f1c210734d57adb5ccfd67456c1"
+}
