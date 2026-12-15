@@ -1,5 +1,29 @@
 [
   {
+    "when": "2026-12-15 16:11 UTC",
+    "what": "Test: mesh refinement check (2.7x finer mesh)",
+    "where": "GitHub Actions (free for public repositories)",
+    "by": "GitHub Actions",
+    "commit": "8fd2fac",
+    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49585621205",
+    "seconds": 26.4,
+    "ai_tokens": 0,
+    "cost_usd": 0.0,
+    "result": "Did not pass: the gain moved by at most 5.0 points on a finer mesh"
+  },
+  {
+    "when": "2026-12-15 16:11 UTC",
+    "what": "Round 1 simulation: five parts, grid vs stress-line infill",
+    "where": "GitHub Actions (free for public repositories)",
+    "by": "GitHub Actions",
+    "commit": "8fd2fac",
+    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49585621205",
+    "seconds": 13.0,
+    "ai_tokens": 0,
+    "cost_usd": 0.0,
+    "result": "+20.9 points along the load on average, same plastic within 1.6%"
+  },
+  {
     "when": "2026-12-15 15:48 UTC",
     "what": "Test: mesh refinement check (2.7x finer mesh)",
     "where": "GitHub Actions (free for public repositories)",
@@ -2374,29 +2398,5 @@
     "ai_tokens": 0,
     "cost_usd": 0.0,
     "result": "+21.0 points along the load on average, same plastic within 3.0%"
-  },
-  {
-    "when": "2026-12-13 10:46 UTC",
-    "what": "Test: mesh refinement check (2.7x finer mesh)",
-    "where": "GitHub Actions (free for public repositories)",
-    "by": "GitHub Actions",
-    "commit": "c18c384",
-    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49099550662",
-    "seconds": 19.9,
-    "ai_tokens": 0,
-    "cost_usd": 0.0,
-    "result": "Did not pass: the gain moved by at most 5.0 points on a finer mesh"
-  },
-  {
-    "when": "2026-12-13 10:46 UTC",
-    "what": "Round 1 simulation: five parts, grid vs stress-line infill",
-    "where": "GitHub Actions (free for public repositories)",
-    "by": "GitHub Actions",
-    "commit": "c18c384",
-    "run_url": "https://github.com/vasmehan/genesisslicer/actions/runs/49099550662",
-    "seconds": 9.6,
-    "ai_tokens": 0,
-    "cost_usd": 0.0,
-    "result": "+20.9 points along the load on average, same plastic within 1.6%"
   }
 ]
