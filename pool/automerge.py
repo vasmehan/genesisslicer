@@ -63,6 +63,7 @@ def summary(text):
 
 
 MARK = "<!-- pool-check failed "
+UNKNOWN_JOB = "job is not in pool/jobs.json"   # pool/validate.py says this when a batch is not on main yet
 
 
 def note_failure(number, sha, text):
@@ -211,6 +212,12 @@ def main():
         summary(f"All {len(paths)} file(s) reproduced.")
     elif not good:
         shutil.rmtree(tmp, ignore_errors=True)
+        fails = [l for l in r.stdout.splitlines() if l.startswith(("FAIL  ", "BIG   "))]
+        if fails and all(l.rstrip().endswith(UNKNOWN_JOB) for l in fails):
+            # The batch is not on main yet (the computer had a newer job list). That is no verdict on the
+            # results: leave no "failed" mark, so the next run checks the pull request again by itself.
+            print("Not checked yet: none of these jobs is in main's pool/jobs.json yet. The next run tries again.")
+            sys.exit(1)
         summary("Not merged by itself: none of the results came out the same when run again here (see the list above).")
         sys.exit(1)
     else:

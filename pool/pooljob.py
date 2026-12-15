@@ -78,8 +78,20 @@ def sent_job_ids():
             return r.stdout.split() if r.returncode == 0 else []
         except (OSError, subprocess.SubprocessError):
             return []
+    def failed(n, sha):
+        """True when the check left its "failed" mark on this version of the pull request: it is not
+        merged by itself, so its jobs go back to everyone instead of waiting for it forever."""
+        try:
+            r = subprocess.run(["gh", "api", f"repos/{REPO}/issues/{n}/comments?per_page=100", "--jq", ".[].body"],
+                               capture_output=True, text=True, timeout=60)
+            return r.returncode == 0 and f"<!-- pool-check failed {sha} -->" in r.stdout
+        except (OSError, subprocess.SubprocessError):
+            return False
     out = set()
-    for n in gh(f"repos/{REPO}/pulls?state=open&per_page=100", '.[] | select(.head.ref | startswith("pool-")) | .number'):
+    prs = gh(f"repos/{REPO}/pulls?state=open&per_page=100", '.[] | select(.head.ref | startswith("pool-")) | "\\(.number):\\(.head.sha)"')
+    for n, sha in (x.split(":", 1) for x in prs if ":" in x):
+        if failed(n, sha):
+            continue
         for page in range(1, 20):
             names = gh(f"repos/{REPO}/pulls/{n}/files?per_page=100&page={page}", ".[].filename")
             out.update(pathlib.PurePosixPath(f).stem for f in names if f.startswith("pool/results/"))
