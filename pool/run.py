@@ -347,6 +347,7 @@ def main():
 
     pool = None
     too_big = set()                       # big jobs that ran out of memory here; left for a bigger computer
+    failed_here = set()                   # jobs that stopped with an error here; not started again until a restart
     from concurrent.futures import ProcessPoolExecutor
     from concurrent.futures.process import BrokenProcessPool
     if workers > 1:
@@ -400,7 +401,12 @@ def main():
         tag = "check " if verify else ""
         if pool is None:
             print(f"[{n}] {tag}{_describe(job)} ... ", end="", flush=True)
-            return _work(job)
+            try:
+                return _work(job)
+            except Exception as e:              # one failed job never stops the rest
+                print(f"failed: {e}")
+                failed_here.add(job["id"])
+                return None
         print(f"[{n}] started   {tag}{_describe(job)}")
         running[pool.submit(_work, job)] = (job, verify, n)
         return None
@@ -440,7 +446,7 @@ def main():
             if pool is not None and fresh["since"] >= RECYCLE * workers:
                 want = 0                          # let the running jobs finish, then replace the workers
             if want > 0:
-                busy = {j["id"] for j, _, _ in running.values()} | too_big
+                busy = {j["id"] for j, _, _ in running.values()} | too_big | failed_here
                 mem = None
                 if heavy_on:
                     def mem():
@@ -474,7 +480,8 @@ def main():
                             too_big.add(job["id"])
                         continue
                     except Exception as e:      # one failed job never stops the rest
-                        print(f"[{k}] failed    {job['id']}: {e}")
+                        print(f"[{k}] failed    {job['id']}: {e} (not started again on this computer until a restart)")
+                        failed_here.add(job["id"])
                         continue
                     finish(job, verify, metrics, seconds, k)
                 if broken:

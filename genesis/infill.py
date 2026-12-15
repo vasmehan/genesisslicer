@@ -167,6 +167,10 @@ def stress_line_infill(field, region, d_sep, families=(1, 2), h=0.3, min_len=3.0
         # first seed: the point of highest stress inside the region
         pts = np.array(region.representative_point().coords)
         grid = _sample_region(region, d_sep)
+        if not len(grid):
+            # the spacing is wider than the part is thick: no sample point falls inside,
+            # so start from a point that is surely inside (this used to stop the job with an IndexError)
+            grid = np.round(pts[:1], 6) if field.stable else pts[:1]
         vm = field.vm(grid)
         order = np.argsort(-np.nan_to_num(vm), kind="stable" if field.stable else None)
         first = grid[order[0]]
