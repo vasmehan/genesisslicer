@@ -1,0 +1,43 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "redo12-tensile-12-tm50-w3-s750-m50",
+    "batch": "redo12",
+    "part": "tensile",
+    "infill_pct": 12,
+    "load_angle_deg": -50,
+    "walls": 3,
+    "grid_spacing_mm": 7.5,
+    "max_triangle_area_mm2": 0.5,
+    "engine": 3,
+    "shift": 0.75,
+    "replaces": [
+      "explore98-tensile-12-tm50-w3-s750-m50"
+    ]
+  },
+  "metrics": {
+    "elements": 18005,
+    "peak_stress_mpa": 626.7,
+    "grid_length_mm": 501.2,
+    "stress_length_mm": 495.0,
+    "length_diff_pct": -1.2,
+    "stress_line_spacing_mm": 7.46,
+    "grid_alignment_pct": 50.5,
+    "stress_alignment_pct": 83.7,
+    "gain_pts": 33.2,
+    "trimmed_mm": 0.0
+  },
+  "contributor": "vasmehan",
+  "seconds": 12.8,
+  "code_version": "37e2007a2",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-15T18:13:24Z",
+  "sha256": "ca453d9c7e86491e9238b3009540eedab7228ada054c40adb43da3bd49c81227"
+}
