@@ -66,6 +66,9 @@ def _in_open_pulls():
     return out
 
 
+PER_PULL = 500   # files in one pull request; the check turns down more than 600
+
+
 def submit(dry_run=False, quiet=False, quiet_ok=False, min_files=0):
     say = (lambda *a: None) if quiet else print
     if not (ROOT / ".git").exists():
@@ -108,6 +111,15 @@ def submit(dry_run=False, quiet=False, quiet_ok=False, min_files=0):
             say("Nothing new to send: every result here is already in the project or waiting in a pull request."
                 if not files else f"{len(files)} new file(s); sending when there are {min_files}.")
         return 0
+    # The check takes at most MAX_FILES files per pull request (pool/automerge.py), so a long backlog
+    # goes out as several pull requests instead of one that is turned down.
+    for i in range(0, len(files), PER_PULL):
+        _send(files[i:i + PER_PULL], base, login, sent, say, dry_run, quiet_ok, part=i // PER_PULL)
+    return 0
+
+
+def _send(files, base, login, sent, say, dry_run, quiet_ok, part=0):
+    """Commit these files on top of main and open one pull request for them."""
     n_res = sum(f.startswith("pool/results/") for f in files)
     n_chk = len(files) - n_res
     say(f"Sending {n_res} result(s) and {n_chk} check(s) as {login}.")
@@ -124,12 +136,12 @@ def submit(dry_run=False, quiet=False, quiet_ok=False, min_files=0):
         msg = f"Pool results from {login}: {n_res} result(s), {n_chk} check(s)"
         commit = run(["git", "commit-tree", tree, "-p", base, "-m", msg], env=env)
 
-    branch = f"pool-{login}-{datetime.datetime.now(datetime.timezone.utc):%Y%m%d-%H%M%S}"   # one branch per send
+    branch = f"pool-{login}-{datetime.datetime.now(datetime.timezone.utc):%Y%m%d-%H%M%S}" + (f"-{part + 1}" if part else "")   # one branch per send; parts sent in the same second get their own
     can_push = run(["gh", "api", f"repos/{REPO}", "--jq", ".permissions.push"], check=False) == "true"
     target = REPO if can_push else f"{login}/{REPO.split('/')[1]}"
     if dry_run:
         say(f"Dry run: would push {len(files)} file(s) to {target} branch {branch} and open a pull request. Nothing sent.")
-        return 0
+        return
     if not can_push:
         say("Making your copy (fork) of the project on GitHub, if you don't have one yet ...")
         run(["gh", "repo", "fork", REPO, "--clone=false"], check=False)
@@ -150,7 +162,6 @@ def submit(dry_run=False, quiet=False, quiet_ok=False, min_files=0):
     if not quiet_ok:
         say("Within a few minutes GitHub runs every job again. The results that come out the same are published by themselves\n"
                 "and appear on https://genesisslicer.com/results/#pool with your name. Thank you!")
-    return 0
 
 
 def main():
