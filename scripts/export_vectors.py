@@ -28,6 +28,8 @@ import argparse, csv, json, os, pathlib, sys
 os.environ.setdefault("OPENBLAS_CORETYPE", "Haswell")
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
+# Saved simulations (genesis/fea.py): shared with the compute pool, same numbers, much less memory.
+os.environ.setdefault("GENESIS_FEA_CACHE", str(pathlib.Path(__file__).resolve().parents[1] / "cache" / "fea"))
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 

@@ -4,3 +4,4 @@ __pycache__/
 .DS_Store
 pool/.sent.json
 pool/aside/
+cache/

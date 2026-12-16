@@ -23,6 +23,9 @@ import os
 # One maths thread per job: with several jobs side by side, more threads only slow each other down.
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
+# Each simulation is saved once (compressed) and reused by every job that shares it: same numbers, far less
+# memory and time for big jobs. Set GENESIS_FEA_CACHE to another folder, or to nothing to turn it off.
+os.environ.setdefault("GENESIS_FEA_CACHE", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cache", "fea"))
 
 import argparse, json, random, re, subprocess, sys, time, pathlib
 
@@ -66,10 +69,13 @@ def _safe(name):
     return re.sub(r"[^A-Za-z0-9_-]", "-", name or "anonymous")[:39] or "anonymous"
 
 
-def _work(job):
-    """Runs in a worker process."""
+def _work(job, measure=False):
+    """Runs in a worker process. measure: the job has the process to itself, so its peak memory is the job's."""
     metrics, seconds = run_job(job)
-    return job, metrics, seconds
+    if measure:
+        from memory import peak_gb
+        return job, metrics, seconds, peak_gb()
+    return job, metrics, seconds, None
 
 
 def _describe(job):
@@ -224,8 +230,8 @@ def _git_pull():
         return "could not run git"
 
 
-def _save(job, metrics, seconds, verify, args, me):
-    rec = record(job, metrics, seconds, args.name)
+def _save(job, metrics, seconds, verify, args, me, peak=None):
+    rec = record(job, metrics, seconds, args.name, peak_ram_gb=peak)
     line = (f"{seconds:5.1f} s   grid {metrics['grid_alignment_pct']:4.1f}% -> stress lines {metrics['stress_alignment_pct']:4.1f}%   "
             f"({metrics['gain_pts']:+.1f} points, same plastic {metrics['length_diff_pct']:+.1f}%)")
     match = None
@@ -385,7 +391,7 @@ def main():
         print(f"[{n}] started   {tag}{_describe(job)}")
         if _is_heavy(job):                # a process of its own that ends with the job: its memory comes back at once
             ex = ProcessPoolExecutor(max_workers=1)
-            fut = ex.submit(_work, job)
+            fut = ex.submit(_work, job, True)
             own[fut] = ex
         else:
             fut = pool.submit(_work, job)
@@ -402,9 +408,9 @@ def main():
             too_big.add(job["id"])
             print(f"[{k}] out of memory again: {job['id']}; left for a computer with more memory")
 
-    def finish(job, verify, metrics, seconds, k=None):
+    def finish(job, verify, metrics, seconds, k=None, peak=None):
         nonlocal jobs_done, checks_done, agree, cpu
-        line, match = _save(job, metrics, seconds, verify, args, me)
+        line, match = _save(job, metrics, seconds, verify, args, me, peak)
         cpu += seconds
         fresh["since"] += 1
         if verify:
@@ -444,7 +450,7 @@ def main():
                     retry.pop(0)
                     res = start(job, verify)
                     if res is not None:
-                        finish(job, verify, res[1], res[2])
+                        finish(job, verify, res[1], res[2], peak=res[3])
                     continue
             if want > 0 and retry:
                 want = 0                          # let memory free up for the retry first
@@ -467,7 +473,7 @@ def main():
                         said_checks = True
                     res = start(job, verify)
                     if res is not None:
-                        finish(job, verify, res[1], res[2])
+                        finish(job, verify, res[1], res[2], peak=res[3])
             if running:
                 from concurrent.futures import wait, FIRST_COMPLETED
                 ready, _ = wait(list(running), timeout=5, return_when=FIRST_COMPLETED)
@@ -476,7 +482,7 @@ def main():
                     job, verify, k = running.pop(fut)
                     ex = own.pop(fut, None)
                     try:
-                        _, metrics, seconds = fut.result()
+                        _, metrics, seconds, peak = fut.result()
                     except BrokenProcessPool:
                         # the system stopped a worker, almost always because memory ran out
                         broken = broken or ex is None   # a job in a process of its own takes nothing else down
@@ -492,7 +498,7 @@ def main():
                     finally:
                         if ex is not None:
                             ex.shutdown(wait=False)
-                    finish(job, verify, metrics, seconds, k)
+                    finish(job, verify, metrics, seconds, k, peak)
                 if broken:
                     lost = [j["id"] for f, (j, _, _) in running.items() if f not in own]
                     print("The computer ran out of memory and stopped a worker. Restarting the workers; "

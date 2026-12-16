@@ -55,6 +55,36 @@ def ram_gb():
     return None, None
 
 
+def peak_gb():
+    """Most memory this process has used so far, in GB (None if it can't be read)."""
+    try:
+        if sys.platform.startswith("win"):
+            import ctypes
+            from ctypes import wintypes
+
+            class PMC(ctypes.Structure):
+                _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                            ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                            ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                            ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                            ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+            m = PMC()
+            m.cb = ctypes.sizeof(PMC)
+            k32 = ctypes.windll.kernel32
+            k32.GetCurrentProcess.restype = wintypes.HANDLE
+            info = k32.K32GetProcessMemoryInfo          # 64-bit process handle: the types must be given
+            info.argtypes = [wintypes.HANDLE, ctypes.POINTER(PMC), wintypes.DWORD]
+            info.restype = wintypes.BOOL
+            if not info(k32.GetCurrentProcess(), ctypes.byref(m), m.cb):
+                return None
+            return round(max(m.PeakWorkingSetSize, m.PeakPagefileUsage) / 2**30, 2)
+        import resource
+        r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return round(r / (2**30 if sys.platform == "darwin" else 2**20), 2)   # bytes on macOS, KB elsewhere
+    except Exception:
+        return None
+
+
 def out_of_memory(exc):
     """True when a task failed for lack of memory, not because of a fault in the task itself."""
     return isinstance(exc, (MemoryError, BrokenProcessPool)) or "MemoryError" in repr(exc)
