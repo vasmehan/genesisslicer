@@ -12,6 +12,10 @@ Exit code 1 if anything fails.
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
+# Same numbers on every computer: OpenBLAS (under numpy) picks its maths kernel by processor, and the
+# AVX-512 kernels add up in a different order, which moves the stress lines on curved edges (hook).
+# Haswell kernels run on every processor with AVX2 and give what ryzen9 (Zen 2) gives anyway.
+os.environ.setdefault("OPENBLAS_CORETYPE", "Haswell")
 import argparse, hashlib, json, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from pooljob import POOL, FORMAT, CI_RAM_GB, all_jobs, run_job, compare
