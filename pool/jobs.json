@@ -13,7 +13,8 @@
     "sweep11",
     "redo8",
     "redo10",
-    "redo12"
+    "redo12",
+    "redoblas"
   ],
   "batches": [
     {
@@ -460307,6 +460308,2298 @@
           "shift": 0.75,
           "replaces": [
             "explore88-tensile-12-tp90-w4-s750-m50"
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "redoblas",
+      "engine": 2,
+      "title": "Same numbers on every computer: 155 results again",
+      "notes": "Results that no longer reproduce once every computer uses OpenBLAS's Haswell kernels (PR #744): made and checked before that on processors with AVX-512, where the stress lines on curved edges (mostly the hook) land a little differently. Each runs again with the same settings and engine; each result replaces the earlier one it names. Simulation only.",
+      "jobs": [
+        {
+          "id": "redoblas-hook-15-tm40-w4-s250-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 15,
+          "load_angle_deg": -40,
+          "walls": 4,
+          "grid_spacing_mm": 6.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore1-hook-15-tm40-w4-s250-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm40-w2-s750-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -40,
+          "walls": 2,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore1-hook-20-tm40-w2-s750-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm20-w2-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -20,
+          "walls": 2,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore1-hook-35-tm20-w2-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-45-tm25-w4-s500-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 45,
+          "load_angle_deg": -25,
+          "walls": 4,
+          "grid_spacing_mm": 2.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore1-hook-45-tm25-w4-s500-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-45-tm70-w4-s500-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 45,
+          "load_angle_deg": -70,
+          "walls": 4,
+          "grid_spacing_mm": 2.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore1-hook-45-tm70-w4-s500-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-50-tm75-w1-s750-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 50,
+          "load_angle_deg": -75,
+          "walls": 1,
+          "grid_spacing_mm": 1.8,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore1-hook-50-tm75-w1-s750-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-55-tm55-w2-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 55,
+          "load_angle_deg": -55,
+          "walls": 2,
+          "grid_spacing_mm": 1.64,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore1-hook-55-tm55-w2-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm20-w4-s0-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -20,
+          "walls": 4,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore10-hook-30-tm20-w4-s0-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-50-tm40-w2-s0-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 50,
+          "load_angle_deg": -40,
+          "walls": 2,
+          "grid_spacing_mm": 1.8,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore10-hook-50-tm40-w2-s0-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-60-tm25-w3-s0-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 60,
+          "load_angle_deg": -25,
+          "walls": 3,
+          "grid_spacing_mm": 1.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore10-hook-60-tm25-w3-s0-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm25-w3-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -25,
+          "walls": 3,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore13-hook-30-tm25-w3-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm85-w2-s0-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -85,
+          "walls": 2,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore13-hook-40-tm85-w2-s0-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-45-tm30-w1-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 45,
+          "load_angle_deg": -30,
+          "walls": 1,
+          "grid_spacing_mm": 2.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore13-hook-45-tm30-w1-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-45-tm65-w3-s250-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 45,
+          "load_angle_deg": -65,
+          "walls": 3,
+          "grid_spacing_mm": 2.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore13-hook-45-tm65-w3-s250-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-55-tm50-w4-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 55,
+          "load_angle_deg": -50,
+          "walls": 4,
+          "grid_spacing_mm": 1.64,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore13-hook-55-tm50-w4-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-tensile-25-tp80-w4-s0-m50",
+          "batch": "redoblas",
+          "part": "tensile",
+          "infill_pct": 25,
+          "load_angle_deg": 80,
+          "walls": 4,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore13-tensile-25-tp80-w4-s0-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tm10-w2-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": -10,
+          "walls": 2,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore14-hook-18-tm10-w2-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tm40-w2-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": -40,
+          "walls": 2,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore14-hook-18-tm40-w2-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tm85-w2-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": -85,
+          "walls": 2,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore14-hook-18-tm85-w2-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm20-w4-s0-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -20,
+          "walls": 4,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore14-hook-20-tm20-w4-s0-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm40-w2-s0-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -40,
+          "walls": 2,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore14-hook-35-tm40-w2-s0-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm20-w3-s250-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -20,
+          "walls": 3,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore14-hook-40-tm20-w3-s250-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-55-tm15-w2-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 55,
+          "load_angle_deg": -15,
+          "walls": 2,
+          "grid_spacing_mm": 1.64,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore14-hook-55-tm15-w2-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-55-tm60-w2-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 55,
+          "load_angle_deg": -60,
+          "walls": 2,
+          "grid_spacing_mm": 1.64,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore14-hook-55-tm60-w2-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-60-tm10-w4-s0-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 60,
+          "load_angle_deg": -10,
+          "walls": 4,
+          "grid_spacing_mm": 1.5,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore14-hook-60-tm10-w4-s0-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-15-tm5-w1-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 15,
+          "load_angle_deg": -5,
+          "walls": 1,
+          "grid_spacing_mm": 6.0,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore16-hook-15-tm5-w1-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm85-w1-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -85,
+          "walls": 1,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore16-hook-20-tm85-w1-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm15-w4-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -15,
+          "walls": 4,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore16-hook-40-tm15-w4-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-45-tm20-w4-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 45,
+          "load_angle_deg": -20,
+          "walls": 4,
+          "grid_spacing_mm": 2.0,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore16-hook-45-tm20-w4-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-50-tm15-w2-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 50,
+          "load_angle_deg": -15,
+          "walls": 2,
+          "grid_spacing_mm": 1.8,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore16-hook-50-tm15-w2-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm25-w2-s250-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -25,
+          "walls": 2,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore27-hook-30-tm25-w2-s250-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm20-w3-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -20,
+          "walls": 3,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore27-hook-35-tm20-w3-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-45-tm20-w1-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 45,
+          "load_angle_deg": -20,
+          "walls": 1,
+          "grid_spacing_mm": 2.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore27-hook-45-tm20-w1-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm5-w3-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -5,
+          "walls": 3,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore28-hook-30-tm5-w3-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm85-w4-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -85,
+          "walls": 4,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore28-hook-30-tm85-w4-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm30-w4-s500-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -30,
+          "walls": 4,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore28-hook-35-tm30-w4-s500-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm20-w1-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -20,
+          "walls": 1,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore28-hook-40-tm20-w1-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-55-t0-w1-s250-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 55,
+          "load_angle_deg": 0,
+          "walls": 1,
+          "grid_spacing_mm": 1.64,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore28-hook-55-t0-w1-s250-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm30-w1-s0-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -30,
+          "walls": 1,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore29-hook-20-tm30-w1-s0-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm10-w4-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -10,
+          "walls": 4,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore29-hook-25-tm10-w4-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm15-w2-s0-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -15,
+          "walls": 2,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore29-hook-30-tm15-w2-s0-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm35-w3-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -35,
+          "walls": 3,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore29-hook-30-tm35-w3-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm10-w3-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -10,
+          "walls": 3,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore29-hook-35-tm10-w3-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tp10-w4-s250-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": 10,
+          "walls": 4,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore29-hook-40-tp10-w4-s250-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-50-tm5-w2-s750-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 50,
+          "load_angle_deg": -5,
+          "walls": 2,
+          "grid_spacing_mm": 1.8,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore29-hook-50-tm5-w2-s750-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm35-w2-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -35,
+          "walls": 2,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore3-hook-30-tm35-w2-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm55-w4-s500-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -55,
+          "walls": 4,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore3-hook-40-tm55-w4-s500-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-50-tm50-w1-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 50,
+          "load_angle_deg": -50,
+          "walls": 1,
+          "grid_spacing_mm": 1.8,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore3-hook-50-tm50-w1-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-50-tm55-w2-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 50,
+          "load_angle_deg": -55,
+          "walls": 2,
+          "grid_spacing_mm": 1.8,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore3-hook-50-tm55-w2-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-55-tm65-w4-s0-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 55,
+          "load_angle_deg": -65,
+          "walls": 4,
+          "grid_spacing_mm": 1.64,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore3-hook-55-tm65-w4-s0-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-60-tm25-w3-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 60,
+          "load_angle_deg": -25,
+          "walls": 3,
+          "grid_spacing_mm": 1.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore3-hook-60-tm25-w3-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tm30-w1-s0-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": -30,
+          "walls": 1,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore30-hook-18-tm30-w1-s0-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm30-w4-s500-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -30,
+          "walls": 4,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore30-hook-30-tm30-w4-s500-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm20-w1-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -20,
+          "walls": 1,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore30-hook-35-tm20-w1-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm85-w3-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -85,
+          "walls": 3,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore30-hook-35-tm85-w3-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tp10-w4-s250-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": 10,
+          "walls": 4,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore30-hook-35-tp10-w4-s250-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm15-w3-s0-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -15,
+          "walls": 3,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore30-hook-40-tm15-w3-s0-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm75-w3-s0-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -75,
+          "walls": 3,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore30-hook-40-tm75-w3-s0-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-50-t0-w1-s250-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 50,
+          "load_angle_deg": 0,
+          "walls": 1,
+          "grid_spacing_mm": 1.8,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore30-hook-50-t0-w1-s250-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-55-tm10-w2-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 55,
+          "load_angle_deg": -10,
+          "walls": 2,
+          "grid_spacing_mm": 1.64,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore30-hook-55-tm10-w2-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-55-tm40-w2-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 55,
+          "load_angle_deg": -40,
+          "walls": 2,
+          "grid_spacing_mm": 1.64,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore30-hook-55-tm40-w2-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-60-tm15-w2-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 60,
+          "load_angle_deg": -15,
+          "walls": 2,
+          "grid_spacing_mm": 1.5,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore30-hook-60-tm15-w2-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-60-tm20-w3-s500-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 60,
+          "load_angle_deg": -20,
+          "walls": 3,
+          "grid_spacing_mm": 1.5,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore30-hook-60-tm20-w3-s500-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm10-w4-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -10,
+          "walls": 4,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore31-hook-20-tm10-w4-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm15-w2-s0-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -15,
+          "walls": 2,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore31-hook-25-tm15-w2-s0-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm85-w3-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -85,
+          "walls": 3,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore31-hook-30-tm85-w3-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm15-w3-s0-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -15,
+          "walls": 3,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore31-hook-35-tm15-w3-s0-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm20-w4-s250-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -20,
+          "walls": 4,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore31-hook-35-tm20-w4-s250-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm55-w1-s500-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -55,
+          "walls": 1,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore31-hook-40-tm55-w1-s500-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-55-tm20-w1-s0-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 55,
+          "load_angle_deg": -20,
+          "walls": 1,
+          "grid_spacing_mm": 1.64,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore31-hook-55-tm20-w1-s0-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-55-tm20-w3-s500-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 55,
+          "load_angle_deg": -20,
+          "walls": 3,
+          "grid_spacing_mm": 1.64,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore31-hook-55-tm20-w3-s500-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-60-t0-w4-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 60,
+          "load_angle_deg": 0,
+          "walls": 4,
+          "grid_spacing_mm": 1.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore31-hook-60-t0-w4-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-60-tm15-w4-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 60,
+          "load_angle_deg": -15,
+          "walls": 4,
+          "grid_spacing_mm": 1.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore31-hook-60-tm15-w4-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-60-tm75-w2-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 60,
+          "load_angle_deg": -75,
+          "walls": 2,
+          "grid_spacing_mm": 1.5,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore31-hook-60-tm75-w2-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-15-tm10-w2-s750-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 15,
+          "load_angle_deg": -10,
+          "walls": 2,
+          "grid_spacing_mm": 6.0,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore4-hook-15-tm10-w2-s750-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tm35-w1-s250-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": -35,
+          "walls": 1,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore4-hook-18-tm35-w1-s250-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tp10-w3-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": 10,
+          "walls": 3,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore4-hook-18-tp10-w3-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm50-w2-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -50,
+          "walls": 2,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore4-hook-25-tm50-w2-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm25-w4-s500-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -25,
+          "walls": 4,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore4-hook-35-tm25-w4-s500-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm25-w2-s0-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -25,
+          "walls": 2,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore8-hook-20-tm25-w2-s0-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm40-w2-s0-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -40,
+          "walls": 2,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore8-hook-20-tm40-w2-s0-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm70-w4-s500-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -70,
+          "walls": 4,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore8-hook-25-tm70-w4-s500-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm5-w1-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -5,
+          "walls": 1,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore8-hook-35-tm5-w1-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-50-t0-w3-s500-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 50,
+          "load_angle_deg": 0,
+          "walls": 3,
+          "grid_spacing_mm": 1.8,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore8-hook-50-t0-w3-s500-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm25-w4-s500-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -25,
+          "walls": 4,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore9-hook-20-tm25-w4-s500-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm15-w1-s750-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -15,
+          "walls": 1,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore9-hook-25-tm15-w1-s750-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm10-w2-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -10,
+          "walls": 2,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore9-hook-30-tm10-w2-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm40-w2-s750-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -40,
+          "walls": 2,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore9-hook-30-tm40-w2-s750-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm5-w1-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -5,
+          "walls": 1,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore9-hook-30-tm5-w1-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm65-w4-s0-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -65,
+          "walls": 4,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore9-hook-35-tm65-w4-s0-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm10-w1-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -10,
+          "walls": 1,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore9-hook-40-tm10-w1-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm25-w3-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -25,
+          "walls": 3,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore9-hook-40-tm25-w3-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm40-w1-s250-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -40,
+          "walls": 1,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore9-hook-40-tm40-w1-s250-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tp20-w3-s750-m30",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": 20,
+          "walls": 3,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "explore9-hook-40-tp20-w3-s750-m30"
+          ]
+        },
+        {
+          "id": "redoblas-hook-45-tm20-w2-s250-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 45,
+          "load_angle_deg": -20,
+          "walls": 2,
+          "grid_spacing_mm": 2.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "explore9-hook-45-tm20-w2-s250-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-50-tm10-w2-s0-m50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 50,
+          "load_angle_deg": -10,
+          "walls": 2,
+          "grid_spacing_mm": 1.8,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0,
+          "replaces": [
+            "explore9-hook-50-tm10-w2-s0-m50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-60-tm15-w4-s500-m20",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 60,
+          "load_angle_deg": -15,
+          "walls": 4,
+          "grid_spacing_mm": 1.5,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "explore9-hook-60-tm15-w4-s500-m20"
+          ]
+        },
+        {
+          "id": "redoblas-hook-15-tm30-m05-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 15,
+          "load_angle_deg": -30,
+          "grid_spacing_mm": 6.0,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep10-hook-15-tm30-m05-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm30-m05-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -30,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep10-hook-20-tm30-m05-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm30-m05-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -30,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep10-hook-25-tm30-m05-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm15-m02-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -15,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.2,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep10-hook-35-tm15-m02-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm30-m05-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -30,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.5,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep10-hook-35-tm30-m05-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tm50-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": -50,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep11-hook-18-tm50-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tm65-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": -65,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep11-hook-18-tm65-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tm65-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": -65,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep11-hook-18-tm65-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm25-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -25,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep11-hook-20-tm25-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm25-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -25,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep11-hook-20-tm25-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm25-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -25,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep11-hook-25-tm25-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm65-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -65,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep11-hook-25-tm65-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm65-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -65,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep11-hook-30-tm65-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm25-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -25,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep11-hook-35-tm25-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm65-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -65,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep11-hook-35-tm65-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm70-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -70,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep11-hook-35-tm70-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm70-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -70,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep11-hook-35-tm70-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm65-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -65,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep11-hook-40-tm65-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-15-t0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 15,
+          "load_angle_deg": 0,
+          "grid_spacing_mm": 6.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "replaces": [
+            "sweep2-hook-15-t0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-t0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": 0,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "replaces": [
+            "sweep2-hook-18-t0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-15-tm15-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 15,
+          "load_angle_deg": -15,
+          "grid_spacing_mm": 6.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep5-hook-15-tm15-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-15-tm15-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 15,
+          "load_angle_deg": -15,
+          "grid_spacing_mm": 6.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep5-hook-15-tm15-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-t0-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": 0,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep5-hook-18-t0-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-t0-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": 0,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep5-hook-20-t0-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm15-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -15,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep5-hook-20-tm15-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-t0-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": 0,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep5-hook-25-t0-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm15-s25",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -15,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "sweep5-hook-30-tm15-s25"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-t0-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": 0,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep5-hook-40-t0-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm15-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -15,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep5-hook-40-tm15-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-15-tm15-w3-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 15,
+          "load_angle_deg": -15,
+          "walls": 3,
+          "grid_spacing_mm": 6.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep6-hook-15-tm15-w3-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-15-tm15-w3-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 15,
+          "load_angle_deg": -15,
+          "walls": 3,
+          "grid_spacing_mm": 6.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep6-hook-15-tm15-w3-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-t0-w3-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": 0,
+          "walls": 3,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep6-hook-18-t0-w3-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-t0-w4-s25",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": 0,
+          "walls": 4,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "sweep6-hook-20-t0-w4-s25"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm15-w4-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -15,
+          "walls": 4,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep6-hook-20-tm15-w4-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm15-w4-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -15,
+          "walls": 4,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep6-hook-20-tm15-w4-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-t0-w1-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": 0,
+          "walls": 1,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep6-hook-25-t0-w1-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-t0-w3-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": 0,
+          "walls": 3,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep6-hook-25-t0-w3-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm15-w3-s25",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -15,
+          "walls": 3,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "sweep6-hook-25-tm15-w3-s25"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm15-w4-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -15,
+          "walls": 4,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep6-hook-25-tm15-w4-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-t0-w4-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": 0,
+          "walls": 4,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep6-hook-30-t0-w4-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm15-w4-s25",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -15,
+          "walls": 4,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "sweep6-hook-30-tm15-w4-s25"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-t0-w4-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": 0,
+          "walls": 4,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep6-hook-35-t0-w4-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm15-w3-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -15,
+          "walls": 3,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep6-hook-35-tm15-w3-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-t0-w3-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": 0,
+          "walls": 3,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep6-hook-40-t0-w3-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-t0-w4-s25",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": 0,
+          "walls": 4,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "sweep6-hook-40-t0-w4-s25"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-t0-w4-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": 0,
+          "walls": 4,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep6-hook-40-t0-w4-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm15-w4-s25",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -15,
+          "walls": 4,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "sweep6-hook-40-tm15-w4-s25"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm15-w4-s50",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -15,
+          "walls": 4,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.5,
+          "replaces": [
+            "sweep6-hook-40-tm15-w4-s50"
+          ]
+        },
+        {
+          "id": "redoblas-hook-15-tm60-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 15,
+          "load_angle_deg": -60,
+          "grid_spacing_mm": 6.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep8-hook-15-tm60-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tm60-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": -60,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep8-hook-18-tm60-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-18-tm60-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 18,
+          "load_angle_deg": -60,
+          "grid_spacing_mm": 5.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep8-hook-18-tm60-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-20-tm60-s25",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 20,
+          "load_angle_deg": -60,
+          "grid_spacing_mm": 4.5,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "sweep8-hook-20-tm60-s25"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm60-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -60,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep8-hook-25-tm60-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm60-s25",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -60,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.25,
+          "replaces": [
+            "sweep8-hook-25-tm60-s25"
+          ]
+        },
+        {
+          "id": "redoblas-hook-25-tm60-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 25,
+          "load_angle_deg": -60,
+          "grid_spacing_mm": 3.6,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep8-hook-25-tm60-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-30-tm60-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 30,
+          "load_angle_deg": -60,
+          "grid_spacing_mm": 3.0,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep8-hook-30-tm60-s75"
+          ]
+        },
+        {
+          "id": "redoblas-hook-35-tm60-s0",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 35,
+          "load_angle_deg": -60,
+          "grid_spacing_mm": 2.57,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.0,
+          "replaces": [
+            "sweep8-hook-35-tm60-s0"
+          ]
+        },
+        {
+          "id": "redoblas-hook-40-tm60-s75",
+          "batch": "redoblas",
+          "part": "hook",
+          "infill_pct": 40,
+          "load_angle_deg": -60,
+          "grid_spacing_mm": 2.25,
+          "max_triangle_area_mm2": 0.3,
+          "engine": 2,
+          "shift": 0.75,
+          "replaces": [
+            "sweep8-hook-40-tm60-s75"
           ]
         }
       ]

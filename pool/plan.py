@@ -199,9 +199,12 @@ def _skip(lv, q, fixed):
 
 
 def fixed_keys(d):
-    """Combinations the fixed batches already ran (engine 2, no extra refinement)."""
+    """Combinations the fixed batches already ran (engine 2, no extra refinement). redoblas only runs
+    earlier jobs again, so it adds none: with it, the explore batches would lose those jobs."""
     out = set()
     for b in d["batches"]:
+        if b["batch"] in FIXUP:
+            continue
         for j in b["jobs"]:
             if j.get("engine") == 2 and not j.get("refine"):
                 out.add(_key(j["part"], j["infill_pct"], j.get("load_angle_deg", 0), j.get("walls", 2),
@@ -332,6 +335,16 @@ def redo_more(full, pct):
 
 REDO_ORDER = ["redo8"] + [f"redo{p}" for p in REDO_MORE]
 
+# Results that came out different once every computer used the same maths kernels (16 Dec 2026, PR #744):
+# OpenBLAS picks its kernels by processor, and on processors with AVX-512 (some home computers, GitHub's
+# check computers) the stress field differs in its last digits, enough for engine 2's rounding to go the
+# other way at some points, and the stress lines on curved edges, mostly the hook, come out different. Results
+# made and checked that way before PR #744 passed their check, but no longer reproduce. redoblas runs each
+# of them once more with the same settings and engine; each job names the result it replaces. It holds
+# only results that still count (not already replaced by redo8/10/12), and it is stored in pool/jobs.json
+# as it is, not worked out here.
+FIXUP = ["redoblas"]
+
 
 def next_redo(full, have):
     """The next redo batch that is not open yet, or None."""
@@ -369,13 +382,15 @@ def plan_size(d=None):
     fixed = fixed_keys(d)
     explore = sum(sum(1 for p in range(_level_size(lv)) if not _skip(lv, _point(lv, p), fixed))
                   for lv in range(EXPLORE_LEVELS))
-    return phase_total(d) + explore + redo_size(d)
+    fixup = sum(len(b["jobs"]) for b in d["batches"] if b["batch"] in FIXUP)
+    return phase_total(d) + explore + redo_size(d) + fixup
 
 
 def in_plan(job_id):
-    """True if a job id belongs to the simulation phase plan (fixed batches, explore batches, the redo batches)."""
+    """True if a job id belongs to the simulation phase plan (fixed batches, explore batches, the redo batches,
+    the redoblas batch)."""
     b = job_id.split("-")[0]
-    return b in PHASE or b.startswith("explore") or b in REDO_ORDER
+    return b in PHASE or b.startswith("explore") or b in REDO_ORDER or b in FIXUP
 
 
 def extend(path=POOL / "jobs.json", most=5):

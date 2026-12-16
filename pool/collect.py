@@ -34,7 +34,8 @@ def main():
 
     # A result too big for GitHub's check computers counts only once someone else's check matches it.
     jobs_by_id = all_jobs()
-    # A result at 8%, 10% or 12% made with engine 2 is replaced once its redo result (engine 3) is in:
+    # A result is replaced once the result of the redo job that names it is in (redo8/10/12: engine 3; redoblas:
+    # the same settings with the same maths kernels everywhere):
     # it stays in the files and the gallery, but no longer counts in averages and statistics.
     for old, new in replaced_ids(jobs_by_id).items():
         if old in done and new in done:
@@ -90,7 +91,7 @@ def main():
            # the whole simulation phase: fixed batches plus every explore batch still to come
            "plan_total": plan_size(),
            "plan_done": sum(1 for jid in done if in_plan(jid)),
-           # results made with engine 2 that a redo result (engine 3) has replaced
+           # results that a redo result has replaced
            "superseded": sum(1 for d in done.values() if d.get("superseded_by")),
            "last_result_utc": max((d.get("finished_utc") or "" for d in done.values()), default=""),
            "updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
