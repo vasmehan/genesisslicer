@@ -16,6 +16,9 @@ concurrency:
   group: thumbs
   cancel-in-progress: false
 
+env:
+  OPENBLAS_CORETYPE: Haswell   # same numbers on every machine (see pool/run.py)
+
 jobs:
   draw:
     runs-on: ubuntu-latest

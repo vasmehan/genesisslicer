@@ -3,7 +3,11 @@
 Usage: python scripts/run_all.py
 Writes parts/*.stl, results/*.png, results/results.json and results/index.html.
 """
-import json, sys, time, datetime, pathlib
+import json, os, sys, time, datetime, pathlib
+# Same numbers on every computer: OpenBLAS (under numpy) picks its maths kernel by processor, and the
+# AVX-512 kernels add up in a different order, which moves the stress lines on curved edges (hook).
+# Haswell kernels run on every processor with AVX2 and give what ryzen9 (Zen 2) gives anyway.
+os.environ.setdefault("OPENBLAS_CORETYPE", "Haswell")
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
