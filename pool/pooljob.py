@@ -159,7 +159,7 @@ def run_job(job):
     return metrics, round(time.time() - t0, 1)
 
 
-def record(job, metrics, seconds, name):
+def record(job, metrics, seconds, name, peak_ram_gb=None):
     import numpy, scipy
     body = {"format": FORMAT, "job": job, "metrics": metrics}
     digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
@@ -170,6 +170,7 @@ def record(job, metrics, seconds, name):
             "environment": {"python": platform.python_version(), "numpy": numpy.__version__, "scipy": scipy.__version__,
                             "os": platform.system(), "machine": platform.machine()},
             "ai_tokens": 0,
+            **({"peak_ram_gb": peak_ram_gb} if peak_ram_gb is not None else {}),   # measured; not part of the result checked
             "finished_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "sha256": digest}
 

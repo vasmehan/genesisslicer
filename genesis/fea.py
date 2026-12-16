@@ -71,3 +71,60 @@ def simulate(part, verts, tris, material=PLA):
         "max_vm": float(vm.max()), "p99_vm": float(np.percentile(vm, 99)),
         "max_disp": float(disp.max()),
     }
+
+
+# ---------------------------------------------------------------------------------------------
+# Saved simulations
+#
+# The simulation is the step that needs the most memory and time, and it depends only on the part
+# (shape, supports, load and its angle), the mesh and the material, not on the infill. Many jobs share
+# one: every density, wall count and line shift of a part, load angle and mesh. simulate_cached() saves
+# each simulation once, compressed (numpy's zip format), and later jobs load it instead of solving again.
+# The numbers loaded are exactly the ones saved, so results are the same either way.
+#
+# Off unless the folder is given (argument or GENESIS_FEA_CACHE). The compute pool turns it on; the
+# check on GitHub leaves it off, so it always solves from scratch.
+
+_ARRAYS = ("u", "ux", "uy", "sxx", "syy", "sxy", "s1", "s2", "vm", "theta1", "centroids")
+_SCALARS = ("max_vm", "p99_vm", "max_disp")
+
+
+def _cache_key(part, verts, tris, material):
+    import hashlib, pathlib, pickle
+    h = hashlib.sha256()
+    h.update(pathlib.Path(__file__).read_bytes())            # this file's code: a change here starts afresh
+    h.update(pickle.dumps((part, sorted(material.items())), protocol=4))
+    h.update(np.ascontiguousarray(verts, dtype=np.float64).tobytes())
+    h.update(np.ascontiguousarray(tris, dtype=np.int64).tobytes())
+    return h.hexdigest()[:32]
+
+
+def simulate_cached(part, verts, tris, material=PLA, cache_dir=None):
+    import os, pathlib
+    folder = cache_dir or os.environ.get("GENESIS_FEA_CACHE")
+    if not folder:
+        return simulate(part, verts, tris, material)
+    try:
+        key = _cache_key(part, verts, tris, material)
+    except Exception:                                       # a part that can't be hashed: just solve
+        return simulate(part, verts, tris, material)
+    path = pathlib.Path(folder) / f"{part.key}-{key}.npz"
+    if path.exists():
+        try:
+            with np.load(path) as d:
+                sim = {k: d[k] for k in _ARRAYS}
+                sim.update({k: float(d[k]) for k in _SCALARS})
+                sim["mesh"] = MeshTri(d["p"].copy(), d["t"].copy())
+            return sim
+        except Exception:                                   # unreadable (cut short, older format): solve again
+            pass
+    sim = simulate(part, verts, tris, material)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f"{path.stem}.{os.getpid()}.tmp.npz")
+        np.savez_compressed(tmp, p=sim["mesh"].p, t=sim["mesh"].t,
+                            **{k: sim[k] for k in _ARRAYS}, **{k: np.float64(sim[k]) for k in _SCALARS})
+        os.replace(tmp, path)                               # whole file or nothing, even with workers side by side
+    except OSError:
+        pass                                                # a full disk only means no saving
+    return sim

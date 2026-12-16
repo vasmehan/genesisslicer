@@ -16,6 +16,7 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 # AVX-512 kernels add up in a different order, which moves the stress lines on curved edges (hook).
 # Haswell kernels run on every processor with AVX2 and give what ryzen9 (Zen 2) gives anyway.
 os.environ.setdefault("OPENBLAS_CORETYPE", "Haswell")
+os.environ.pop("GENESIS_FEA_CACHE", None)   # a check always solves from scratch, never from saved simulations
 import argparse, hashlib, json, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from pooljob import POOL, FORMAT, CI_RAM_GB, all_jobs, run_job, compare
