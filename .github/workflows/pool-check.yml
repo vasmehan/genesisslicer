@@ -29,6 +29,9 @@ concurrency:
   group: pool-check
   cancel-in-progress: false
 
+env:
+  OPENBLAS_CORETYPE: Haswell   # same numbers on every machine (see pool/run.py)
+
 jobs:
   plan:
     runs-on: ubuntu-latest
