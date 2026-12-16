@@ -16,7 +16,7 @@ from matplotlib.colors import LinearSegmentedColormap
 
 from genesis.parts import all_parts
 from genesis.mesh import triangulate, extrude_stl
-from genesis.fea import simulate, PLA
+from genesis.fea import simulate, simulate_cached, PLA
 from genesis.infill import (StressField, infill_region, grid_infill, matched_stress_lines,
                             matched_stress_lines_exact, total_length, load_alignment)
 
@@ -145,7 +145,7 @@ def analyze(part, max_area=0.8, spacing=GRID_SPACING, load_angle=0, walls=2, ref
     part = tilt_load(part, load_angle)
     v, tri = triangulate(part.profile, max_area, key=part.key)
     v, tri = refine_mesh(v, tri, refine)
-    sim = simulate(part, v, tri)
+    sim = simulate_cached(part, v, tri)     # saved and reused when GENESIS_FEA_CACHE is set
     field = StressField(sim, stable=engine >= 2)
     reg = infill_region(part.profile, walls, LINE_W)
     grid = grid_infill(reg, spacing)

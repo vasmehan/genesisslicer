@@ -12,6 +12,7 @@ Exit code 1 if anything fails.
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
+os.environ.pop("GENESIS_FEA_CACHE", None)   # a check always solves from scratch, never from saved simulations
 import argparse, hashlib, json, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from pooljob import POOL, FORMAT, CI_RAM_GB, all_jobs, run_job, compare
