@@ -55,35 +55,7 @@ HEAVY_AUTO_GB = 32        # with --forever, computers with this much memory or m
 LIGHT_JOB_GB = 0.5        # what a normal job needs at most
 
 
-def _ram_gb():
-    """(total, free right now) memory of this computer in GB, or (None, None) if it can't be read."""
-    try:
-        if sys.platform.startswith("win"):
-            import ctypes
-
-            class MS(ctypes.Structure):
-                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
-                            ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
-                            ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
-                            ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
-                            ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
-            m = MS()
-            m.dwLength = ctypes.sizeof(MS)
-            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
-            return m.ullTotalPhys / 2**30, m.ullAvailPhys / 2**30
-        if pathlib.Path("/proc/meminfo").exists():
-            info = {l.split(":")[0]: int(l.split()[1]) for l in pathlib.Path("/proc/meminfo").read_text().splitlines() if l.split()[1:2]}
-            return info["MemTotal"] / 2**20, info.get("MemAvailable", info["MemFree"]) / 2**20
-        if sys.platform == "darwin":
-            total = int(subprocess.run(["sysctl", "-n", "hw.memsize"], capture_output=True, text=True).stdout) / 2**30
-            page = int(subprocess.run(["sysctl", "-n", "hw.pagesize"], capture_output=True, text=True).stdout)
-            vm = subprocess.run(["vm_stat"], capture_output=True, text=True).stdout
-            pages = {k.strip(): int(v.strip().rstrip(".")) for k, v in (l.split(":") for l in vm.splitlines()[1:] if ":" in l)}
-            free = sum(pages.get(k, 0) for k in ("Pages free", "Pages inactive", "Pages speculative", "Pages purgeable"))
-            return total, min(total, free * page / 2**30)
-    except Exception:
-        pass
-    return None, None
+from memory import ram_gb as _ram_gb, out_of_memory   # noqa: E402
 
 
 def _is_heavy(job):
@@ -346,7 +318,10 @@ def main():
         fixed = None
 
     pool = None
-    too_big = set()                       # big jobs that ran out of memory here; left for a bigger computer
+    too_big = set()                       # big jobs that ran out of memory twice here; left for a bigger computer
+    oom = {}                              # job id -> times it ran out of memory here
+    retry = []                            # (job, verify) that ran out of memory once: tried again on their own
+    own = {}                              # future -> the executor of its own that a big-memory job runs in
     failed_here = set()                   # jobs that stopped with an error here; not started again until a restart
     from concurrent.futures import ProcessPoolExecutor
     from concurrent.futures.process import BrokenProcessPool
@@ -408,8 +383,24 @@ def main():
                 failed_here.add(job["id"])
                 return None
         print(f"[{n}] started   {tag}{_describe(job)}")
-        running[pool.submit(_work, job)] = (job, verify, n)
+        if _is_heavy(job):                # a process of its own that ends with the job: its memory comes back at once
+            ex = ProcessPoolExecutor(max_workers=1)
+            fut = ex.submit(_work, job)
+            own[fut] = ex
+        else:
+            fut = pool.submit(_work, job)
+        running[fut] = (job, verify, n)
         return None
+
+    def ran_out(job, verify, k):
+        """A job ran out of memory: once, it is tried again on its own; twice, it is left for a bigger computer."""
+        oom[job["id"]] = oom.get(job["id"], 0) + 1
+        if oom[job["id"]] == 1:
+            retry.append((job, verify))
+            print(f"[{k}] out of memory: {job['id']}; tried again on its own when memory is free")
+        else:
+            too_big.add(job["id"])
+            print(f"[{k}] out of memory again: {job['id']}; left for a computer with more memory")
 
     def finish(job, verify, metrics, seconds, k=None):
         nonlocal jobs_done, checks_done, agree, cpu
@@ -445,8 +436,20 @@ def main():
             want = (workers - len(running)) if limit is None else min(workers - len(running), limit - n)
             if pool is not None and fresh["since"] >= RECYCLE * workers:
                 want = 0                          # let the running jobs finish, then replace the workers
+            heavy_running = any(_is_heavy(j) for j, _, _ in running.values())
+            if want > 0 and retry and not heavy_running:
+                job, verify = retry[0]
+                _, now = _ram_gb()
+                if now is None or now >= 1.2 * max(job.get("ram_gb", 0), LIGHT_JOB_GB) or not running:
+                    retry.pop(0)
+                    res = start(job, verify)
+                    if res is not None:
+                        finish(job, verify, res[1], res[2])
+                    continue
+            if want > 0 and retry:
+                want = 0                          # let memory free up for the retry first
             if want > 0:
-                busy = {j["id"] for j, _, _ in running.values()} | too_big | failed_here
+                busy = {j["id"] for j, _, _ in running.values()} | too_big | failed_here | {j["id"] for j, _ in retry}
                 mem = None
                 if heavy_on:
                     def mem():
@@ -471,25 +474,31 @@ def main():
                 broken = False
                 for fut in ready:
                     job, verify, k = running.pop(fut)
+                    ex = own.pop(fut, None)
                     try:
                         _, metrics, seconds = fut.result()
                     except BrokenProcessPool:
                         # the system stopped a worker, almost always because memory ran out
-                        broken = True
-                        if _is_heavy(job):
-                            too_big.add(job["id"])
+                        broken = broken or ex is None   # a job in a process of its own takes nothing else down
+                        ran_out(job, verify, k)
                         continue
                     except Exception as e:      # one failed job never stops the rest
+                        if out_of_memory(e):
+                            ran_out(job, verify, k)
+                            continue
                         print(f"[{k}] failed    {job['id']}: {e} (not started again on this computer until a restart)")
                         failed_here.add(job["id"])
                         continue
+                    finally:
+                        if ex is not None:
+                            ex.shutdown(wait=False)
                     finish(job, verify, metrics, seconds, k)
                 if broken:
-                    lost = [j["id"] for j, _, _ in running.values()]
-                    print("The computer ran out of memory and stopped a job. Restarting the workers; "
-                          + ("skipping on this computer: " + ", ".join(sorted(too_big)) + ". " if too_big else "")
+                    lost = [j["id"] for f, (j, _, _) in running.items() if f not in own]
+                    print("The computer ran out of memory and stopped a worker. Restarting the workers; "
                           + (f"{len(lost)} other job(s) will start again." if lost else ""))
-                    running.clear()
+                    for f in [f for f in running if f not in own]:
+                        running.pop(f)
                     pool.shutdown(wait=False, cancel_futures=True)
                     pool = ProcessPoolExecutor(max_workers=workers)
                     fresh["since"] = 0
@@ -516,6 +525,8 @@ def main():
                 continue
     except KeyboardInterrupt:
         print("\nStopping (Ctrl+C). Results that finished are saved; jobs still running are dropped.")
+        for ex in own.values():
+            ex.shutdown(wait=False, cancel_futures=True)
         if pool is not None:
             pool.shutdown(wait=False, cancel_futures=True)
             pool = None

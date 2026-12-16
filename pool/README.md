@@ -22,6 +22,8 @@ With `--forever` the runner moves on to the next batch when one runs out, then t
 
 `--heavy` also takes big-memory jobs (meshes split up to 1.4 million triangles, about 3 to 10 GB each). Each one starts only when enough memory is free, and normal jobs fill the other cores. With `--forever` on a computer with 32 GB or more this happens by itself; `--no-heavy` turns it off. Every big job is still small enough for GitHub's check computers to run again.
 
+Each big job runs in a process of its own that ends with the job, so its memory comes back at once. A job that runs out of memory is tried once more on its own, when no other big job runs; only if it runs out again is it left for a computer with more memory. `scripts/export_vectors.py --all-jobs` works the same way; both use `pool/memory.py`.
+
 ## What happens to the results
 
 - Each send is its own pull request. A GitHub check (`.github/workflows/pool-check.yml`) runs every job in it again with the project's own code from main, never with code from the pull request (`pool/validate.py`). The settings must be unchanged, the file's hash must match, and every number must come out the same within a small tolerance.
