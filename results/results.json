@@ -1,6 +1,6 @@
 {
   "round": 1,
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "kind": "simulation",
   "measured": false,
   "material": {
@@ -109,7 +109,7 @@
       "lines_png": "hook_lines.png",
       "grid_lines": 53,
       "stress_lines": 29,
-      "seconds": 11.9
+      "seconds": 12.0
     },
     {
       "key": "tensile",
