@@ -1,0 +1,42 @@
+{
+  "format": "genesis-pool-result/1",
+  "job": {
+    "id": "redoblas-hook-55-tm20-w1-s0-m30",
+    "batch": "redoblas",
+    "part": "hook",
+    "infill_pct": 55,
+    "load_angle_deg": -20,
+    "walls": 1,
+    "grid_spacing_mm": 1.64,
+    "max_triangle_area_mm2": 0.3,
+    "engine": 2,
+    "shift": 0,
+    "replaces": [
+      "explore31-hook-55-tm20-w1-s0-m30"
+    ]
+  },
+  "metrics": {
+    "elements": 4888,
+    "peak_stress_mpa": 35.5,
+    "grid_length_mm": 973.2,
+    "stress_length_mm": 972.6,
+    "length_diff_pct": -0.1,
+    "stress_line_spacing_mm": 1.61,
+    "grid_alignment_pct": 50.5,
+    "stress_alignment_pct": 69.9,
+    "gain_pts": 19.4
+  },
+  "contributor": "vasmehan",
+  "seconds": 9.4,
+  "code_version": "c20f6463c",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "os": "Windows",
+    "machine": "AMD64"
+  },
+  "ai_tokens": 0,
+  "finished_utc": "2026-12-17T00:58:17Z",
+  "sha256": "b9c79e4e32da4d322e0b8046c87ec159710f708c0d8a0e523298139c430153ae"
+}
